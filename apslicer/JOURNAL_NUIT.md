@@ -107,3 +107,4 @@
 - Essai variantes de filament annulé (la colonne de gauche s'élargissait encore plus, vu sur capture). Captures : assistant à étapes OK, champs IP Wi-Fi / IP câble OK, bouton Paramètres OK.
 - Robot : garde-fou déclenché (deux filaments Bambu ne différant que par une majuscule) → rien enregistré, comme prévu. marques_filaments.py retire aussi ces doublons (garde le nom d'OrcaSlicer).
 - Robot du lundi testé de bout en bout sur APslicer 2 : sources → profils → garde-fous → compilation Windows/Linux → tests → découpe 2314/2314 (la D12 500 PRO Klipper a disparu des sources). Vert.
+- Run 49032886948 vert (tests 4971, découpe 2314/2314), brouillon mis à jour. Reste : plantages (journaux d'Antho à récupérer), page Réglages d'impression (à préciser), barre d'outils combinée, lancement du lundi depuis main (modifier main refusé par une vérification de sécurité).
