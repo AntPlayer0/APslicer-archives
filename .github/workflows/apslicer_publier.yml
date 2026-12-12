@@ -56,7 +56,8 @@ jobs:
           mkdir -p art out
           gh run download $RUN_ID -R ${{ github.repository }} -D art || true
           find art -maxdepth 1 -mindepth 1 -type d | while read d; do
-            n=$(basename "$d" | sed 's/OrcaSlicer/APslicer/g')
+            # nom clair : APslicer_<version>_Windows_x64_portable.zip (sans le numéro de version d'Orca)
+            n=$(basename "$d" | sed 's/OrcaSlicer/APslicer/g; s/_V[0-9][0-9.]*\(-dev\)\?//; s/^APslicer_/APslicer_'"$(cat apslicer/VERSION)"'_/')
             # APslicer 2 : Windows seulement
             if [ "${{ github.ref_name }}" = "apslicer-2" ]; then case "$n" in *Windows*) ;; *) continue;; esac; fi
             case "$n" in *profile_validator*|*profile-validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
@@ -84,6 +85,10 @@ jobs:
               [ -n "$old" ] && gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$old"
               gh api -X POST "https://uploads.github.com/repos/${{ github.repository }}/releases/$ID/assets?name=$(basename "$f")" \
                 -H "Content-Type: application/zip" --input "$f" > /dev/null
+            done
+            # anciens fichiers qui ne font plus partie de la version (ancien nom, Linux sur APslicer 2) : retirés
+            [ -n "$(ls out)" ] && for a in $(gh api "repos/${{ github.repository }}/releases/$ID/assets" --jq '.[] | "\(.id)=\(.name)"'); do
+              [ -f "out/${a#*=}" ] || gh api -X DELETE "repos/${{ github.repository }}/releases/assets/${a%%=*}"
             done
             git fetch -q origin "${{ github.ref_name }}" && git show "FETCH_HEAD:apslicer/NOTES_VERSION.md" > notes.md
             gh api -X PATCH "repos/${{ github.repository }}/releases/$ID" -F body=@notes.md > /dev/null
