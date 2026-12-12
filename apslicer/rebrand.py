@@ -509,6 +509,16 @@ for f in glob.glob(os.path.join(imgdir, 'OrcaSlicer*.ico')):
     img.save(f, sizes=[(x, x) for x in (16, 24, 32, 48, 64, 128, 256) if x <= max(s, 48)]); changes.append(os.path.relpath(f, ROOT))
 for f in glob.glob(os.path.join(imgdir, 'OrcaSlicer*.icns')):
     img.save(f); changes.append(os.path.relpath(f, ROOT))
+# pages web (assistant de configuration…) : le logo APslicer à la place de l'orque, même taille, fond conservé
+for nom in ('logo.png', 'logo2.png'):
+    f = os.path.join(ROOT, 'resources/web/image', nom)
+    if os.path.exists(f):
+        avant = Image.open(f)
+        w, h = avant.size; c = min(w, h)
+        fond = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        fond.paste(img.resize((c, c), Image.LANCZOS), ((w - c) // 2, (h - c) // 2))
+        fond.save(f)
+        changes.append(os.path.relpath(f, ROOT))
 logo_svg = open(os.path.join(BR, 'logo.svg'), encoding='utf-8').read()
 inner = logo_svg[logo_svg.index('>', logo_svg.index('<svg')) + 1: logo_svg.rindex('</svg>')]
 # le logo est l'icône d'AntPlayer (démon imprimeur 3D) ; logo.svg en est la version vectorielle

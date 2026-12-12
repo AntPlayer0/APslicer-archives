@@ -382,6 +382,7 @@ void PhysicalPrinterDialog::build_printhost_settings(ConfigOptionsGroup* m_optgr
 
     // Set a wider width for a better alignment
     Option option = m_optgroup->get_option("print_host");
+    option.opt.label = L("Wi-Fi IP address"); // APslicer : adresse Wi-Fi, puis adresse câble en dessous
     option.opt.width = Field::def_width_wider();
     Line host_line = m_optgroup->create_single_option_line(option);
     host_line.append_widget(printhost_browse);
@@ -393,8 +394,8 @@ void PhysicalPrinterDialog::build_printhost_settings(ConfigOptionsGroup* m_optgr
         ConfigOptionDef def;
         def.type    = coString;
         def.width   = Field::def_width_wider();
-        def.label   = L("Second address (cable or Wi-Fi)");
-        def.tooltip = L("Optional. Another address of the same printer, for example its cable (RJ45) address when the first one is Wi-Fi. If the first address does not answer, APslicer uses this one.");
+        def.label   = L("Cable (RJ45) IP address");
+        def.tooltip = L("Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering.");
         def.set_default_value(new ConfigOptionString(""));
         m_optgroup->append_single_option_line(Option(def, "apslicer_host2"));
     }

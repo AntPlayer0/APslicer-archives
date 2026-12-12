@@ -1,4 +1,5 @@
 #include "MainFrame.hpp"
+#include "APslicerMods.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "ToolbarCustomizeDialog.hpp"
 #include "slic3r/plugin/host/PluginPages.hpp"
@@ -3112,6 +3113,8 @@ wxMenu* MainFrame::generate_help_menu()
         [](wxCommandEvent&) { wxGetApp().keyboard_shortcuts(ShortcutContext::Global); });
     // Show Beginner's Tutorial
     append_menu_item(helpMenu, wxID_ANY, _L("Setup Wizard"), _L("Setup Wizard"), [](wxCommandEvent &) {wxGetApp().ShowUserGuide();});
+    append_menu_item(helpMenu, wxID_ANY, _L("My printer is modified") + dots, _L("Tell APslicer what you changed on your printer"),
+                     [this](wxCommandEvent &) { ApslicerModsDialog(this).ShowModal(); });
 
     helpMenu->AppendSeparator();
 

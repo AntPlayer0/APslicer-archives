@@ -17,6 +17,19 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'Tell APslicer what you changed on your printer': 'Dis à APslicer ce que tu as changé sur ton imprimante',
+    'Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube.': "Direct drive : le moteur est sur la tête d'impression. Bowden : le moteur est sur le châssis et pousse le filament dans un tube.",
+    "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…).": "Le programme dans la carte de l'imprimante. Klipper a aussi besoin d'un petit ordinateur (Raspberry Pi, Sonic Pad…).",
+    'Levelling probe': 'Palpeur de nivellement',
+    'A probe (BLTouch, CR Touch…) measures the bed before each print.': 'Un palpeur (BLTouch, CR Touch…) mesure le plateau avant chaque impression.',
+    'Layer heights follow the nozzle: from 25 % to 75 % of its diameter.': 'La hauteur de couche suit la buse : de 25 % à 75 % de son diamètre.',
+    'Summary': 'Résumé',
+    'Step %1% of %2%': 'Étape %1% sur %2%',
+    'Nozzle diameter: %1% mm': 'Diamètre de buse : %1% mm',
+    'Nothing changed: choose at least one modification, or press Cancel.': 'Rien de changé : choisis au moins une modification, ou appuie sur Annuler.',
+    'Wi-Fi IP address': 'Adresse IP Wi-Fi',
+    'Cable (RJ45) IP address': 'Adresse IP câble (RJ45)',
+    'Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering.': "Facultatif. L'adresse de l'imprimante sur son câble réseau (RJ45). APslicer utilise l'adresse Wi-Fi ou l'adresse câble, celle qui répond, et passe tout seul sur l'autre si l'une ne répond plus.",
     'Is your printer modified (other extruder, Klipper firmware, levelling probe, other nozzle…)?': "Ton imprimante est-elle modifiée (autre extrudeur, firmware Klipper, palpeur de nivellement, autre buse…) ?",
     'My printer is modified': 'Mon imprimante est modifiée',
     'Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept.': "Dis à APslicer ce que tu as changé sur ton imprimante. Les réglages s'adaptent et sont enregistrés comme une nouvelle imprimante ; l'originale est gardée.",
@@ -99,6 +112,13 @@ def appliquer(patch):
          r'        m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_auxiliary_active");\n'
          r'    }\n'),
     ])
+    # Pas de cloud d'Orca (géré par l'équipe d'OrcaSlicer, pas par APslicer) : mode hors ligne d'office, une fois pour toutes,
+    # panneau de connexion caché, et l'assistant ne montre plus la page « Mode furtif »
+    patch('src/libslic3r/AppConfig.cpp', [
+        (re.compile(r'\A(?![\s\S]*apslicer_cloud_off)([\s\S]*?)(    // Orca\n    if \(get\("stealth_mode"\)\.empty\(\)\) \{\n)'),
+         r'\1    if (get("apslicer_cloud_off").empty()) { // APslicer : pas de cloud d Orca\n'
+         r'        set("apslicer_cloud_off", "1");\n        set_bool("stealth_mode", true);\n        set_bool("hide_login_side_panel", true);\n    }\n\2')])
+    patch('resources/web/guide/22/22.js', [('window.location.href="../4orca/index.html";', 'window.location.href="../5/index.html"; // APslicer : pas de page « Mode furtif »')])
     # Nom complet affiché (titres de fenêtres, « À propos de… », messages) : APslicer
     patch('src/libslic3r/libslic3r.h', [('#define SLIC3R_APP_FULL_NAME "Orca Slicer"', '#define SLIC3R_APP_FULL_NAME "APslicer"'),
                                         ('#define GCODEVIEWER_APP_NAME "OrcaSlicer G-code Viewer"', '#define GCODEVIEWER_APP_NAME "APslicer G-code Viewer"')])
@@ -320,6 +340,23 @@ def appliquer(patch):
          r'        f1->set_value(from_u8(pos == std::string::npos ? h : h.substr(0, pos)), false);\n'
          r'        f2->set_value(from_u8(pos == std::string::npos ? std::string() : h.substr(pos + 1)), false);\n'
          r'    }\n'),
+    ])
+
+    # Connexion : un champ « Adresse IP Wi-Fi » et un champ « Adresse IP câble (RJ45) » ; celle qui répond est utilisée
+    patch('src/slic3r/GUI/PhysicalPrinterDialog.cpp', [
+        ('L("Second address (cable or Wi-Fi)")', 'L("Cable (RJ45) IP address")'),
+        ('L("Optional. Another address of the same printer, for example its cable (RJ45) address when the first one is Wi-Fi. If the first address does not answer, APslicer uses this one.")',
+         'L("Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering.")'),
+        (re.compile(r'(    Option option = m_optgroup->get_option\("print_host"\);\n)(?!    option\.opt\.label = L\("Wi-Fi)'),
+         r'\1    option.opt.label = L("Wi-Fi IP address"); // APslicer : adresse Wi-Fi, puis adresse câble en dessous\n'),
+    ])
+
+    # « Mon imprimante est modifiée » aussi dans le menu, à côté de l'assistant de configuration
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerMods\.hpp")([\s\S]*?#include "MainFrame\.hpp"\n)'), r'\1#include "APslicerMods.hpp"\n'),
+        (re.compile(r'(    append_menu_item\(helpMenu, wxID_ANY, _L\("Setup Wizard"\), _L\("Setup Wizard"\), \[\]\(wxCommandEvent &\) \{wxGetApp\(\)\.ShowUserGuide\(\);\}\);\n)(?!    append_menu_item\(helpMenu, wxID_ANY, _L\("My printer is modified)'),
+         r'\1    append_menu_item(helpMenu, wxID_ANY, _L("My printer is modified") + dots, _L("Tell APslicer what you changed on your printer"),\n'
+         r'                     [this](wxCommandEvent &) { ApslicerModsDialog(this).ShowModal(); });\n'),
     ])
 
     # imprimante dont les réglages n'ont qu'une source fragile : le dire tout de suite (point 12)

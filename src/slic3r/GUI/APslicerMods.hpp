@@ -13,12 +13,14 @@
 #include "I18N.hpp"
 #include "MsgDialog.hpp"
 #include "Tab.hpp"
-#include "Widgets/ComboBox.hpp"
+#include "Widgets/RadioGroup.hpp"
 #include "Widgets/DialogButtons.hpp"
 #include "Widgets/Label.hpp"
 #include "libslic3r/PresetBundle.hpp"
 #include "libslic3r/PrintConfig.hpp"
 
+#include <wx/panel.h>
+#include <wx/simplebook.h>
 #include <wx/sizer.h>
 #include <wx/stattext.h>
 
@@ -33,6 +35,7 @@ namespace Slic3r::GUI {
 class ApslicerModsDialog : public DPIDialog
 {
 public:
+    // Un assistant en étapes : une question par page, « Retour » pour revenir, un résumé avant d'appliquer.
     explicit ApslicerModsDialog(wxWindow* parent)
         : DPIDialog(parent ? parent : static_cast<wxWindow*>(wxGetApp().mainframe), wxID_ANY, _L("My printer is modified"),
                     wxDefaultPosition, wxDefaultSize, wxCAPTION | wxCLOSE_BOX)
@@ -43,31 +46,67 @@ public:
 
         auto* intro = new wxStaticText(this, wxID_ANY,
             _L("Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."));
-        intro->Wrap(FromDIP(460));
+        intro->Wrap(FromDIP(480));
         sizer->Add(intro, 0, wxALL, FromDIP(14));
 
-        auto* grid = new wxFlexGridSizer(2, FromDIP(8), FromDIP(12));
-        grid->AddGrowableCol(1, 1);
-        auto ligne = [&](const wxString& titre, const std::vector<wxString>& choix) {
-            grid->Add(new wxStaticText(this, wxID_ANY, titre), 0, wxALIGN_CENTER_VERTICAL);
-            auto* c = new ::ComboBox(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(FromDIP(260), -1), 0, nullptr, wxCB_READONLY);
-            for (const wxString& s : choix) c->Append(s);
-            c->SetSelection(0);
-            grid->Add(c, 1, wxEXPAND);
-            return c;
+        m_etape = new wxStaticText(this, wxID_ANY, wxEmptyString);
+        m_etape->SetFont(Label::Body_12);
+        m_etape->SetForegroundColour(wxColour(120, 120, 120));
+        sizer->Add(m_etape, 0, wxLEFT | wxRIGHT, FromDIP(14));
+
+        m_book = new wxSimplebook(this, wxID_ANY);
+        m_book->SetBackgroundColour(*wxWHITE);
+        auto page = [&](const wxString& titre, const wxString& aide, const std::vector<wxString>& choix) {
+            auto* p  = new wxPanel(m_book);
+            p->SetBackgroundColour(*wxWHITE);
+            auto* ps = new wxBoxSizer(wxVERTICAL);
+            auto* t  = new wxStaticText(p, wxID_ANY, titre);
+            t->SetFont(Label::Head_16);
+            ps->Add(t, 0, wxBOTTOM, FromDIP(6));
+            auto* a = new wxStaticText(p, wxID_ANY, aide);
+            a->Wrap(FromDIP(480));
+            ps->Add(a, 0, wxBOTTOM, FromDIP(10));
+            auto* g = new RadioGroup(p, choix, wxVERTICAL);
+            g->SetSelection(0);
+            ps->Add(g, 0, wxEXPAND);
+            p->SetSizer(ps);
+            m_book->AddPage(p, titre);
+            return g;
         };
-        m_extruder = ligne(_L("Extruder:"), {_L("Original (unchanged)"), _L("Direct Drive"), _L("Bowden")});
-        m_firmware = ligne(_L("Firmware:"), {_L("Original (unchanged)"), "Klipper", "Marlin 2", "RepRapFirmware"});
-        m_probe    = ligne(_L("Automatic bed levelling probe (BLTouch, CR Touch…):"), {_L("Original (unchanged)"), _L("Added")});
-        m_nozzle   = ligne(_L("Nozzle diameter:"), {_L("Original (unchanged)"), "0.2", "0.25", "0.3", "0.4", "0.5", "0.6", "0.8", "1.0"});
-        sizer->Add(grid, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(14));
+        m_extruder = page(_L("Extruder"), _L("Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."),
+                          {_L("Original (unchanged)"), _L("Direct Drive"), _L("Bowden")});
+        m_firmware = page(_L("Firmware"), _L("The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."),
+                          {_L("Original (unchanged)"), "Klipper", "Marlin 2", "RepRapFirmware"});
+        m_probe    = page(_L("Levelling probe"), _L("A probe (BLTouch, CR Touch…) measures the bed before each print."),
+                          {_L("Original (unchanged)"), _L("Added")});
+        m_nozzle   = page(_L("Nozzle diameter"), _L("Layer heights follow the nozzle: from 25 % to 75 % of its diameter."),
+                          {_L("Original (unchanged)"), "0.2", "0.25", "0.3", "0.4", "0.5", "0.6", "0.8", "1.0"});
+        { // dernière page : le résumé
+            auto* p  = new wxPanel(m_book);
+            p->SetBackgroundColour(*wxWHITE);
+            auto* ps = new wxBoxSizer(wxVERTICAL);
+            auto* t  = new wxStaticText(p, wxID_ANY, _L("Summary"));
+            t->SetFont(Label::Head_16);
+            ps->Add(t, 0, wxBOTTOM, FromDIP(6));
+            m_resume = new wxStaticText(p, wxID_ANY, wxEmptyString);
+            ps->Add(m_resume, 0, wxEXPAND);
+            p->SetSizer(ps);
+            m_book->AddPage(p, _L("Summary"));
+        }
+        sizer->Add(m_book, 1, wxEXPAND | wxALL, FromDIP(14));
 
-        auto* btns = new DialogButtons(this, {"OK", "Cancel"});
-        btns->GetOK()->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { appliquer(); EndModal(wxID_OK); });
-        btns->GetCANCEL()->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { EndModal(wxID_CANCEL); });
-        sizer->Add(btns, 0, wxEXPAND | wxTOP, FromDIP(12));
+        m_btns = new DialogButtons(this, {"Return", "Next", "Apply", "Cancel"});
+        m_btns->GetRETURN()->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { aller(m_book->GetSelection() - 1); });
+        m_btns->GetNEXT()->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { aller(m_book->GetSelection() + 1); });
+        m_btns->GetAPPLY()->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { appliquer(); EndModal(wxID_OK); });
+        m_btns->GetCANCEL()->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { EndModal(wxID_CANCEL); });
+        sizer->Add(m_btns, 0, wxEXPAND | wxTOP, FromDIP(8));
 
-        SetSizerAndFit(sizer);
+        SetSizer(sizer);
+        aller(0);
+        sizer->SetSizeHints(this);
+        SetMinSize(wxSize(FromDIP(540), -1));
+        Fit();
         CenterOnParent();
         wxGetApp().UpdateDlgDarkUI(this);
     }
@@ -80,6 +119,47 @@ protected:
     }
 
 private:
+    void aller(int n)
+    {
+        const int dernier = int(m_book->GetPageCount()) - 1;
+        n = std::clamp(n, 0, dernier);
+        if (n == dernier) m_resume->SetLabel(texte_resume());
+        m_book->ChangeSelection(size_t(n));
+        m_etape->SetLabel(format_wxstr(_L("Step %1% of %2%"), n + 1, dernier + 1));
+        m_btns->GetRETURN()->Enable(n > 0);
+        m_btns->GetNEXT()->Show(n < dernier);
+        m_btns->GetAPPLY()->Show(n == dernier);
+        m_btns->GetAPPLY()->Enable(!changements().empty());
+        Layout();
+    }
+
+    std::vector<wxString> changements()
+    {
+        std::vector<wxString> c;
+        if (m_extruder->GetSelection() == 1) c.push_back(_L("Direct drive: retraction 0.8 mm at 40 mm/s."));
+        if (m_extruder->GetSelection() == 2) c.push_back(_L("Bowden: retraction 5 mm at 45 mm/s."));
+        if (m_firmware->GetSelection() > 0) c.push_back(_L("Firmware changed."));
+        if (m_probe->GetSelection() == 1) c.push_back(_L("Automatic levelling added after homing."));
+        if (m_nozzle->GetSelection() > 0) c.push_back(format_wxstr(_L("Nozzle diameter: %1% mm"), choix_buse()));
+        return c;
+    }
+
+    wxString choix_buse()
+    {
+        static const char* buses[] = {"", "0.2", "0.25", "0.3", "0.4", "0.5", "0.6", "0.8", "1.0"};
+        const int n = m_nozzle->GetSelection();
+        return (n > 0 && n < 9) ? wxString(buses[n]) : wxString();
+    }
+
+    wxString texte_resume()
+    {
+        const std::vector<wxString> c = changements();
+        if (c.empty()) return _L("Nothing changed: choose at least one modification, or press Cancel.");
+        wxString t;
+        for (const wxString& l : c) t += wxString::FromUTF8("\xe2\x80\xa2 ") + l + "\n";
+        return t;
+    }
+
     static void tout(DynamicPrintConfig& cfg, const char* cle, double v)
     {
         if (auto* o = cfg.option<ConfigOptionFloats>(cle))
@@ -120,11 +200,11 @@ private:
             }
         }
         if (const int n = m_nozzle->GetSelection(); n > 0) {
-            const double d = std::stod(into_u8(m_nozzle->GetString(n)));
+            const double d = std::stod(into_u8(choix_buse()));
             tout(cfg, "nozzle_diameter", d);
             tout(cfg, "max_layer_height", std::round(d * 0.75 * 100.) / 100.);
             tout(cfg, "min_layer_height", std::max(0.04, std::round(d * 0.2 * 100.) / 100.));
-            resume += format_wxstr(_L("Nozzle %1% mm: layer heights from %2% to %3% mm."), m_nozzle->GetString(n),
+            resume += format_wxstr(_L("Nozzle %1% mm: layer heights from %2% to %3% mm."), choix_buse(),
                                    std::max(0.04, std::round(d * 0.2 * 100.) / 100.), std::round(d * 0.75 * 100.) / 100.) + "\n";
         }
         if (resume.empty()) return;
@@ -140,10 +220,14 @@ private:
                       wxOK | wxICON_INFORMATION).ShowModal();
     }
 
-    ::ComboBox* m_extruder = nullptr;
-    ::ComboBox* m_firmware = nullptr;
-    ::ComboBox* m_probe    = nullptr;
-    ::ComboBox* m_nozzle   = nullptr;
+    RadioGroup*    m_extruder = nullptr;
+    RadioGroup*    m_firmware = nullptr;
+    RadioGroup*    m_probe    = nullptr;
+    RadioGroup*    m_nozzle   = nullptr;
+    wxSimplebook*  m_book     = nullptr;
+    wxStaticText*  m_etape    = nullptr;
+    wxStaticText*  m_resume   = nullptr;
+    DialogButtons* m_btns     = nullptr;
 };
 
 } // namespace Slic3r::GUI

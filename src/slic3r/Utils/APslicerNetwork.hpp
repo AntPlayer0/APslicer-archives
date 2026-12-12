@@ -9,6 +9,9 @@
 
 #include <boost/algorithm/string.hpp>
 
+#include <chrono>
+#include <map>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -40,13 +43,26 @@ inline bool apslicer_reachable(std::string address)
 }
 
 // l'adresse à utiliser : la première qui répond, sinon la première de la liste
+// Le choix est gardé 30 secondes : l'interface ne réessaie pas une adresse coupée à chaque rafraîchissement.
 inline std::string apslicer_pick_address(const std::string& field)
 {
     const std::vector<std::string> all = apslicer_addresses(field);
     if (all.size() <= 1) return all.empty() ? field : all.front();
+    struct Choix { std::string adresse; std::chrono::steady_clock::time_point quand; };
+    static std::mutex                             verrou;
+    static std::map<std::string, Choix>           memo;
+    const auto maintenant = std::chrono::steady_clock::now();
+    {
+        std::lock_guard<std::mutex> l(verrou);
+        if (auto it = memo.find(field); it != memo.end() && maintenant - it->second.quand < std::chrono::seconds(30))
+            return it->second.adresse;
+    }
+    std::string choisie = all.front();
     for (const std::string& a : all)
-        if (apslicer_reachable(a)) return a;
-    return all.front();
+        if (apslicer_reachable(a)) { choisie = a; break; }
+    std::lock_guard<std::mutex> l(verrou);
+    memo[field] = {choisie, maintenant};
+    return choisie;
 }
 
 } // namespace Slic3r

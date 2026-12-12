@@ -42,7 +42,7 @@ function GotoNetPluginPage()
 	let bRet=ResponseFilamentResult();
 	
 	if(bRet)
-		window.location.href="../4orca/index.html";
+		window.location.href="../5/index.html"; // APslicer : pas de page « Mode furtif »
 }
 
 function FinishGuide()

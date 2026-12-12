@@ -38483,6 +38483,54 @@ msgstr "Enregistrée sous « %1% »."
 msgid "Is your printer modified (other extruder, Klipper firmware, levelling probe, other nozzle…)?"
 msgstr "Ton imprimante est-elle modifiée (autre extrudeur, firmware Klipper, palpeur de nivellement, autre buse…) ?"
 
+# AI Translated
+msgid "Wi-Fi IP address"
+msgstr "Adresse IP Wi-Fi"
+
+# AI Translated
+msgid "Cable (RJ45) IP address"
+msgstr "Adresse IP câble (RJ45)"
+
+# AI Translated
+msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
+msgstr "Facultatif. L'adresse de l'imprimante sur son câble réseau (RJ45). APslicer utilise l'adresse Wi-Fi ou l'adresse câble, celle qui répond, et passe tout seul sur l'autre si l'une ne répond plus."
+
+# AI Translated
+msgid "Tell APslicer what you changed on your printer"
+msgstr "Dis à APslicer ce que tu as changé sur ton imprimante"
+
+# AI Translated
+msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
+msgstr "Direct drive : le moteur est sur la tête d'impression. Bowden : le moteur est sur le châssis et pousse le filament dans un tube."
+
+# AI Translated
+msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
+msgstr "Le programme dans la carte de l'imprimante. Klipper a aussi besoin d'un petit ordinateur (Raspberry Pi, Sonic Pad…)."
+
+# AI Translated
+msgid "Levelling probe"
+msgstr "Palpeur de nivellement"
+
+# AI Translated
+msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
+msgstr "Un palpeur (BLTouch, CR Touch…) mesure le plateau avant chaque impression."
+
+# AI Translated
+msgid "Layer heights follow the nozzle: from 25 % to 75 % of its diameter."
+msgstr "La hauteur de couche suit la buse : de 25 % à 75 % de son diamètre."
+
+# AI Translated
+msgid "Step %1% of %2%"
+msgstr "Étape %1% sur %2%"
+
+# AI Translated
+msgid "Nozzle diameter: %1% mm"
+msgstr "Diamètre de buse : %1% mm"
+
+# AI Translated
+msgid "Nothing changed: choose at least one modification, or press Cancel."
+msgstr "Rien de changé : choisis au moins une modification, ou appuie sur Annuler."
+
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"
 
