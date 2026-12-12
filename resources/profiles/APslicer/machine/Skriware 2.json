@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "Skriware",
-    "bed_model": "apslicer_plaque_rect_210x260.stl",
-    "bed_texture": "apslicer_tex_Skriware_210x260.png",
+    "bed_model": "cura_skriware_2_platform.stl",
+    "bed_texture": "apslicer_bed_texture.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }

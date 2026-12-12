@@ -12,16 +12,16 @@
         "PETG"
     ],
     "nozzle_temperature": [
-        "260"
+        "255"
     ],
     "nozzle_temperature_initial_layer": [
-        "260"
+        "255"
     ],
     "nozzle_temperature_range_low": [
-        "230"
+        "220"
     ],
     "nozzle_temperature_range_high": [
-        "260"
+        "270"
     ],
     "hot_plate_temp": [
         "80"
@@ -42,16 +42,22 @@
         "80"
     ],
     "filament_density": [
-        "1.25"
+        "1.27"
+    ],
+    "filament_cost": [
+        "30"
     ],
     "filament_flow_ratio": [
-        "0.92"
+        "0.95"
     ],
     "filament_max_volumetric_speed": [
-        "7.5"
+        "8"
+    ],
+    "fan_min_speed": [
+        "40"
     ],
     "fan_max_speed": [
-        "40"
+        "90"
     ],
     "close_fan_the_first_x_layers": [
         "3"

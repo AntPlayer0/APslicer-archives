@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "Monoprice",
-    "bed_model": "apslicer_plaque_rond_110x110.stl",
-    "bed_texture": "apslicer_tex_Monoprice_110x110.png",
+    "bed_model": "cura_mp_mini_delta_platform.stl",
+    "bed_texture": "apslicer_bed_texture.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }

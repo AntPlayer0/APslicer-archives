@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "eSun TPU-95A @System",
-    "inherits": "eSun TPU-95A @base",
-    "from": "system",
-    "setting_id": "UxgfELGCMjZQLvbT",
-    "instantiation": "true",
-    "compatible_printers": []
-}

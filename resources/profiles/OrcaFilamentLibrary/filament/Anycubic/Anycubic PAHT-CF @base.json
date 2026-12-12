@@ -12,10 +12,10 @@
         "PAHT-CF"
     ],
     "nozzle_temperature": [
-        "220"
+        "260"
     ],
     "nozzle_temperature_initial_layer": [
-        "220"
+        "270"
     ],
     "nozzle_temperature_range_low": [
         "260"
@@ -45,7 +45,7 @@
         "1.08"
     ],
     "filament_cost": [
-        "20"
+        "80"
     ],
     "filament_flow_ratio": [
         "0.96"
@@ -54,13 +54,13 @@
         "8"
     ],
     "fan_min_speed": [
-        "100"
+        "10"
     ],
     "fan_max_speed": [
-        "100"
+        "40"
     ],
     "close_fan_the_first_x_layers": [
-        "2"
+        "3"
     ],
     "description": "APslicer - réglages repris de OrcaSlicer (fabricants)."
 }

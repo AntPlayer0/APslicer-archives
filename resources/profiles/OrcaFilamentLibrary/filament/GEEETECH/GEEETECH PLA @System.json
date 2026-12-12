@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "GEEETECH PLA @System",
-    "inherits": "GEEETECH PLA @base",
-    "from": "system",
-    "setting_id": "7lU08t1vnaw3EapO",
-    "instantiation": "true",
-    "compatible_printers": []
-}

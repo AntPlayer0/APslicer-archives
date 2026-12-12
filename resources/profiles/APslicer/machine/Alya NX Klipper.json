@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "Kati Hal ARGE",
-    "bed_model": "apslicer_plaque_rect_180x160.stl",
-    "bed_texture": "apslicer_tex_Kati_Hal_ARGE_180x160.png",
+    "bed_model": "cura_alya_nx_platform.stl",
+    "bed_texture": "apslicer_bed_texture.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }

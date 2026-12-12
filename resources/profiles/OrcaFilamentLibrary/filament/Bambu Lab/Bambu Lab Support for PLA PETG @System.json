@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Bambu Lab Support for PLA PETG @System",
-    "inherits": "Bambu Lab Support for PLA PETG @base",
-    "from": "system",
-    "setting_id": "C0oCQcaRcQHSX0sl",
-    "instantiation": "true",
-    "compatible_printers": []
-}

@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "ProtoPasta Proto-pasta HTPLA @System",
+    "inherits": "ProtoPasta Proto-pasta HTPLA @base",
+    "from": "system",
+    "setting_id": "g27MIfOMASzsT9P7",
+    "instantiation": "true",
+    "compatible_printers": []
+}

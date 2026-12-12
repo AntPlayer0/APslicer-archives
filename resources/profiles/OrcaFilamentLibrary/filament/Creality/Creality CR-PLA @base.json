@@ -24,34 +24,34 @@
         "240"
     ],
     "hot_plate_temp": [
-        "50"
+        "60"
     ],
     "hot_plate_temp_initial_layer": [
-        "50"
+        "60"
     ],
     "textured_plate_temp": [
-        "50"
+        "60"
     ],
     "textured_plate_temp_initial_layer": [
-        "50"
+        "60"
     ],
     "eng_plate_temp": [
-        "50"
+        "60"
     ],
     "eng_plate_temp_initial_layer": [
-        "50"
+        "60"
     ],
     "filament_density": [
-        "1.25"
+        "1.24"
     ],
     "filament_cost": [
-        "25"
+        "18"
     ],
     "filament_flow_ratio": [
         "0.95"
     ],
     "filament_max_volumetric_speed": [
-        "18"
+        "16"
     ],
     "fan_min_speed": [
         "100"

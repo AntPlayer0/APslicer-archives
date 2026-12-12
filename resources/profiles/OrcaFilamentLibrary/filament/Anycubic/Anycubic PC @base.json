@@ -12,10 +12,10 @@
         "PC"
     ],
     "nozzle_temperature": [
-        "220"
+        "260"
     ],
     "nozzle_temperature_initial_layer": [
-        "220"
+        "250"
     ],
     "nozzle_temperature_range_low": [
         "250"
@@ -48,19 +48,19 @@
         "20"
     ],
     "filament_flow_ratio": [
-        "0.96"
+        "0.95"
     ],
     "filament_max_volumetric_speed": [
         "12"
     ],
     "fan_min_speed": [
-        "100"
+        "10"
     ],
     "fan_max_speed": [
-        "100"
+        "60"
     ],
     "close_fan_the_first_x_layers": [
-        "1"
+        "3"
     ],
     "description": "APslicer - réglages repris de OrcaSlicer (fabricants)."
 }

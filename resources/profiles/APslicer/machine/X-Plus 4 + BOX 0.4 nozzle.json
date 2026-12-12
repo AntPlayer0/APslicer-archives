@@ -1,104 +1,104 @@
 {
-	"type": "machine",
-	"name": "X-Plus 4 + BOX 0.4 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "SFrXGwS2bp8sVd4s",
-	"instantiation": "true",
-	"machine_max_speed_x": [
-		"600",
-		"600",
-		"600",
-		"600",
-		"600",
-		"600"
-	],
-	"machine_max_speed_y": [
-		"600",
-		"600",
-		"600",
-		"600",
-		"600",
-		"600"
-	],
-	"machine_max_speed_z": [
-		"20",
-		"20",
-		"20",
-		"20",
-		"20",
-		"20"
-	],
-	"machine_max_speed_e": [
-		"30",
-		"30",
-		"30",
-		"30",
-		"30",
-		"30"
-	],
-	"machine_max_acceleration_extruding": [
-		"20000",
-		"20000",
-		"20000",
-		"20000",
-		"20000",
-		"20000"
-	],
-	"machine_max_acceleration_x": [
-		"20000",
-		"20000",
-		"20000",
-		"20000",
-		"20000",
-		"20000"
-	],
-	"machine_max_acceleration_y": [
-		"20000",
-		"20000",
-		"20000",
-		"20000",
-		"20000",
-		"20000"
-	],
-	"printer_model": "X-Plus 4 + BOX",
-	"printer_variant": "0.4",
-	"nozzle_diameter": [
-		"0.4"
-	],
-	"printable_area": [
-		"0x0",
-		"305x0",
-		"305x305",
-		"0x305"
-	],
-	"printable_height": "280",
-	"gcode_flavor": "klipper",
-	"machine_start_gcode": "DISABLE_BOX_HEATER\nG90\nBOX_TEMP_SET VT0=0 VT1=0 VT2=0 VT3=0\nPRINT_START BED=[first_layer_bed_temperature] HOTEND=[first_layer_temperature] CHAMBER=[chamber_temperature] EXTRUDER=[initial_tool]\nSYNC_EXTRUDER_MOTION EXTRUDER=slot[initial_tool] MOTION_QUEUE=extruder\nSET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]\nM83\nM140 S[first_layer_bed_temperature]\nM104 S[first_layer_temperature]\nG0 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0)} Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0)} Z5 F6000\nG0 Z[first_layer_height] F600\nG1 E3 F1800\nG1 X{(min(print_bed_max[0], first_layer_print_min[0] + 80))} E{85 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 2} E{2 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0)} E{85 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 85} E{83 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 2} E{2 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 3} E{82 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 3} Z0\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 6}\nG1 Z1 F600\nSET_PRINT_STATS_INFO CURRENT_LAYER=1\nSYNC_EXTRUDER_MOTION EXTRUDER=slot[initial_tool] MOTION_QUEUE=extruder",
-	"machine_end_gcode": "M141 S0\nM104 S0\nM140 S0\nG1 E-3 F1800\nG0 Z{min(max_print_height, max_layer_z + 3)} F600\nG0 X0 Y0 F12000\n{if max_layer_z < max_print_height / 2}G1 Z{max_print_height / 2 + 10} F600{else}G1 Z{min(max_print_height, max_layer_z + 3)}{endif}",
-	"use_relative_e_distances": "1",
-	"printer_structure": "corexy",
-	"max_layer_height": [
-		"0.3"
-	],
-	"min_layer_height": [
-		"0.08"
-	],
-	"printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"0.8",
-		"0.8",
-		"0.8"
-	],
-	"retraction_speed": [
-		"30",
-		"30",
-		"30"
-	],
-	"z_hop": [
-		"0.4",
-		"0.4",
-		"0.4"
-	],
-	"default_print_profile": "0.20mm Standard Rapide @APslicer"
+    "type": "machine",
+    "name": "X-Plus 4 + BOX 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "SFrXGwS2bp8sVd4s",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "600",
+        "600",
+        "600",
+        "600",
+        "600",
+        "600"
+    ],
+    "machine_max_speed_y": [
+        "600",
+        "600",
+        "600",
+        "600",
+        "600",
+        "600"
+    ],
+    "machine_max_speed_z": [
+        "20",
+        "20",
+        "20",
+        "20",
+        "20",
+        "20"
+    ],
+    "machine_max_speed_e": [
+        "30",
+        "30",
+        "30",
+        "30",
+        "30",
+        "30"
+    ],
+    "machine_max_acceleration_extruding": [
+        "20000",
+        "20000",
+        "20000",
+        "20000",
+        "20000",
+        "20000"
+    ],
+    "machine_max_acceleration_x": [
+        "20000",
+        "20000",
+        "20000",
+        "20000",
+        "20000",
+        "20000"
+    ],
+    "machine_max_acceleration_y": [
+        "20000",
+        "20000",
+        "20000",
+        "20000",
+        "20000",
+        "20000"
+    ],
+    "printer_model": "X-Plus 4 + BOX",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "305x0",
+        "305x305",
+        "0x305"
+    ],
+    "printable_height": "280",
+    "gcode_flavor": "klipper",
+    "machine_start_gcode": "DISABLE_BOX_HEATER\nG90\nBOX_TEMP_SET VT0=0 VT1=0 VT2=0 VT3=0\nPRINT_START BED=[first_layer_bed_temperature] HOTEND=[first_layer_temperature] CHAMBER=[chamber_temperature] EXTRUDER=[initial_tool]\nSYNC_EXTRUDER_MOTION EXTRUDER=slot[initial_tool] MOTION_QUEUE=extruder\nSET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]\nM83\nM140 S[first_layer_bed_temperature]\nM104 S[first_layer_temperature]\nG0 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0)} Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0)} Z5 F6000\nG0 Z[first_layer_height] F600\nG1 E3 F1800\nG1 X{(min(print_bed_max[0], first_layer_print_min[0] + 80))} E{85 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 2} E{2 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0)} E{85 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 85} E{83 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 2} E{2 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 3} E{82 * 0.5 * first_layer_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 3} Z0\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 6}\nG1 Z1 F600\nSET_PRINT_STATS_INFO CURRENT_LAYER=1\nSYNC_EXTRUDER_MOTION EXTRUDER=slot[initial_tool] MOTION_QUEUE=extruder",
+    "machine_end_gcode": "M141 S0\nM104 S0\nM140 S0\nG1 E-3 F1800\nG0 Z{min(max_print_height, max_layer_z + 3)} F600\nG0 X0 Y0 F12000\n{if max_layer_z < max_print_height / 2}G1 Z{max_print_height / 2 + 10} F600{else}G1 Z{min(max_print_height, max_layer_z + 3)}{endif}",
+    "use_relative_e_distances": "1",
+    "printer_structure": "corexy",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "0.8",
+        "0.8",
+        "0.8"
+    ],
+    "retraction_speed": [
+        "30",
+        "30",
+        "30"
+    ],
+    "z_hop": [
+        "0.4",
+        "0.4",
+        "0.4"
+    ],
+    "default_print_profile": "0.20mm Standard Rapide @APslicer"
 }

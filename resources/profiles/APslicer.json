@@ -1,6 +1,6 @@
 {
 	"name": "APslicer",
-	"version": "01.2612.12.1819",
+	"version": "01.2612.11.2237",
 	"force_update": "0",
 	"description": "APslicer : imprimantes absentes d'OrcaSlicer (anciennes, grand format, nouveautés)",
 	"machine_model_list": [
@@ -1887,6 +1887,10 @@
 		{
 			"name": "D12 500 PRO M2 MONO DUAL PoopTool Klipper",
 			"sub_path": "machine/D12 500 PRO M2 MONO DUAL PoopTool Klipper.json"
+		},
+		{
+			"name": "D12 500 PRO SMARTPAD DIRECT Klipper",
+			"sub_path": "machine/D12 500 PRO SMARTPAD DIRECT Klipper.json"
 		},
 		{
 			"name": "DMS DP5",
@@ -10832,6 +10836,10 @@
 		{
 			"name": "D12 500 PRO M2 MONO DUAL PoopTool Klipper 0.4 nozzle",
 			"sub_path": "machine/D12 500 PRO M2 MONO DUAL PoopTool Klipper 0.4 nozzle.json"
+		},
+		{
+			"name": "D12 500 PRO SMARTPAD DIRECT Klipper 0.4 nozzle",
+			"sub_path": "machine/D12 500 PRO SMARTPAD DIRECT Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "DMS DP5 0.5 nozzle",

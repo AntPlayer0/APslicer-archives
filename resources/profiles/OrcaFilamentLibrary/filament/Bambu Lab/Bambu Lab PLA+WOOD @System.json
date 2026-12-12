@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Bambu Lab PLA+WOOD @System",
-    "inherits": "Bambu Lab PLA+WOOD @base",
-    "from": "system",
-    "setting_id": "vt0mx98F80znlpHz",
-    "instantiation": "true",
-    "compatible_printers": []
-}

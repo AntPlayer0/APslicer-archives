@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "Printrbot",
-    "bed_model": "apslicer_plaque_rect_100x100.stl",
-    "bed_texture": "apslicer_tex_Printrbot_100x100.png",
+    "bed_model": "cura_printrbot_play.stl",
+    "bed_texture": "apslicer_bed_texture.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }

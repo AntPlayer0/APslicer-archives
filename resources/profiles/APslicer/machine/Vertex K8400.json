@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "Velleman",
-    "bed_model": "apslicer_plaque_rect_200x200.stl",
-    "bed_texture": "apslicer_tex_Velleman_200x200.png",
+    "bed_model": "cura_Vertex_build_panel.stl",
+    "bed_texture": "apslicer_bed_texture.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }

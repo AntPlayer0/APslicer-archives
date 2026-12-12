@@ -1678,3 +1678,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - tvrrug Round2 Klipper
 - uBuild-3D Mr Bot 280
 - uBuild-3D Mr Bot 280 Klipper
+
+## Plateaux d'origine
+Les modèles 3D de plateau dont le nom commence par `cura_` viennent du projet libre Cura (Ultimaker/Cura, dossier resources/meshes, licence LGPL), simplifiés pour APslicer.

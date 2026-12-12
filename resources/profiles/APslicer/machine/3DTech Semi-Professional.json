@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "3DTech",
-    "bed_model": "apslicer_plaque_rect_250x250.stl",
-    "bed_texture": "apslicer_tex_3DTech_250x250.png",
+    "bed_model": "cura_3dtech_semi_professional_platform.stl",
+    "bed_texture": "apslicer_bed_texture.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }
