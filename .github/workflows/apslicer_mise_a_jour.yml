@@ -37,11 +37,12 @@ jobs:
 
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
+          python-version: '3.13'
 
       - name: Outils
         run: |
-          python -m pip install --quiet pillow polib numpy trimesh shapely fast_simplification mapbox_earcut cairocffi
+          # mêmes versions que celles qui ont servi à vérifier APslicer 2 (sinon les plateaux et images changent)
+          python -m pip install --quiet pillow==13.0.0.post1 polib==1.2.0 numpy==2.5.3 trimesh==5.2.4 shapely==2.2.0 fast_simplification==0.2.0 mapbox_earcut==2.1.0 cairocffi==1.7.1 networkx==3.7 lxml==6.1.3 scipy==1.18.1
           # police libre pour écrire la marque sur les plaques et les dessins
           [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] || { sudo apt-get update -q || true; sudo apt-get install -y -q fonts-dejavu-core; }
 
@@ -54,10 +55,24 @@ jobs:
       - name: Test officiel OrcaSlicer (chargement et tranchage des profils)
         continue-on-error: true
         run: |
+          cd "$RUNNER_TEMP"
           curl -fsSL -o validator https://github.com/OrcaSlicer/OrcaSlicer/releases/download/nightly-builds/OrcaSlicer_profile_validator_Linux_Ubuntu2404_nightly || exit 0
           chmod +x validator
-          ./validator -p "$PWD/resources/profiles" -l 2 2>&1 | tail -20
-          ./validator -p "$PWD/resources/profiles" -s -l 2 2>&1 | tail -20
+          ./validator -p "$GITHUB_WORKSPACE/resources/profiles" -l 2 2>&1 | tail -20
+          ./validator -p "$GITHUB_WORKSPACE/resources/profiles" -s -l 2 2>&1 | tail -20
+
+      - name: Garde-fou (rien ne doit disparaitre)
+        run: |
+          # On compare avec la version d'avant : si des imprimantes, filaments ou vrais plateaux disparaissent, on n'enregistre rien.
+          avant() { git ls-tree -r --name-only HEAD "$1" | grep -c "$2" || true; }
+          apres() { find "$1" -type f | grep -c "$2" || true; }
+          ok=1
+          for x in "resources/profiles/APslicer/machine:.json" "resources/profiles/OrcaFilamentLibrary/filament:.json" "resources/profiles/APslicer:cura_.*\.stl"; do
+            d=${x%%:*}; m=${x#*:}; a=$(avant "$d" "$m"); b=$(apres "$d" "$m")
+            echo "$d ($m) : $a avant, $b après"
+            [ "$b" -lt $(( a * 98 / 100 )) ] && ok=0
+          done
+          [ $ok = 1 ] || { echo "::error::Des imprimantes, filaments ou plateaux disparaitraient : rien n'est enregistré"; exit 1; }
 
       - name: Nouvelle version si quelque chose a change
         run: |
@@ -70,7 +85,7 @@ jobs:
           [ "${GITHUB_REF_NAME}" = "apslicer-2" ] && NV="$V"
           echo "$NV" > apslicer/VERSION
           python apslicer/rebrand.py
-          git add -A
+          git add -A resources/profiles version.inc src CMakeLists.txt scripts resources apslicer
           git commit -m "APslicer $NV : mise a jour automatique (OrcaSlicer, imprimantes, filaments)"
           git push origin HEAD:${GITHUB_REF_NAME}
 
@@ -81,9 +96,9 @@ jobs:
           # APslicer 2 : version de test Windows (compilation, tests, découpe de toutes les imprimantes) ;
           # si tout réussit, le brouillon de la version est mis à jour tout seul
           if [ "${GITHUB_REF_NAME}" = "apslicer-2" ]; then
-            gh workflow run apslicer_windows_rapide.yml --ref apslicer-2
+            gh workflow run apslicer_windows_rapide.yml -R ${{ github.repository }} --ref apslicer-2
           else
-            gh workflow run build_all.yml --ref ${GITHUB_REF_NAME}
+            gh workflow run build_all.yml -R ${{ github.repository }} --ref ${GITHUB_REF_NAME}
           fi
 
   # Chaque lundi, la même mise à jour est faite aussi sur APslicer 2 (les lancements programmés ne partent que de main)
