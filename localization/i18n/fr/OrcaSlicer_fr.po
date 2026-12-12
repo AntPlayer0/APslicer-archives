@@ -38559,6 +38559,12 @@ msgstr "Couleur du texte"
 msgid "Background colour"
 msgstr "Couleur du fond"
 
+# AI Translated
+msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
+msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
+msgstr[0] "%1% réglage venait d'un autre slicer : il a été rattaché au réglage APslicer le plus proche pour ton imprimante, toutes ses valeurs sont gardées."
+msgstr[1] "%1% réglages venaient d'un autre slicer : ils ont été rattachés au réglage APslicer le plus proche pour ton imprimante, toutes leurs valeurs sont gardées."
+
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"
 

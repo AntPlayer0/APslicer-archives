@@ -118,6 +118,14 @@ except ImportError:
     pass
 
 
+# nouvelles phrases avec pluriel d'APslicer : msgid -> (msgid au pluriel, singulier, pluriel)
+PLURIELS_NOUVEAUX = {
+    '%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept.': (
+        '%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept.',
+        "%1% réglage venait d'un autre slicer : il a été rattaché au réglage APslicer le plus proche pour ton imprimante, toutes ses valeurs sont gardées.",
+        "%1% réglages venaient d'un autre slicer : ils ont été rattachés au réglage APslicer le plus proche pour ton imprimante, toutes leurs valeurs sont gardées."),
+}
+
 # phrases avec pluriel (singulier, pluriel)
 PLURIELS_FR = {
     'Object (%1%) has duplicated connectors. Some connectors may be missing in slicing result.\nPlease report to the OrcaSlicer team in which scenario this issue happened.\nThank you.': (
@@ -141,6 +149,11 @@ def ajoute_fr(racine):
         e = po.find(msgid)
         if e is not None and e.msgid_plural and e.msgstr_plural != {0: sing, 1: plur}:
             e.msgstr_plural = {0: sing, 1: plur}; n += 1
+    for msgid, (pluriel, sing, plur) in PLURIELS_NOUVEAUX.items():
+        e = po.find(msgid)
+        if e is None:
+            po.append(polib.POEntry(msgid=msgid, msgid_plural=pluriel, msgstr_plural={0: sing, 1: plur}, tcomment='AI Translated'))
+            n += 1
     if n: po.save(po_path)
     return n
 

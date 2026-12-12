@@ -1,4 +1,6 @@
 #include "MainFrame.hpp"
+#include "APslicerReparent.hpp"
+#include "format.hpp"
 #include "APslicerMods.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "ToolbarCustomizeDialog.hpp"
@@ -4355,6 +4357,8 @@ void MainFrame::load_config_file()
             MessageDialog(this, wxString::Format(_L("Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed."),
                                                  foreign.converted, foreign.skipped), _L("Import from another slicer"), wxOK).ShowModal();
     }
+    int apslicer_rattaches = 0; // APslicer : réglages d un autre slicer dont le parent n existe pas ici
+    cfiles = apimport::rattacher_parents(cfiles, (boost::filesystem::path(data_dir()) / "apslicer_import").string(), *wxGetApp().preset_bundle, apslicer_rattaches);
     cfiles = import_configs(cfiles, [this](std::string const & name) {
             ConfigsOverwriteConfirmDialog dlg(this, from_u8(name), false);
             int           res = dlg.ShowModal();
@@ -4365,6 +4369,9 @@ void MainFrame::load_config_file()
         "There are %d configs imported. (Only non-system and compatible configs)", cfiles.size()), cfiles.size());
     if(cfiles.empty())
         msg += _L("\nHint: Make sure you have added the corresponding printer before importing the configs.");
+    if (apslicer_rattaches > 0) // APslicer
+        msg += "\n" + format_wxstr(_L_PLURAL("%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept.",
+                                "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept.", apslicer_rattaches), apslicer_rattaches);
     MessageDialog dlg2(this,msg ,
                         _L("Import result"), wxOK);
     dlg2.ShowModal();

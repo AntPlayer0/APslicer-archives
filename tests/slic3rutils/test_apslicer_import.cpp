@@ -104,3 +104,38 @@ TEST_CASE("a Cura profile converts to valid APslicer presets", "[APslicer][Impor
     }
     boost::filesystem::remove_all(out);
 }
+
+#include "slic3r/GUI/APslicerReparent.hpp"
+
+TEST_CASE("settings from Creality Print attach to the closest APslicer preset", "[APslicer][Import]")
+{
+    using Slic3r::GUI::apimport::meilleur_parent;
+    // vrais noms des préréglages système Creality K1 Max livrés avec APslicer
+    const std::vector<std::string> process = {
+        "0.08mm SuperDetail @Creality K1Max (0.4 nozzle)", "0.12mm Fine @Creality K1Max (0.4 nozzle)",
+        "0.16mm Optimal @Creality K1Max (0.4 nozzle)",     "0.20mm Standard @Creality K1Max (0.4 nozzle)",
+        "0.24mm Draft @Creality K1Max (0.4 nozzle)",       "0.24mm Optimal @Creality K1Max (0.6 nozzle)",
+        "0.30mm Standard @Creality K1Max (0.6 nozzle)",    "0.32mm Optimal @Creality K1Max (0.8 nozzle)"};
+    // le nom écrit par Creality Print n'existe pas : même couche (0,24 mm) et même buse (0,4 mm)
+    CHECK(meilleur_parent("0.24mm Standard @Creality K1 Max 0.4 nozzle", process, false) == "0.24mm Draft @Creality K1Max (0.4 nozzle)");
+    CHECK(meilleur_parent("0.20mm Standard @Creality K1 Max 0.4 nozzle", process, false) == "0.20mm Standard @Creality K1Max (0.4 nozzle)");
+    CHECK(meilleur_parent("0.30mm Standard @Creality K1 Max 0.6 nozzle", process, false) == "0.30mm Standard @Creality K1Max (0.6 nozzle)");
+
+    const std::vector<std::string> filaments = {"Generic PETG @K1 Max_CFS-C-all", "Generic PLA @K1 Max_CFS-C-all",
+                                                "Generic PLA-CF @K1 Max_CFS-C-all", "Generic PLA-Silk @K1 Max_CFS-C-all",
+                                                "Creality Generic PLA @K1-all"};
+    CHECK(meilleur_parent("Generic PLA @Creality K1 Max 0.4 nozzle", filaments, true) == "Generic PLA @K1 Max_CFS-C-all");
+
+    // le fichier exporté par Creality Print : tous ses réglages sont de vrais réglages APslicer
+    boost::nowide::ifstream in(std::string(TEST_DATA_DIR) + "/apslicer/creality_print_process.json");
+    const nlohmann::json j = nlohmann::json::parse(in);
+    int inconnus = 0;
+    for (auto it = j.begin(); it != j.end(); ++it) {
+        const std::string k = it.key();
+        if (k == "base_id" || k == "from" || k == "inherits" || k == "is_custom_defined" || k == "name" || k == "version" ||
+            k == "print_settings_id")
+            continue;
+        if (print_config_def.get(k) == nullptr) { INFO(k); ++inconnus; }
+    }
+    CHECK(inconnus == 0);
+}

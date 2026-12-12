@@ -359,6 +359,19 @@ def appliquer(patch):
          r'                     [this](wxCommandEvent &) { ApslicerModsDialog(this).ShowModal(); });\n'),
     ])
 
+    # Import de réglages Creality Print / Bambu Studio / Orca : rattachés au préréglage le plus proche si leur parent n'existe pas
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerReparent\.hpp")([\s\S]*?#include "MainFrame\.hpp"\n)'), r'\1#include "APslicerReparent.hpp"\n#include "format.hpp"\n'),
+        (re.compile(r'\A(?![\s\S]*apimport::rattacher_parents)([\s\S]*?)(    cfiles = import_configs\(cfiles, \[this\]\(std::string const & name\) \{\n)'),
+         r'\1    int apslicer_rattaches = 0; // APslicer : réglages d un autre slicer dont le parent n existe pas ici\n'
+         r'    cfiles = apimport::rattacher_parents(cfiles, (boost::filesystem::path(data_dir()) / "apslicer_import").string(), *wxGetApp().preset_bundle, apslicer_rattaches);\n'
+         r'\2'),
+        (re.compile(r'(    if\(cfiles\.empty\(\)\)\n        msg \+= _L\("\\nHint: Make sure you have added the corresponding printer before importing the configs\."\);\n)(?!    if \(apslicer_rattaches)'),
+         r'\1    if (apslicer_rattaches > 0) // APslicer\n'
+         r'        msg += "\\n" + format_wxstr(_L_PLURAL("%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept.",\n'
+         r'                                "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept.", apslicer_rattaches), apslicer_rattaches);\n'),
+    ])
+
     # imprimante dont les réglages n'ont qu'une source fragile : le dire tout de suite (point 12)
     patch('src/slic3r/GUI/Plater.cpp', [
         (re.compile(r'\A(?![\s\S]*APslicer : réglages à vérifier)([\s\S]*?    case Preset::TYPE_PRINTER:\n    \{\n        update_all_preset_comboboxes\(\);\n)'),
