@@ -116,6 +116,8 @@ try:
     AJOUTS_FR.update(_FR3)
     from patch_categories import FR as _FR4
     AJOUTS_FR.update(_FR4)
+    from patch_outils import FR as _FR5
+    AJOUTS_FR.update(_FR5)
 except ImportError:
     pass
 

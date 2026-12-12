@@ -38597,6 +38597,10 @@ msgstr "Jupe et bordure"
 msgid "Output options"
 msgstr "Options de sortie"
 
+# AI Translated
+msgid "Delete all"
+msgstr "Tout supprimer"
+
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"
 

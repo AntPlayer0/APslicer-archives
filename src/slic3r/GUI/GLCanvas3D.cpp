@@ -8657,6 +8657,35 @@ bool GLCanvas3D::_init_main_toolbar()
     if (!m_main_toolbar.add_item(item))
         return false;
 
+    // APslicer : outils de la barre de PrusaSlicer (déjà dans les menus et raccourcis d'APslicer)
+    for (const auto& [nom, icone, bulle, evenement] : std::vector<std::tuple<const char*, const char*, const char*, wxEventType>>{
+             {"delete", "aps_delete", L("Delete"), EVT_GLTOOLBAR_DELETE},
+             {"deleteall", "aps_delete_all", L("Delete all"), EVT_GLTOOLBAR_DELETE_ALL},
+             {"copy", "aps_copy", L("Copy"), EVT_GLTOOLBAR_COPY},
+             {"paste", "aps_paste", L("Paste"), EVT_GLTOOLBAR_PASTE}}) {
+        item.name          = nom;
+        item.icon_filename = std::string(icone) + (m_is_dark ? "_dark.svg" : ".svg");
+        item.tooltip       = _u8L(bulle);
+        item.sprite_id++;
+        item.left.toggable        = false;
+        item.left.render_callback = nullptr;
+        const wxEventType ev      = evenement;
+        item.left.action_callback = [this, ev]() { if (m_canvas != nullptr) wxPostEvent(m_canvas, SimpleEvent(ev)); };
+        item.visibility_callback  = GLToolbarItem::Default_Visibility_Callback;
+        const std::string n       = nom;
+        item.enabling_callback    = [n]() -> bool {
+            Plater* p = wxGetApp().plater();
+            if (p == nullptr) return false;
+            if (n == "delete") return p->can_delete();
+            if (n == "deleteall") return p->can_delete_all();
+            if (n == "copy") return p->can_copy_to_clipboard();
+            return p->can_paste_from_clipboard();
+        };
+        if (!m_main_toolbar.add_item(item))
+            return false;
+    }
+
+
     const ToolbarLayout layout = load_toolbar_layout();
     m_main_toolbar.apply_layout(layout.main);
     m_main_toolbar.set_groups(layout.groups);

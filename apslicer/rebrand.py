@@ -498,6 +498,9 @@ patch_couleurs.appliquer(patch)
 # 5c) catégories des réglages d'impression façon PrusaSlicer (apslicer/patch_categories.py)
 import patch_categories
 patch_categories.appliquer(patch)
+# 5d) outils de la barre au-dessus du plateau (apslicer/patch_outils.py)
+import patch_outils
+patch_outils.appliquer(patch)
 
 # 4l) page GitHub : le README est celui d'APslicer
 shutil.copy(os.path.join(ROOT, 'apslicer/README_PUBLIC.md'), os.path.join(ROOT, 'README.md'))
