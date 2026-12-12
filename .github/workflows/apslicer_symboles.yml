@@ -2,7 +2,11 @@ name: APslicer - lire un plantage (symboles)
 
 # Traduit les adresses d'un journal de plantage Windows (crash_*.log, « 0x1:0x... OrcaSlicer.dll »)
 # en noms de fonctions et lignes de code, avec les symboles (PDB) de la même compilation.
+# Sur APslicer 2 : écrire « run_id » sur la 1re ligne et les décalages sur la 2e dans apslicer/plantage.txt, puis pousser.
 on:
+  push:
+    branches: [apslicer-2]
+    paths: ['apslicer/plantage.txt']
   workflow_dispatch:
     inputs:
       run_id:
@@ -20,9 +24,18 @@ jobs:
   symboles:
     runs-on: windows-latest
     steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: apslicer/plantage.txt
+      - name: Quelle compilation
+        id: q
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.run_id }}" ]; then echo "run=${{ inputs.run_id }}" >> $GITHUB_OUTPUT; echo "dec=${{ inputs.decalages }}" >> $GITHUB_OUTPUT
+          else echo "run=$(sed -n 1p apslicer/plantage.txt | tr -d '\r ')" >> $GITHUB_OUTPUT; echo "dec=$(sed -n 2p apslicer/plantage.txt | tr -d '\r')" >> $GITHUB_OUTPUT; fi
       - uses: actions/download-artifact@v5
         with:
-          run-id: ${{ inputs.run_id }}
+          run-id: ${{ steps.q.outputs.run }}
           github-token: ${{ github.token }}
           pattern: "*"
           path: art
@@ -44,7 +57,7 @@ jobs:
           Write-Host ".text VirtualAddress = $va"
           $text = [Convert]::ToInt64($va.Replace("0x",""), 16)
           # adresse relative à l'image = adresse de la section 1 + décalage
-          foreach ($d in "${{ inputs.decalages }}".Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries)) {
+          foreach ($d in "${{ steps.q.outputs.dec }}".Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries)) {
             $a = $text + [Convert]::ToInt64($d.Replace("0x",""), 16)
             Write-Host "=== $d"
             & $sym --obj="$($dll.FullName)" --relative-address --inlining --demangle ("0x{0:X}" -f $a)
