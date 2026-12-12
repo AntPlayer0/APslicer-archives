@@ -1244,6 +1244,16 @@
   "source": "PrusaSlicer",
   "titre": "Taz6 Aero"
  },
+ "tevo_tarantula": {
+  "auteur": "Lorenzo Bombardini",
+  "image": "https://cdn.thingiverse.com/renders/7b/70/c9/39/90/d36c4cd3694d86c5b11b7a595fbc3056_display_large.jpg",
+  "imprimante": "Tevo Tarantula",
+  "licence": "CC0 1.0",
+  "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://www.thingiverse.com/thing:2620396",
+  "source": "Openverse",
+  "titre": "Tevo Tarantula Base Support SX"
+ },
  "trimaker_cosmos_ii": {
   "auteur": "PrusaSlicer",
   "imprimante": "Trimaker Cosmos II",
@@ -1275,6 +1285,16 @@
   "page": "https://github.com/prusa3d/PrusaSlicer",
   "source": "PrusaSlicer",
   "titre": "Trimaker Nebula"
+ },
+ "tronxy_x1": {
+  "auteur": "Jose Miguels Santos",
+  "image": "https://cdn.thingiverse.com/renders/ee/4c/6b/06/67/5e29d61fa5f2a4bd78c85cfeea65971d_display_large.jpg",
+  "imprimante": "Tronxy X1",
+  "licence": "CC0 1.0",
+  "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://www.thingiverse.com/thing:2658584",
+  "source": "Openverse",
+  "titre": "Tronxy X1 ventilator"
  },
  "ultimaker_2_extended": {
   "auteur": "Guy Sie",
@@ -1318,6 +1338,16 @@
   "lien_licence": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ultimaker_3.jpg",
   "titre": "File:Ultimaker 3.jpg"
+ },
+ "ultimaker_original": {
+  "auteur": "Guy Sie from Utrecht, Netherlands",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Ultimaker_History_-_5_Ultimaker_Original_%2828127007460%29.jpg",
+  "imprimante": "Ultimaker Original",
+  "licence": "CC BY-SA 2.0",
+  "lien_licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=50259036",
+  "source": "Openverse",
+  "titre": "File:Ultimaker History - 5 Ultimaker Original (28127007460).jpg"
  },
  "ultimaker_s_line": {
   "auteur": "PrusaSlicer",
@@ -1615,6 +1645,16 @@
   "lien_licence": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Wanhao_Duplicator_4S_(360%C2%B0_turntable_view)_(16032889293).jpg",
   "titre": "File:Wanhao Duplicator 4S (360° turntable view) (16032889293).jpg"
+ },
+ "wanhao_duplicator_i3": {
+  "auteur": "Creative Tools",
+  "image": "https://live.staticflickr.com/7564/27889431640_993bb24f93_b.jpg",
+  "imprimante": "Wanhao Duplicator i3",
+  "licence": "CC BY 2.0",
+  "lien_licence": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/33907867@N02/27889431640",
+  "source": "Openverse",
+  "titre": "Wanhao - Duplicator i3 V2 3456x1944"
  },
  "x_plus_4_box": {
   "auteur": "PrusaSlicer",

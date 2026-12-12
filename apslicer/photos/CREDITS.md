@@ -156,15 +156,18 @@ Photos sous licence libre (Wikimedia Commons, Openverse) et images reprises des 
 | SV02  SV02 BLTOUCH | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : SV02 / SV02 BLTOUCH](https://github.com/prusa3d/PrusaSlicer) |
 | SV03  SV03 BLTOUCH | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : SV03 / SV03 BLTOUCH](https://github.com/prusa3d/PrusaSlicer) |
 | Taz6 Aero | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Taz6 Aero](https://github.com/prusa3d/PrusaSlicer) |
+| Tevo Tarantula | Lorenzo Bombardini | CC0 1.0 | [Openverse : Tevo Tarantula Base Support SX](https://www.thingiverse.com/thing:2620396) |
 | Trimaker Cosmos II | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Trimaker Cosmos II](https://github.com/prusa3d/PrusaSlicer) |
 | Trimaker Nebula | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Trimaker Nebula](https://github.com/prusa3d/PrusaSlicer) |
 | Trimaker Nebula Cloud | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Trimaker Nebula Cloud](https://github.com/prusa3d/PrusaSlicer) |
 | Trimaker Nebula Plus | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Trimaker Nebula](https://github.com/prusa3d/PrusaSlicer) |
+| Tronxy X1 | Jose Miguels Santos | CC0 1.0 | [Openverse : Tronxy X1 ventilator](https://www.thingiverse.com/thing:2658584) |
 | Ultimaker 2 Extended | Guy Sie | CC BY-SA 2.0 | [Wikimedia Commons : File:Ultimaker History - 7 Ultimaker 2 Extended.png](https://commons.wikimedia.org/wiki/File:Ultimaker_History_-_7_Ultimaker_2_Extended.png) |
 | Ultimaker 2 Extended with Olsson | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Ultimaker 2](https://github.com/prusa3d/PrusaSlicer) |
 | Ultimaker 2 Go | Guy Sie | CC BY-SA 2.0 | [Wikimedia Commons : File:Ultimaker Product - 3 Ultimaker 2 Go.png](https://commons.wikimedia.org/wiki/File:Ultimaker_Product_-_3_Ultimaker_2_Go.png) |
 | Ultimaker 2 with Olsson Block | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Ultimaker 2](https://github.com/prusa3d/PrusaSlicer) |
 | Ultimaker 3 | DirkvdM | CC BY-SA 4.0 | [Wikimedia Commons : File:Ultimaker 3.jpg](https://commons.wikimedia.org/wiki/File:Ultimaker_3.jpg) |
+| Ultimaker Original | Guy Sie from Utrecht, Netherlands | CC BY-SA 2.0 | [Openverse : File:Ultimaker History - 5 Ultimaker Original (28127007460).jpg](https://commons.wikimedia.org/w/index.php?curid=50259036) |
 | Ultimaker S-line | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Ultimaker S-line](https://github.com/prusa3d/PrusaSlicer) |
 | Ultra One | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Ultra One](https://github.com/prusa3d/PrusaSlicer) |
 | Ultra One Duplication Mode | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Ultra One (Duplication Mode)](https://github.com/prusa3d/PrusaSlicer) |
@@ -202,6 +205,7 @@ Photos sous licence libre (Wikimedia Commons, Openverse) et images reprises des 
 | VORON2 350mm Afterburner | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : VORON2 350mm (Afterburner)](https://github.com/prusa3d/PrusaSlicer) |
 | VORON2 350mm Mobius | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : VORON2 350mm (Mobius)](https://github.com/prusa3d/PrusaSlicer) |
 | Wanhao Duplicator 4S | Creative Tools from Halmstad, Sweden | CC BY 2.0 | [Wikimedia Commons : File:Wanhao Duplicator 4S (360° turntable view) (16032889293).jpg](https://commons.wikimedia.org/wiki/File:Wanhao_Duplicator_4S_(360%C2%B0_turntable_view)_(16032889293).jpg) |
+| Wanhao Duplicator i3 | Creative Tools | CC BY 2.0 | [Openverse : Wanhao - Duplicator i3 V2 3456x1944](https://www.flickr.com/photos/33907867@N02/27889431640) |
 | X-Plus 4 + BOX | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : X-Plus 4](https://github.com/prusa3d/PrusaSlicer) |
 | Zonestar Z5 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Zonestar Z5](https://github.com/prusa3d/PrusaSlicer) |
 | Zonestar Z5X | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Zonestar Z5X](https://github.com/prusa3d/PrusaSlicer) |
