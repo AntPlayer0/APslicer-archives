@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Creality Ender PLA @base",
+    "inherits": "fdm_filament_pla",
+    "from": "system",
+    "filament_id": "OFIZZjA3",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Creality"
+    ],
+    "filament_type": [
+        "PLA"
+    ],
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "220"
+    ],
+    "nozzle_temperature_range_low": [
+        "205"
+    ],
+    "nozzle_temperature_range_high": [
+        "235"
+    ],
+    "filament_density": [
+        "1.25"
+    ],
+    "default_filament_colour": [
+        "#FFFFFF"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "55"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "55"
+    ],
+    "textured_plate_temp": [
+        "55"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "55"
+    ],
+    "eng_plate_temp": [
+        "55"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "55"
+    ]
+}

@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Prusament TPU-95A @base",
+    "inherits": "fdm_filament_tpu",
+    "from": "system",
+    "filament_id": "OFx9rTLn",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Prusament"
+    ],
+    "filament_type": [
+        "TPU"
+    ],
+    "nozzle_temperature": [
+        "230"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "230"
+    ],
+    "nozzle_temperature_range_low": [
+        "215"
+    ],
+    "nozzle_temperature_range_high": [
+        "245"
+    ],
+    "filament_density": [
+        "1.25"
+    ],
+    "default_filament_colour": [
+        "#F9F3E5"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "65"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "65"
+    ],
+    "textured_plate_temp": [
+        "65"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "65"
+    ],
+    "eng_plate_temp": [
+        "65"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "65"
+    ]
+}

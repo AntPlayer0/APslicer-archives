@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Protopasta HT PLA @System",
-    "inherits": "Protopasta HT PLA @base",
-    "from": "system",
-    "setting_id": "5uC8ZBhHCs79qnAt",
-    "instantiation": "true",
-    "compatible_printers": []
-}

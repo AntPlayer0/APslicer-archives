@@ -12,55 +12,40 @@
         "PLA-CF"
     ],
     "nozzle_temperature": [
-        "230"
+        "240"
     ],
     "nozzle_temperature_initial_layer": [
-        "230"
+        "240"
     ],
     "nozzle_temperature_range_low": [
-        "210"
+        "225"
     ],
     "nozzle_temperature_range_high": [
-        "250"
-    ],
-    "hot_plate_temp": [
-        "65"
-    ],
-    "hot_plate_temp_initial_layer": [
-        "65"
-    ],
-    "textured_plate_temp": [
-        "65"
-    ],
-    "textured_plate_temp_initial_layer": [
-        "65"
-    ],
-    "eng_plate_temp": [
-        "65"
-    ],
-    "eng_plate_temp_initial_layer": [
-        "65"
+        "255"
     ],
     "filament_density": [
         "1.22"
     ],
-    "filament_cost": [
-        "31.99"
+    "default_filament_colour": [
+        "#000000"
     ],
-    "filament_flow_ratio": [
-        "0.98"
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "45"
     ],
-    "filament_max_volumetric_speed": [
-        "15"
+    "hot_plate_temp_initial_layer": [
+        "45"
     ],
-    "fan_min_speed": [
-        "60"
+    "textured_plate_temp": [
+        "45"
     ],
-    "fan_max_speed": [
-        "80"
+    "textured_plate_temp_initial_layer": [
+        "45"
     ],
-    "close_fan_the_first_x_layers": [
-        "1"
+    "eng_plate_temp": [
+        "45"
     ],
-    "description": "APslicer - réglages repris de OrcaSlicer (fabricants)."
+    "eng_plate_temp_initial_layer": [
+        "45"
+    ]
 }

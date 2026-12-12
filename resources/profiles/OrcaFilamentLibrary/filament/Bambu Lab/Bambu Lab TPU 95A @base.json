@@ -24,22 +24,22 @@
         "250"
     ],
     "hot_plate_temp": [
-        "45"
+        "35"
     ],
     "hot_plate_temp_initial_layer": [
-        "45"
+        "35"
     ],
     "textured_plate_temp": [
-        "45"
+        "35"
     ],
     "textured_plate_temp_initial_layer": [
-        "45"
+        "35"
     ],
     "eng_plate_temp": [
-        "45"
+        "35"
     ],
     "eng_plate_temp_initial_layer": [
-        "45"
+        "35"
     ],
     "filament_density": [
         "1.22"

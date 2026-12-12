@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "add north E - PLA @System",
+    "inherits": "add north E - PLA @base",
+    "from": "system",
+    "setting_id": "NNJ4Wynql9MvmcKL",
+    "instantiation": "true",
+    "compatible_printers": []
+}

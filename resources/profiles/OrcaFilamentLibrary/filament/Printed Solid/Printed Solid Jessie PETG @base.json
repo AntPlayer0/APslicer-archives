@@ -12,58 +12,40 @@
         "PETG"
     ],
     "nozzle_temperature": [
-        "245"
+        "240"
     ],
     "nozzle_temperature_initial_layer": [
-        "245"
+        "240"
     ],
     "nozzle_temperature_range_low": [
-        "230"
+        "225"
     ],
     "nozzle_temperature_range_high": [
-        "260"
-    ],
-    "hot_plate_temp": [
-        "90"
-    ],
-    "hot_plate_temp_initial_layer": [
-        "85"
-    ],
-    "textured_plate_temp": [
-        "90"
-    ],
-    "textured_plate_temp_initial_layer": [
-        "85"
-    ],
-    "eng_plate_temp": [
-        "90"
-    ],
-    "eng_plate_temp_initial_layer": [
-        "85"
+        "255"
     ],
     "filament_density": [
         "1.27"
     ],
-    "filament_cost": [
-        "22"
-    ],
-    "filament_flow_ratio": [
-        "1"
-    ],
-    "filament_max_volumetric_speed": [
-        "7"
-    ],
-    "fan_min_speed": [
-        "30"
-    ],
-    "fan_max_speed": [
-        "50"
-    ],
-    "close_fan_the_first_x_layers": [
-        "3"
-    ],
     "default_filament_colour": [
-        "#FF8000"
+        "#221E21"
     ],
-    "description": "APslicer - réglages repris de PrusaSlicer."
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "80"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "80"
+    ],
+    "textured_plate_temp": [
+        "80"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "80"
+    ],
+    "eng_plate_temp": [
+        "80"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "80"
+    ]
 }
