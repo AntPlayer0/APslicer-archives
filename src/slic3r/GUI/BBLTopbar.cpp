@@ -56,6 +56,7 @@ enum CUSTOM_ID
     ID_TITLE,
     ID_MODEL_STORE,
     ID_CALIB,
+    ID_APSL_PREFS, // APslicer : bouton Paramètres
     ID_TOOL_BAR = 3200,
     ID_AMS_NOTEBOOK,
 };
@@ -359,6 +360,10 @@ void BBLTopbar::Init(wxFrame* parent)
     m_calib_item                   = this->AddTool(ID_CALIB, _L("Calibration"), calib_bitmap);
     m_calib_item->SetDisabledBitmap(calib_bitmap_inactive);
 
+    // APslicer : Paramètres
+    this->AddSpacer(FromDIP(10));
+    this->AddTool(ID_APSL_PREFS, _L("Preferences"), create_scaled_bitmap("settings", nullptr, TOPBAR_ICON_SIZE));
+
     this->AddSpacer(FromDIP(25));
     //this->AddStretchSpacer(1);
 
@@ -415,6 +420,7 @@ void BBLTopbar::Init(wxFrame* parent)
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnFileToolItem, this, ID_TOP_FILE_MENU);
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnDropdownToolItem, this, ID_TOP_DROPDOWN_MENU);
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnCalibToolItem, this, ID_CALIB);
+    this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, [](wxAuiToolBarEvent&) { wxGetApp().open_preferences(); }, ID_APSL_PREFS); // APslicer
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnIconize, this, wxID_ICONIZE_FRAME);
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnFullScreen, this, wxID_MAXIMIZE_FRAME);
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnCloseFrame, this, wxID_CLOSE_FRAME);
@@ -592,6 +598,8 @@ void BBLTopbar::Rescale() {
     item = this->FindTool(ID_CALIB);
     item->SetBitmap(create_scaled_bitmap("calib_sf", this, TOPBAR_ICON_SIZE));
     item->SetDisabledBitmap(create_scaled_bitmap("calib_sf_inactive", this, TOPBAR_ICON_SIZE));
+    if (wxAuiToolBarItem* apsl = this->FindTool(ID_APSL_PREFS)) // APslicer
+        apsl->SetBitmap(create_scaled_bitmap("settings", this, TOPBAR_ICON_SIZE));
 
     if (m_title_ctrl)
         m_title_ctrl->SetTitle(m_titleText);

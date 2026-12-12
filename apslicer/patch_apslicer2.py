@@ -399,6 +399,20 @@ def appliquer(patch):
          r'                CallAfter([this, pg] { if (m_tabpanel->GetCurrentPage() == pg) { pg->Layout(); pg->SendSizeEvent(); } });\n'),
     ])
 
+    # Barre du haut : un vrai bouton « Paramètres » écrit en toutes lettres, à côté de « Calibrage »
+    patch('src/slic3r/GUI/BBLTopbar.cpp', [
+        (re.compile(r'(    ID_CALIB,\n)(?!    ID_APSL_PREFS)'), r'\1    ID_APSL_PREFS, // APslicer : bouton Paramètres\n'),
+        (re.compile(r'(    m_calib_item->SetDisabledBitmap\(calib_bitmap_inactive\);\n)(?!\n    // APslicer : Paramètres)'),
+         r'\1\n    // APslicer : Paramètres\n'
+         r'    this->AddSpacer(FromDIP(10));\n'
+         r'    this->AddTool(ID_APSL_PREFS, _L("Preferences"), create_scaled_bitmap("settings", nullptr, TOPBAR_ICON_SIZE));\n'),
+        (re.compile(r'(    this->Bind\(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnCalibToolItem, this, ID_CALIB\);\n)(?!    this->Bind\(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, \[\]\(wxAuiToolBarEvent&\) \{ wxGetApp\(\)\.open_preferences)'),
+         r'\1    this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, [](wxAuiToolBarEvent&) { wxGetApp().open_preferences(); }, ID_APSL_PREFS); // APslicer\n'),
+        (re.compile(r'(    item->SetDisabledBitmap\(create_scaled_bitmap\("calib_sf_inactive", this, TOPBAR_ICON_SIZE\)\);\n)(?!    if \(wxAuiToolBarItem\* apsl)'),
+         r'\1    if (wxAuiToolBarItem* apsl = this->FindTool(ID_APSL_PREFS)) // APslicer\n'
+         r'        apsl->SetBitmap(create_scaled_bitmap("settings", this, TOPBAR_ICON_SIZE));\n'),
+    ])
+
     # imprimante dont les réglages n'ont qu'une source fragile : le dire tout de suite (point 12)
     patch('src/slic3r/GUI/Plater.cpp', [
         (re.compile(r'\A(?![\s\S]*APslicer : réglages à vérifier)([\s\S]*?    case Preset::TYPE_PRINTER:\n    \{\n        update_all_preset_comboboxes\(\);\n)'),
