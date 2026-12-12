@@ -106,3 +106,4 @@
 - Bouton « Paramètres » écrit en toutes lettres dans la barre du haut ; couture « la plus proche » par défaut pour toutes les imprimantes APslicer ; variantes de filament qui ne tassent plus la page ; défilement recalculé à l'affichage des pages de réglages.
 - Essai variantes de filament annulé (la colonne de gauche s'élargissait encore plus, vu sur capture). Captures : assistant à étapes OK, champs IP Wi-Fi / IP câble OK, bouton Paramètres OK.
 - Robot : garde-fou déclenché (deux filaments Bambu ne différant que par une majuscule) → rien enregistré, comme prévu. marques_filaments.py retire aussi ces doublons (garde le nom d'OrcaSlicer).
+- Robot du lundi testé de bout en bout sur APslicer 2 : sources → profils → garde-fous → compilation Windows/Linux → tests → découpe 2314/2314 (la D12 500 PRO Klipper a disparu des sources). Vert.
