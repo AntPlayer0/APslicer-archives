@@ -94,3 +94,4 @@
 - Run 48985417608 vert : Windows/Linux OK, tests unitaires OK, découpe 2315/2315. Cube : CoreXY (200) 16,1 → 9,3 min (mini 8,8), K1 Max 16,6 → 10,4 ; autres inchangées (16,1). Brouillon mis à jour.
 - Vérification complète 12/12 16h : « Orca » encore visible dans 3 textes (OrcaCloud, Orca Palette, orca Cloud en turc) → filtre du nom élargi. Import Cura : test automatique ajouté (vrai .curaprofile Ender-3), motif « tetrahedral » de Cura traduit en « cubic ».
 - Run 48989437950 vert : tests 4970/4970 (dont import Prusa et Cura), découpe 2315/2315. Brouillon mis à jour. Doc « ce que je veux » : tableau « Où on en est » + demandes du 12/12 ajoutées, Linux passé en « plus tard ».
+- Captures : « About Orca Slicer » encore dans le menu Aide → nom complet SLIC3R_APP_FULL_NAME = APslicer (titres, À propos, messages), visionneuse G-code, titre d'un message réseau, et nom affiché par Windows dans « Ouvrir avec ».

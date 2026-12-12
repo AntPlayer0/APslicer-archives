@@ -99,6 +99,13 @@ def appliquer(patch):
          r'        m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_auxiliary_active");\n'
          r'    }\n'),
     ])
+    # Nom complet affiché (titres de fenêtres, « À propos de… », messages) : APslicer
+    patch('src/libslic3r/libslic3r.h', [('#define SLIC3R_APP_FULL_NAME "Orca Slicer"', '#define SLIC3R_APP_FULL_NAME "APslicer"'),
+                                        ('#define GCODEVIEWER_APP_NAME "OrcaSlicer G-code Viewer"', '#define GCODEVIEWER_APP_NAME "APslicer G-code Viewer"')])
+    # Titre d'un message et nom montré par Windows dans « Ouvrir avec » (.3mf / .stl)
+    patch('src/slic3r/GUI/GUI_App.cpp', [('wxString::Format(_L("%s\\nDo you want to continue?"), msg),\n                    "OrcaSlicer",',
+                                         'wxString::Format(_L("%s\\nDo you want to continue?"), msg),\n                    "APslicer",'),
+                                        ('std::wstring prog_desc = L"OrcaSlicer";', 'std::wstring prog_desc = L"APslicer";')])
     # Wi-Fi + câble : plusieurs adresses pour une imprimante, la première qui répond est utilisée
     patch('src/slic3r/Utils/PrintHost.cpp', [
         (re.compile(r'\A(?![\s\S]*#include "APslicerNetwork\.hpp")([\s\S]*?#include "PrintHost\.hpp"\n)'), r'\1#include "APslicerNetwork.hpp"\n'),
