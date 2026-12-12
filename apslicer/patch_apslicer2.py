@@ -382,6 +382,23 @@ def appliquer(patch):
          r'            Show(cur_tab != nullptr);\n        // APslicer : page d un carnet : rien à montrer ici\n'),
     ])
 
+    # Page Filaments : la rangée des variantes (Direct Drive SF / HF / Bowden…) élargissait la colonne de gauche
+    # et tassait les réglages à droite. Elle prend la largeur de la colonne et fait défiler ses boutons si besoin.
+    patch('src/slic3r/GUI/Tab.cpp', [
+        ('        top_sizer->Add(m_variant_combo, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(2));\n',
+         '        m_variant_combo->SetMinSize(wxSize(FromDIP(120), -1)); // APslicer : ne force plus la largeur de la colonne\n'
+         '        top_sizer->Add(m_variant_combo, 1, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(2));\n'),
+    ])
+
+    # Pages de réglages : recalculer la mise en page (et donc la barre de défilement) quand la page s'affiche
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'(            m_param_panel->OnActivate\(\); // APslicer\n)(?!        // APslicer : défilement)'),
+         r'\1        // APslicer : défilement des pages de réglages, calculé une fois la page à l écran\n'
+         r'        if (m_last_selected_tab == "apslicer_print_settings" || m_last_selected_tab == "apslicer_filament" || m_last_selected_tab == "apslicer_printer")\n'
+         r'            if (wxWindow* pg = m_tabpanel->GetCurrentPage())\n'
+         r'                CallAfter([this, pg] { if (m_tabpanel->GetCurrentPage() == pg) { pg->Layout(); pg->SendSizeEvent(); } });\n'),
+    ])
+
     # imprimante dont les réglages n'ont qu'une source fragile : le dire tout de suite (point 12)
     patch('src/slic3r/GUI/Plater.cpp', [
         (re.compile(r'\A(?![\s\S]*APslicer : réglages à vérifier)([\s\S]*?    case Preset::TYPE_PRINTER:\n    \{\n        update_all_preset_comboboxes\(\);\n)'),

@@ -1634,6 +1634,10 @@ void MainFrame::init_tabpanel() {
         m_last_selected_tab = m_tabpanel->GetSelectedPageName();
         if (m_last_selected_tab == "apslicer_print_settings" && m_param_panel != nullptr)
             m_param_panel->OnActivate(); // APslicer
+        // APslicer : défilement des pages de réglages, calculé une fois la page à l écran
+        if (m_last_selected_tab == "apslicer_print_settings" || m_last_selected_tab == "apslicer_filament" || m_last_selected_tab == "apslicer_printer")
+            if (wxWindow* pg = m_tabpanel->GetCurrentPage())
+                CallAfter([this, pg] { if (m_tabpanel->GetCurrentPage() == pg) { pg->Layout(); pg->SendSizeEvent(); } });
         if (panel == m_plater) {
             if (m_last_selected_tab == TAB_ID_PREPARE) {
                 wxPostEvent(m_plater, SimpleEvent(EVT_GLVIEWTOOLBAR_3D));
