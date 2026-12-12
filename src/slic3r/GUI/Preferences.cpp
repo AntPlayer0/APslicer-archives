@@ -1,4 +1,5 @@
 #include "Preferences.hpp"
+#include "APslicerColours.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "ToolbarCustomizeDialog.hpp"
 #include "slic3r/plugin/host/PluginPages.hpp"
@@ -2265,12 +2266,11 @@ wxBoxSizer* PreferencesDialog::create_own_row(wxFlexGridSizer* g_sizer, const Op
         return create_item_mcp_port(label, tooltip);
     if (p.key == "backup_switch")
         return create_item_backup(label, tooltip);
-    if (p.key == "apslicer_text_color" || p.key == "apslicer_bg_color") // APslicer texte et fond
-        return create_item_input(label, "", tooltip, p.key, [](wxString) {});
-    if (p.key == "apslicer_plate_color") // APslicer plateau
-        return create_item_input(label, "", tooltip, p.key, [](wxString) {});
-    if (p.key == "apslicer_accent") // APslicer couleur
-        return create_item_input(label, "", tooltip, p.key, [](wxString) {});
+    if (p.key == "apslicer_text_color" || p.key == "apslicer_bg_color" || p.key == "apslicer_plate_color" || p.key == "apslicer_accent") {
+        wxBoxSizer* row = create_item_label(label, tooltip); // APslicer couleurs : pastilles à cliquer
+        apslicer_colour_picker(m_parent, row, p.key);
+        return row;
+    }
     if (p.key == "max_recent_count")
         return create_item_input(label, "", tooltip, p.key, [key = p.key](wxString) { Ops::apply_preference(key); });
     if (p.key == "download_path")

@@ -112,6 +112,8 @@ try:
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
     from patch_apslicer2 import FR as _FR2
     AJOUTS_FR.update(_FR2)
+    from patch_couleurs import FR as _FR3
+    AJOUTS_FR.update(_FR3)
 except ImportError:
     pass
 

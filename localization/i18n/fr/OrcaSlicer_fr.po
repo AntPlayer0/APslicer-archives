@@ -32229,7 +32229,7 @@ msgstr "Cyan foncé"
 
 # AI Translated
 msgid "Teal"
-msgstr "Bleu sarcelle"
+msgstr "Turquoise"
 
 # AI Translated
 msgid "Dark slate gray"
@@ -38530,6 +38530,34 @@ msgstr "Diamètre de buse : %1% mm"
 # AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
 msgstr "Rien de changé : choisis au moins une modification, ou appuie sur Annuler."
+
+# AI Translated
+msgid "Colours"
+msgstr "Couleurs"
+
+# AI Translated
+msgid "Other…"
+msgstr "Autre…"
+
+# AI Translated
+msgid "Dark grey"
+msgstr "Gris foncé"
+
+# AI Translated
+msgid "Main colour"
+msgstr "Couleur principale"
+
+# AI Translated
+msgid "Plate colour"
+msgstr "Couleur du plateau"
+
+# AI Translated
+msgid "Text colour"
+msgstr "Couleur du texte"
+
+# AI Translated
+msgid "Background colour"
+msgstr "Couleur du fond"
 
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"

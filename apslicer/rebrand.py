@@ -243,7 +243,7 @@ patch('src/slic3r/GUI/ImGuiWrapper.cpp', [(re.compile(r'^const ImVec4 ImGuiWrapp
 
 # 4c) Préférences > Apparence : champ « couleur principale » (code #RRGGBB)
 patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
-    (re.compile(r'(    dark_mode\.own_row     = true;\n#endif\n)(?!    // APslicer couleur)'),
+    (re.compile(r'\A(?![\s\S]*t\.text\("apslicer_accent")([\s\S]*?    dark_mode\.own_row     = true;\n#endif\n)'),
      r'\1    // APslicer couleur : couleur principale de l interface (src/slic3r/GUI/APslicerTheme.hpp)\n'
      r'    Preference& accent = t.text("apslicer_accent", L("Main colour (#RRGGBB)"),\n'
      r'        {L("Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour.")});\n'
@@ -492,6 +492,9 @@ patch_theme.appliquer(patch)
 # 5) APslicer 2 : fonctions ajoutées (apslicer/patch_apslicer2.py)
 import patch_apslicer2
 patch_apslicer2.appliquer(patch)
+# 5b) couleurs dans les Paramètres (apslicer/patch_couleurs.py)
+import patch_couleurs
+patch_couleurs.appliquer(patch)
 
 # 4l) page GitHub : le README est celui d'APslicer
 shutil.copy(os.path.join(ROOT, 'apslicer/README_PUBLIC.md'), os.path.join(ROOT, 'README.md'))

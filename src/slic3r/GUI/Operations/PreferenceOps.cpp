@@ -146,31 +146,6 @@ std::vector<Preference> build_table()
     dark_mode.fallback    = "0"; // stored as 1 or 0
     dark_mode.own_row     = true;
 #endif
-    // APslicer couleur : couleur principale de l interface (src/slic3r/GUI/APslicerTheme.hpp)
-    Preference& accent = t.text("apslicer_accent", L("Main colour (#RRGGBB)"),
-        {L("Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour.")});
-    accent.own_row = true;
-    accent.note = L("(Requires restart)");
-    accent.restart_needed = true;
-    // APslicer plateau : couleur du plateau d impression
-    Preference& plate = t.text("apslicer_plate_color", L("Plate colour (#RRGGBB)"),
-        {L("Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour.")});
-    plate.own_row = true;
-    plate.note = L("(Requires restart)");
-    plate.restart_needed = true;
-    // APslicer texte et fond : couleurs du texte et du fond de l interface
-    Preference& text_colour = t.text("apslicer_text_color", L("Text colour (#RRGGBB)"),
-        {L("Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour.")});
-    text_colour.own_row = true;
-    text_colour.note = L("(Requires restart)");
-    text_colour.restart_needed = true;
-    Preference& bg_colour = t.text("apslicer_bg_color", L("Background colour (#RRGGBB)"),
-        {L("Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour.")});
-    bg_colour.own_row = true;
-    bg_colour.note = L("(Requires restart)");
-    bg_colour.restart_needed = true;
-    t.checkbox("apslicer_plate_follow_filament", L("Plate takes the colour of the first filament"),
-               {L("The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers.")});
     t.checkbox("single_instance", L("Allow only one OrcaSlicer instance"),
 #if __APPLE__
                {L("On OSX there is always only one instance of app running by default. However it is allowed to run multiple instances "
@@ -463,6 +438,33 @@ std::vector<Preference> build_table()
              {L("Set the action that dragging the right mouse button should perform.")});
 
     //// GRAPHICS > General
+    t.section(kGraphics, L("Colours")); // APslicer : toutes les couleurs au même endroit
+    // APslicer couleur : couleur principale de l interface (src/slic3r/GUI/APslicerTheme.hpp)
+    Preference& accent = t.text("apslicer_accent", L("Main colour"),
+        {L("Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour.")});
+    accent.own_row = true;
+    accent.note = L("(Requires restart)");
+    accent.restart_needed = true;
+    // APslicer plateau : couleur du plateau d impression
+    Preference& plate = t.text("apslicer_plate_color", L("Plate colour"),
+        {L("Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour.")});
+    plate.own_row = true;
+    plate.note = L("(Requires restart)");
+    plate.restart_needed = true;
+    // APslicer texte et fond : couleurs du texte et du fond de l interface
+    Preference& text_colour = t.text("apslicer_text_color", L("Text colour"),
+        {L("Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour.")});
+    text_colour.own_row = true;
+    text_colour.note = L("(Requires restart)");
+    text_colour.restart_needed = true;
+    Preference& bg_colour = t.text("apslicer_bg_color", L("Background colour"),
+        {L("Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour.")});
+    bg_colour.own_row = true;
+    bg_colour.note = L("(Requires restart)");
+    bg_colour.restart_needed = true;
+    t.checkbox("apslicer_plate_follow_filament", L("Plate takes the colour of the first filament"),
+               {L("The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers.")});
+
     t.section(kGraphics, L("General"));
     t.checkbox(SETTING_OPENGL_PHONG_SMOOTH_NORMALS, L("Smooth normals"),
                {L("Applies smooth normals to the model.\n\nRequires manual scene reload to take effect "
