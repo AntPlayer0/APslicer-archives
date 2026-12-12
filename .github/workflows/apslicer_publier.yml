@@ -101,4 +101,8 @@ jobs:
           fi
           git tag "v$V" "${{ steps.verif.outputs.sha }}" && git push origin "v$V" || echo "etiquette v$V : deja la ou refusee"
           # APslicer 2 : brouillon en préversion, Antho le publie lui-même (pas de mise à jour poussée aux utilisateurs de la 1.x)
-          gh release create "v$V" out/* --verify-tag --draft --prerelease --title "APslicer $V (version de test)" --notes-file apslicer/NOTES_VERSION.md
+          if [ "${{ github.event.workflow_run.head_branch || github.ref_name }}" = "apslicer-2" ]; then
+            gh release create "v$V" out/* --verify-tag --draft --prerelease --title "APslicer $V (version de test)" --notes-file apslicer/NOTES_VERSION.md
+          else
+            gh release create "v$V" out/* --verify-tag --title "APslicer $V" --notes-file apslicer/NOTES_VERSION.md
+          fi
