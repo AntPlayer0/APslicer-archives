@@ -439,8 +439,7 @@ void Tab::create_variant_switch()
 
         wxBoxSizer *top_sizer = new wxBoxSizer(wxHORIZONTAL);
         top_sizer->Add(icon,            0, wxALIGN_CENTER_VERTICAL);
-        m_variant_combo->SetMinSize(wxSize(FromDIP(120), -1)); // APslicer : ne force plus la largeur de la colonne
-        top_sizer->Add(m_variant_combo, 1, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(2));
+        top_sizer->Add(m_variant_combo, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(2));
         top_sizer->AddStretchSpacer(1);
         top_sizer->Add(m_extruder_sync_box, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, m_em_unit);
 
