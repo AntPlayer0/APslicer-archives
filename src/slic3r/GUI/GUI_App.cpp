@@ -9494,13 +9494,20 @@ void GUI_App::open_preferences(PreferencesTab tab, const std::string& highlight_
 
     bool need_recreate_gui = false;
     std::string pending_language;
+    bool apsl_couleurs_changees = false; // APslicer couleurs
     {
         // the dialog needs to be destroyed before the call to recreate_GUI()
         // or sometimes the application crashes into wxDialogBase() destructor
         // so we put it into an inner scope
+        // APslicer couleurs : on retient les couleurs avant, pour les appliquer tout de suite si elles changent
+        const std::vector<std::string> apsl_cles = {"apslicer_accent", "apslicer_plate_color", "apslicer_text_color", "apslicer_bg_color"};
+        std::vector<std::string> apsl_avant;
+        for (const std::string& k : apsl_cles) apsl_avant.push_back(app_config->get(k));
         PreferencesDialog dlg(mainframe);
         dlg.select_tab(tab, highlight_option);
         dlg.ShowModal();
+        for (size_t i = 0; i < apsl_cles.size(); ++i)
+            apsl_couleurs_changees |= app_config->get(apsl_cles[i]) != apsl_avant[i];
         need_recreate_gui = dlg.recreate_GUI();
         pending_language = dlg.pending_language();
         if (!need_recreate_gui) {
@@ -9555,6 +9562,25 @@ void GUI_App::open_preferences(PreferencesTab tab, const std::string& highlight_
 
     if (need_recreate_gui)
         recreate_GUI(_L("Changing application language"));
+    else if (apsl_couleurs_changees) { // APslicer couleurs : appliquées tout de suite, sans quitter le logiciel
+        ::aptheme::set_accent(app_config->get("apslicer_accent").empty() ? std::string(::aptheme::default_hex()) : app_config->get("apslicer_accent"));
+        auto iv = [](const char* h) { wxColour c(h); return ImVec4(c.Red() / 255.f, c.Green() / 255.f, c.Blue() / 255.f, 1.f); };
+        ImGuiWrapper::COL_ORCA            = iv(::aptheme::shade(0));
+        ImGuiWrapper::COL_ORCA_DARK       = iv(::aptheme::shade(1));
+        ImGuiWrapper::COL_ORCA_HOVER      = iv(::aptheme::shade(3));
+        ImGuiWrapper::COL_ORCA_HOVER_DARK = iv(::aptheme::shade(2));
+        static const ColorRGBA plateau_origine = Bed3D::DEFAULT_MODEL_COLOR, plateau_origine_sombre = Bed3D::DEFAULT_MODEL_COLOR_DARK,
+                               selection_origine = PartPlate::SELECT_COLOR;
+        const wxColour pc(wxString::FromUTF8(app_config->get("apslicer_plate_color")));
+        if (pc.IsOk() && !app_config->get("apslicer_plate_color").empty()) {
+            const ColorRGBA rgba(pc.Red() / 255.f, pc.Green() / 255.f, pc.Blue() / 255.f, 1.f);
+            Bed3D::DEFAULT_MODEL_COLOR = Bed3D::DEFAULT_MODEL_COLOR_DARK = PartPlate::SELECT_COLOR = rgba;
+        } else {
+            Bed3D::DEFAULT_MODEL_COLOR = plateau_origine; Bed3D::DEFAULT_MODEL_COLOR_DARK = plateau_origine_sombre; PartPlate::SELECT_COLOR = selection_origine;
+        }
+        init_label_colours();
+        recreate_GUI(_L("Applying the colours"));
+    }
 }
 
 bool GUI_App::has_unsaved_preset_changes() const
@@ -10316,15 +10342,17 @@ bool GUI_App::run_wizard(RunReason reason, StartPage start_page)
         update_publish_status();
         mainframe->refresh_plugin_tips();
         // APslicer : imprimante modifiée ? (extrudeur, firmware, palpeur, buse)
-        if (start_page != StartPage::SP_FILAMENTS)
-            CallAfter([this]() {
-                MessageDialog q(mainframe, _L("Is your printer modified (other extruder, Klipper firmware, levelling probe, other nozzle…)?"),
-                                _L("My printer is modified"), wxYES_NO | wxICON_QUESTION);
-                if (q.ShowModal() == wxID_YES) {
-                    ApslicerModsDialog d(mainframe);
-                    d.ShowModal();
-                }
+        // les réponses viennent de la dernière étape de l assistant (guide/aps)
+        if (const std::string choix = app_config->get("apslicer_mods_pending"); !choix.empty()) {
+            app_config->set("apslicer_mods_pending", "");
+            CallAfter([this, choix]() {
+                try {
+                    const nlohmann::json c = nlohmann::json::parse(choix);
+                    if (c.value("modifiee", 0) == 1)
+                        ApslicerModsDialog::appliquer_choix(mainframe, c.value("extruder", 0), c.value("firmware", 0), c.value("probe", 0), c.value("nozzle", 0));
+                } catch (...) {}
             });
+        }
         // BBS: remove SLA related message
     }
 

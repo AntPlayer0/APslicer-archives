@@ -168,12 +168,21 @@ private:
 
     void appliquer()
     {
+        appliquer_choix(this, m_extruder->GetSelection(), m_firmware->GetSelection(), m_probe->GetSelection(), m_nozzle->GetSelection());
+    }
+
+public:
+    // Applique les modifications choisies (0 = d'origine) à l'imprimante en cours et l'enregistre « … (modifiée) ».
+    // Utilisé par cette fenêtre et par la dernière étape de l'assistant de configuration.
+    static void appliquer_choix(wxWindow* parent, int e, int f, int probe, int n)
+    {
+        static const char* buses[] = {"", "0.2", "0.25", "0.3", "0.4", "0.5", "0.6", "0.8", "1.0"};
         PresetBundle&       bundle  = *wxGetApp().preset_bundle;
         Preset&             edited  = bundle.printers.get_edited_preset();
         DynamicPrintConfig& cfg     = edited.config;
         wxString            resume;
 
-        if (const int e = m_extruder->GetSelection(); e > 0) {
+        if (e > 0) {
             const bool dd = e == 1;
             if (auto* o = cfg.option<ConfigOptionEnumsGeneric>("extruder_type"))
                 for (auto& x : o->values) x = dd ? etDirectDrive : etBowden;
@@ -182,12 +191,12 @@ private:
             resume += dd ? _L("Direct drive: retraction 0.8 mm at 40 mm/s.") : _L("Bowden: retraction 5 mm at 45 mm/s.");
             resume += "\n";
         }
-        if (const int f = m_firmware->GetSelection(); f > 0) {
+        if (f > 0) {
             const GCodeFlavor fl = f == 1 ? gcfKlipper : f == 2 ? gcfMarlinFirmware : gcfRepRapFirmware;
             cfg.set_key_value("gcode_flavor", new ConfigOptionEnum<GCodeFlavor>(fl));
             resume += _L("Firmware changed.") + "\n";
         }
-        if (m_probe->GetSelection() == 1) {
+        if (probe == 1) {
             if (auto* sg = cfg.option<ConfigOptionString>("machine_start_gcode"); sg != nullptr &&
                 !std::regex_search(sg->value, std::regex(R"((^|\n)\s*(G29|M420|BED_MESH_CALIBRATE|G80))")) &&
                 std::regex_search(sg->value, std::regex(R"((^|\n)\s*G28)"))) {
@@ -199,13 +208,14 @@ private:
                 resume += _L("Automatic levelling added after homing.") + "\n";
             }
         }
-        if (const int n = m_nozzle->GetSelection(); n > 0) {
-            const double d = std::stod(into_u8(choix_buse()));
+        if (n > 0 && n < 9) {
+            const double d    = std::stod(buses[n]);
+            const double haut = std::round(d * 0.75 * 100.) / 100.;
+            const double bas  = std::max(0.04, std::round(d * 0.2 * 100.) / 100.);
             tout(cfg, "nozzle_diameter", d);
-            tout(cfg, "max_layer_height", std::round(d * 0.75 * 100.) / 100.);
-            tout(cfg, "min_layer_height", std::max(0.04, std::round(d * 0.2 * 100.) / 100.));
-            resume += format_wxstr(_L("Nozzle %1% mm: layer heights from %2% to %3% mm."), choix_buse(),
-                                   std::max(0.04, std::round(d * 0.2 * 100.) / 100.), std::round(d * 0.75 * 100.) / 100.) + "\n";
+            tout(cfg, "max_layer_height", haut);
+            tout(cfg, "min_layer_height", bas);
+            resume += format_wxstr(_L("Nozzle %1% mm: layer heights from %2% to %3% mm."), buses[n], bas, haut) + "\n";
         }
         if (resume.empty()) return;
 
@@ -216,10 +226,11 @@ private:
         const std::string suffixe = " (modifi" "\xc3\xa9" "e)"; // « (modifiée) » en UTF-8
         const std::string nom     = edited.name.find(suffixe) == std::string::npos ? edited.name + suffixe : edited.name;
         tab->save_preset(nom);
-        MessageDialog(this, resume + "\n" + format_wxstr(_L("Saved as \"%1%\"."), from_u8(nom)), _L("My printer is modified"),
+        MessageDialog(parent, resume + "\n" + format_wxstr(_L("Saved as \"%1%\"."), from_u8(nom)), _L("My printer is modified"),
                       wxOK | wxICON_INFORMATION).ShowModal();
     }
 
+private:
     RadioGroup*    m_extruder = nullptr;
     RadioGroup*    m_firmware = nullptr;
     RadioGroup*    m_probe    = nullptr;

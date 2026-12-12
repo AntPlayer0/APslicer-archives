@@ -1,0 +1,8 @@
+#Content { padding-left: 10%; padding-right: 10%; }
+#ApsEtape { margin-top: 6mm; color: #8a8a8a; }
+#ApsAide { margin-top: 3mm; line-height: 24px; }
+#ApsChoix { margin-top: 6mm; display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
+.ApsChoix { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #DBDBDB; border-radius: 6px; cursor: pointer; }
+.ApsChoix:hover { border-color: var(--main-color); }
+.ApsChoix.Choisi { border-color: var(--main-color); background: var(--main-color-hover, #fff4ee); }
+.ApsChoix input { accent-color: var(--main-color); width: 16px; height: 16px; margin: 0; }

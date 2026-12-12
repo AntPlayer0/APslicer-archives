@@ -42,7 +42,7 @@ function GotoNetPluginPage()
 	let bRet=ResponseFilamentResult();
 	
 	if(bRet)
-		window.location.href="../5/index.html"; // APslicer : pas de page « Mode furtif »
+		{ try { sessionStorage.setItem("aps_suite", "plugin"); } catch (e) {} window.location.href="../aps/index.html"; } // APslicer : imprimante modifiée ?, puis greffons
 }
 
 function FinishGuide()
@@ -51,6 +51,10 @@ function FinishGuide()
 	
 	if(bRet)	
 	{
+		// APslicer : d abord « Ton imprimante est-elle modifiée ? » (guide/aps), qui termine l assistant
+		try { sessionStorage.setItem("aps_suite", "finish"); } catch (e) {}
+		window.location.href="../aps/index.html";
+		return;
 		var tSend={};
 		tSend['sequence_id']=Math.round(new Date() / 1000);
 		tSend['command']="user_guide_finish";

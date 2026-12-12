@@ -17,6 +17,11 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'Is your printer modified?': 'Ton imprimante est-elle modifiée ?',
+    'For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings.': "Par exemple un autre extrudeur, le firmware Klipper, un palpeur de nivellement ou une autre buse. APslicer adapte alors les réglages.",
+    'No, it is original': "Non, elle est d'origine",
+    'Yes, it is modified': 'Oui, elle est modifiée',
+    'Step %s of %s': 'Étape %s sur %s',
     'Tell APslicer what you changed on your printer': 'Dis à APslicer ce que tu as changé sur ton imprimante',
     'Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube.': "Direct drive : le moteur est sur la tête d'impression. Bowden : le moteur est sur le châssis et pousse le filament dans un tube.",
     "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…).": "Le programme dans la carte de l'imprimante. Klipper a aussi besoin d'un petit ordinateur (Raspberry Pi, Sonic Pad…).",
@@ -119,6 +124,14 @@ def appliquer(patch):
          r'\1    if (get("apslicer_cloud_off").empty()) { // APslicer : pas de cloud d Orca\n'
          r'        set("apslicer_cloud_off", "1");\n        set_bool("stealth_mode", true);\n        set_bool("hide_login_side_panel", true);\n    }\n\2')])
     patch('resources/web/guide/22/22.js', [('window.location.href="../4orca/index.html";', 'window.location.href="../5/index.html"; // APslicer : pas de page « Mode furtif »')])
+    # Assistant : après les filaments, l'étape « Ton imprimante est-elle modifiée ? » (page web guide/aps), puis la fin
+    patch('resources/web/guide/22/22.js', [
+        ('window.location.href="../5/index.html"; // APslicer : pas de page « Mode furtif »',
+         '{ try { sessionStorage.setItem("aps_suite", "plugin"); } catch (e) {} window.location.href="../aps/index.html"; } // APslicer : imprimante modifiée ?, puis greffons'),
+        (re.compile(r'(function FinishGuide\(\)\n\{\n\tlet bRet=ResponseFilamentResult\(\);\n\t\n\tif\(bRet\)\t\n\t\{\n)(?!\t\t// APslicer)'),
+         r'\1\t\t// APslicer : d abord « Ton imprimante est-elle modifiée ? » (guide/aps), qui termine l assistant\n'
+         r'\t\ttry { sessionStorage.setItem("aps_suite", "finish"); } catch (e) {}\n\t\twindow.location.href="../aps/index.html";\n\t\treturn;\n'),
+    ])
     # Nom complet affiché (titres de fenêtres, « À propos de… », messages) : APslicer
     patch('src/libslic3r/libslic3r.h', [('#define SLIC3R_APP_FULL_NAME "Orca Slicer"', '#define SLIC3R_APP_FULL_NAME "APslicer"'),
                                         ('#define GCODEVIEWER_APP_NAME "OrcaSlicer G-code Viewer"', '#define GCODEVIEWER_APP_NAME "APslicer G-code Viewer"')])
@@ -409,6 +422,80 @@ def appliquer(patch):
     patch('tests/libslic3r/test_appconfig.cpp', [
         ('TEST_CASE("Signing in releases the pre-wizard stealth default", "[AppConfig]") {\n    AppConfig config;\n    CHECK(config.get_stealth_mode());\n\n    config.set_cloud_logged_in(true);\n    CHECK_FALSE(config.get_stealth_mode());\n}',
          'TEST_CASE("APslicer starts offline and stays offline after signing in", "[AppConfig]") {\n    // APslicer : pas de cloud d Orca, le mode hors ligne est enregistré comme un choix de l utilisateur\n    AppConfig config;\n    CHECK(config.get_stealth_mode());\n\n    config.set_cloud_logged_in(true);\n    CHECK(config.get_stealth_mode());\n}'),
+    ])
+
+    # Recherche dans les réglages : la zone de recherche s'ouvre à côté de la loupe, le choix du préréglage reste visible
+    patch('src/slic3r/GUI/Tab.cpp', [
+        ("""         Freeze();
+         if (m_presets_choice)
+             m_presets_choice->Hide();
+
+         m_btn_save_preset->Hide();
+         m_btn_delete_preset->Hide(); // ORCA: fixes delete preset button visible while search box focused
+         m_undo_btn->Hide();          // ORCA: fixes revert preset button visible while search box focused
+         m_btn_search->Hide();
+""", """         Freeze();
+         // APslicer : le préréglage et ses boutons restent à leur place ; la recherche prend la place de la loupe
+         m_btn_search->Hide();
+"""),
+        ("""         Freeze();
+        if (m_presets_choice) m_presets_choice->Show();
+
+        m_btn_save_preset->Show();
+        m_btn_delete_preset->Show(); // ORCA: fixes delete preset button visible while search box focused
+        m_undo_btn->Show();          // ORCA: fixes revert preset button visible while search box focused
+        m_btn_search->Show();
+""", """         Freeze();
+        m_btn_search->Show(); // APslicer : rien d autre n a été caché
+"""),
+    ])
+
+    # Assistant, étape « Ton imprimante est-elle modifiée ? » (guide/aps) : textes, réception des choix, application
+    patch('src/slic3r/GUI/WebGuideDialog.cpp', [
+        (re.compile(r'(        \{"all_vendors", _u8L\("All brands"\)\},\n)(?!        \{"aps_mods_title")'),
+         r'\1        {"aps_mods_title", _u8L("Is your printer modified?")},\n'
+         r'        {"aps_mods_help", _u8L("For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings.")},\n'
+         r'        {"aps_mods_no", _u8L("No, it is original")},\n'
+         r'        {"aps_mods_yes", _u8L("Yes, it is modified")},\n'
+         r'        {"aps_extruder", _u8L("Extruder")},\n'
+         r'        {"aps_extruder_help", _u8L("Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube.")},\n'
+         r'        {"aps_original", _u8L("Original (unchanged)")},\n'
+         r'        {"aps_firmware", _u8L("Firmware")},\n'
+         r'        {"aps_firmware_help", _u8L("The program inside the printer\'s board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…).")},\n'
+         r'        {"aps_probe", _u8L("Levelling probe")},\n'
+         r'        {"aps_probe_help", _u8L("A probe (BLTouch, CR Touch…) measures the bed before each print.")},\n'
+         r'        {"aps_added", _u8L("Added")},\n'
+         r'        {"aps_nozzle", _u8L("Nozzle diameter")},\n'
+         r'        {"aps_nozzle_help", _u8L("Layer heights follow the nozzle: from 25 % to 75 % of its diameter.")},\n'
+         r'        // TRN %s are the step number and the number of steps\n'
+         r'        {"aps_step", _u8L("Step %s of %s")},\n'),
+        (re.compile(r'\A(?![\s\S]*strCmd == "apslicer_mods")([\s\S]*?)(        else if \(strCmd == "save_stealth_mode"\) \{\n)'),
+         r'\1        else if (strCmd == "apslicer_mods") { // APslicer : choix de l étape « imprimante modifiée », appliqués après l assistant\n'
+         r'            wxGetApp().app_config->set("apslicer_mods_pending", j["data"].dump());\n'
+         r'        }\n\2'),
+    ])
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        ("""        if (start_page != StartPage::SP_FILAMENTS)
+            CallAfter([this]() {
+                MessageDialog q(mainframe, _L("Is your printer modified (other extruder, Klipper firmware, levelling probe, other nozzle…)?"),
+                                _L("My printer is modified"), wxYES_NO | wxICON_QUESTION);
+                if (q.ShowModal() == wxID_YES) {
+                    ApslicerModsDialog d(mainframe);
+                    d.ShowModal();
+                }
+            });
+""", """        // les réponses viennent de la dernière étape de l assistant (guide/aps)
+        if (const std::string choix = app_config->get("apslicer_mods_pending"); !choix.empty()) {
+            app_config->set("apslicer_mods_pending", "");
+            CallAfter([this, choix]() {
+                try {
+                    const nlohmann::json c = nlohmann::json::parse(choix);
+                    if (c.value("modifiee", 0) == 1)
+                        ApslicerModsDialog::appliquer_choix(mainframe, c.value("extruder", 0), c.value("firmware", 0), c.value("probe", 0), c.value("nozzle", 0));
+                } catch (...) {}
+            });
+        }
+"""),
     ])
 
     # imprimante dont les réglages n'ont qu'une source fragile : le dire tout de suite (point 12)

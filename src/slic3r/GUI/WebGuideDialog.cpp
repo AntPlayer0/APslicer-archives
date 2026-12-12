@@ -96,6 +96,22 @@ static json guide_strings()
         // TRN Sidebar entry of the printer selection page for the group of custom (user-defined) printers.
         {"custom_vendor", _u8L_CONTEXT("Custom", "Printer vendor")},
         {"all_vendors", _u8L("All brands")},
+        {"aps_mods_title", _u8L("Is your printer modified?")},
+        {"aps_mods_help", _u8L("For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings.")},
+        {"aps_mods_no", _u8L("No, it is original")},
+        {"aps_mods_yes", _u8L("Yes, it is modified")},
+        {"aps_extruder", _u8L("Extruder")},
+        {"aps_extruder_help", _u8L("Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube.")},
+        {"aps_original", _u8L("Original (unchanged)")},
+        {"aps_firmware", _u8L("Firmware")},
+        {"aps_firmware_help", _u8L("The program inside the printer\'s board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…).")},
+        {"aps_probe", _u8L("Levelling probe")},
+        {"aps_probe_help", _u8L("A probe (BLTouch, CR Touch…) measures the bed before each print.")},
+        {"aps_added", _u8L("Added")},
+        {"aps_nozzle", _u8L("Nozzle diameter")},
+        {"aps_nozzle_help", _u8L("Layer heights follow the nozzle: from 25 % to 75 % of its diameter.")},
+        // TRN %s are the step number and the number of steps
+        {"aps_step", _u8L("Step %s of %s")},
         {"welcome", _u8L("Welcome to Orca Slicer")},
         {"setup_intro", _u8L("Orca Slicer will be set up in several steps. Let's start!")},
         {"get_started", _u8L("Get Started")},
@@ -804,6 +820,9 @@ void GuideFrame::OnScriptMessage(wxWebViewEvent &evt)
             }
             else
                 InstallNetplugin = false;
+        }
+        else if (strCmd == "apslicer_mods") { // APslicer : choix de l étape « imprimante modifiée », appliqués après l assistant
+            wxGetApp().app_config->set("apslicer_mods_pending", j["data"].dump());
         }
         else if (strCmd == "save_stealth_mode") {
             wxString strAction = j["data"]["action"];

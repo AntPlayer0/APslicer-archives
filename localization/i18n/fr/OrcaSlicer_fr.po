@@ -38565,6 +38565,26 @@ msgid_plural "%1% settings came from another slicer: they were attached to the c
 msgstr[0] "%1% réglage venait d'un autre slicer : il a été rattaché au réglage APslicer le plus proche pour ton imprimante, toutes ses valeurs sont gardées."
 msgstr[1] "%1% réglages venaient d'un autre slicer : ils ont été rattachés au réglage APslicer le plus proche pour ton imprimante, toutes leurs valeurs sont gardées."
 
+# AI Translated
+msgid "Is your printer modified?"
+msgstr "Ton imprimante est-elle modifiée ?"
+
+# AI Translated
+msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
+msgstr "Par exemple un autre extrudeur, le firmware Klipper, un palpeur de nivellement ou une autre buse. APslicer adapte alors les réglages."
+
+# AI Translated
+msgid "No, it is original"
+msgstr "Non, elle est d'origine"
+
+# AI Translated
+msgid "Yes, it is modified"
+msgstr "Oui, elle est modifiée"
+
+# AI Translated
+msgid "Step %s of %s"
+msgstr "Étape %s sur %s"
+
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"
 

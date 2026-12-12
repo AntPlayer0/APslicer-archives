@@ -2267,9 +2267,14 @@ wxBoxSizer* PreferencesDialog::create_own_row(wxFlexGridSizer* g_sizer, const Op
     if (p.key == "backup_switch")
         return create_item_backup(label, tooltip);
     if (p.key == "apslicer_text_color" || p.key == "apslicer_bg_color" || p.key == "apslicer_plate_color" || p.key == "apslicer_accent") {
-        wxBoxSizer* row = create_item_label(label, tooltip); // APslicer couleurs : pastilles à cliquer
+        // APslicer couleurs : le nom sur une ligne, les pastilles en dessous (tout reste visible, même fenêtre étroite)
+        auto* col = new wxBoxSizer(wxVERTICAL);
+        col->Add(create_item_label(label, tooltip), 0, wxEXPAND);
+        auto* row = new wxBoxSizer(wxHORIZONTAL);
+        row->AddSpacer(FromDIP(DESIGN_LEFT_MARGIN) * 2);
         apslicer_colour_picker(m_parent, row, p.key);
-        return row;
+        col->Add(row, 0, wxTOP | wxBOTTOM, FromDIP(4));
+        return col;
     }
     if (p.key == "max_recent_count")
         return create_item_input(label, "", tooltip, p.key, [key = p.key](wxString) { Ops::apply_preference(key); });

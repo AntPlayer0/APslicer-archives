@@ -595,12 +595,7 @@ void Tab::create_preset_tab()
 
     m_search_input->Bind(wxCUSTOMEVT_EXIT_SEARCH, [this](wxCommandEvent &) {
          Freeze();
-        if (m_presets_choice) m_presets_choice->Show();
-
-        m_btn_save_preset->Show();
-        m_btn_delete_preset->Show(); // ORCA: fixes delete preset button visible while search box focused
-        m_undo_btn->Show();          // ORCA: fixes revert preset button visible while search box focused
-        m_btn_search->Show();
+        m_btn_search->Show(); // APslicer : rien d autre n a été caché
         m_search_item->Hide();
 
         m_search_item->Refresh();
@@ -624,12 +619,7 @@ void Tab::create_preset_tab()
         wxEVT_BUTTON,
         [this](wxCommandEvent &) {
          Freeze();
-         if (m_presets_choice)
-             m_presets_choice->Hide();
-
-         m_btn_save_preset->Hide();
-         m_btn_delete_preset->Hide(); // ORCA: fixes delete preset button visible while search box focused
-         m_undo_btn->Hide();          // ORCA: fixes revert preset button visible while search box focused
+         // APslicer : le préréglage et ses boutons restent à leur place ; la recherche prend la place de la loupe
          m_btn_search->Hide();
          m_search_item->Show();
 
