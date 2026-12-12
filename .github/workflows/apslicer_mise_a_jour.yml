@@ -32,7 +32,8 @@ jobs:
           git remote add upstream https://github.com/OrcaSlicer/OrcaSlicer.git || true
           git fetch --no-tags upstream main
           # En cas de conflit, on garde la version d'OrcaSlicer : rebrand.py remet ensuite la marque APslicer.
-          git merge --no-edit -X theirs upstream/main || { git merge --abort; echo "::error::Fusion impossible avec OrcaSlicer"; exit 1; }
+          # Si la fusion n'est pas possible toute seule, on la laisse de côté : les nouvelles imprimantes et filaments sont quand même mis à jour.
+          git merge --no-edit -X theirs upstream/main || { git merge --abort; echo "::warning::Fusion avec OrcaSlicer à faire à la main ; mise à jour des imprimantes et filaments seulement"; }
 
       - uses: actions/setup-python@v6
         with:
