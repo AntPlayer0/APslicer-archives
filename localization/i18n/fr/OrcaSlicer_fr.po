@@ -38585,6 +38585,18 @@ msgstr "Oui, elle est modifiée"
 msgid "Step %s of %s"
 msgstr "Étape %s sur %s"
 
+# AI Translated
+msgid "Layers and perimeters"
+msgstr "Couches et périmètres"
+
+# AI Translated
+msgid "Skirt and brim"
+msgstr "Jupe et bordure"
+
+# AI Translated
+msgid "Output options"
+msgstr "Options de sortie"
+
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"
 

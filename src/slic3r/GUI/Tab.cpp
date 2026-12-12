@@ -3420,22 +3420,42 @@ void TabPrint::build()
         m_presets = &m_preset_bundle->prints;
     load_initial_data();
 
-    auto page = add_options_page(L("Quality"), "custom-gcode_quality"); // ORCA: icon only visible on placeholders
-        auto optgroup = page->new_optgroup(L("Layer height"), L"param_layer_height");
+    // APslicer : catégories façon PrusaSlicer : mêmes réglages, rangés autrement
+    PageShp page;
+    ConfigOptionsGroupShp optgroup;
+    Option option = Option(ConfigOptionDef(), "");
+    page = add_options_page(L("Layers and perimeters"), "custom-gcode_quality");
+        optgroup = page->new_optgroup(L("Layer height"), L"param_layer_height");
         optgroup->append_single_option_line("layer_height","quality_settings_layer_height");
         optgroup->append_single_option_line("initial_layer_print_height","quality_settings_layer_height");
         optgroup->append_single_option_line("enable_mixed_color_sublayer");
 
-        optgroup = page->new_optgroup(L("Line width"), L"param_line_width");
-        optgroup->append_single_option_line("line_width","quality_settings_line_width");
-        optgroup->append_single_option_line("initial_layer_line_width","quality_settings_line_width#first-layer");
-        optgroup->append_single_option_line("outer_wall_line_width","quality_settings_line_width#outer-wall");
-        optgroup->append_single_option_line("inner_wall_line_width","quality_settings_line_width#inner-wall");
-        optgroup->append_single_option_line("top_surface_line_width","quality_settings_line_width#top-surface");
-        optgroup->append_single_option_line("sparse_infill_line_width","quality_settings_line_width#sparse-infill");
-        optgroup->append_single_option_line("internal_solid_infill_line_width","quality_settings_line_width#internal-solid-infill");
-        optgroup->append_single_option_line("support_line_width","quality_settings_line_width#support");
-        optgroup->append_single_option_line("bridge_line_width","quality_settings_line_width#bridge");
+        optgroup = page->new_optgroup(L("Walls"), L"param_wall");
+        optgroup->append_single_option_line("wall_loops", "strength_settings_walls#wall-loops");
+        optgroup->append_single_option_line("alternate_extra_wall", "strength_settings_walls#alternate-extra-wall");
+        optgroup->append_single_option_line("detect_thin_wall", "strength_settings_walls#detect-thin-wall");
+
+        optgroup = page->new_optgroup(L("Top/bottom shells"), L"param_shell");
+
+        optgroup->append_single_option_line("top_shell_layers", "strength_settings_top_bottom_shells#shell-layers");
+        optgroup->append_single_option_line("top_shell_thickness", "strength_settings_top_bottom_shells#shell-thickness");
+        optgroup->append_single_option_line("top_color_penetration_layers", "strength_settings_top_bottom_shells#paint-penetration-layers");
+        optgroup->append_single_option_line("top_surface_density", "strength_settings_top_bottom_shells#surface-density");
+        optgroup->append_single_option_line("top_surface_pattern", "strength_settings_top_bottom_shells#surface-pattern");
+        optgroup->append_single_option_line("top_surface_fill_order", "strength_settings_top_bottom_shells#fill-order");
+        optgroup->append_single_option_line("top_layer_direction", "strength_settings_infill#top-bottom-direction");
+        optgroup->append_single_option_line("top_surface_expansion", "strength_settings_top_bottom_shells#surface-expansion");
+        optgroup->append_single_option_line("top_surface_expansion_margin", "strength_settings_top_bottom_shells#surface-expansion-margin");
+        optgroup->append_single_option_line("top_surface_expansion_direction", "strength_settings_top_bottom_shells#surface-expansion-direction");
+        optgroup->append_single_option_line("bottom_shell_layers", "strength_settings_top_bottom_shells#shell-layers");
+        optgroup->append_single_option_line("bottom_shell_thickness", "strength_settings_top_bottom_shells#shell-thickness");
+        optgroup->append_single_option_line("bottom_color_penetration_layers", "strength_settings_top_bottom_shells#paint-penetration-layers");
+        optgroup->append_single_option_line("bottom_surface_density", "strength_settings_top_bottom_shells#surface-density");
+        optgroup->append_single_option_line("bottom_surface_pattern", "strength_settings_top_bottom_shells#surface-pattern");
+        optgroup->append_single_option_line("bottom_surface_fill_order", "strength_settings_top_bottom_shells#fill-order");
+        optgroup->append_single_option_line("bottom_layer_direction", "strength_settings_infill#top-bottom-direction");
+        optgroup->append_single_option_line("center_of_surface_pattern", "strength_settings_top_bottom_shells#center-surface-pattern-on");
+        optgroup->append_single_option_line("top_bottom_infill_wall_overlap", "strength_settings_top_bottom_shells#infillwall-overlap");
 
         optgroup = page->new_optgroup(L("Seam"), L"param_seam");
         optgroup->append_single_option_line("seam_position", "quality_settings_seam#seam-position");
@@ -3460,39 +3480,6 @@ void TabPrint::build()
         optgroup->append_single_option_line("wipe_before_external_loop","quality_settings_seam#wipe-before-external");
         optgroup->append_single_option_line("retract_after_outer_wall", "quality_settings_seam#retract-after-outer-wall");
 
-
-        optgroup = page->new_optgroup(L("Precision"), L"param_precision");
-        optgroup->append_single_option_line("slice_closing_radius", "quality_settings_precision#slice-gap-closing-radius");
-        optgroup->append_single_option_line("resolution", "quality_settings_precision#resolution");
-        optgroup->append_single_option_line("enable_arc_fitting", "quality_settings_precision#arc-fitting");
-        optgroup->append_single_option_line("xy_hole_compensation", "quality_settings_precision#x-y-compensation");
-        optgroup->append_single_option_line("xy_contour_compensation", "quality_settings_precision#x-y-compensation");
-        optgroup->append_single_option_line("elefant_foot_compensation", "quality_settings_precision#elephant-foot-compensation");
-        optgroup->append_single_option_line("elefant_foot_layers_density", "quality_settings_precision#elephant-foot-compensation-density");
-        optgroup->append_single_option_line("elefant_foot_compensation_layers", "quality_settings_precision#elephant-foot-compensation");
-        optgroup->append_single_option_line("precise_outer_wall", "quality_settings_precision#precise-wall");
-        optgroup->append_single_option_line("precise_z_height", "quality_settings_precision#precise-z-height");
-        optgroup->append_single_option_line("hole_to_polyhole", "quality_settings_precision#polyholes");
-        optgroup->append_single_option_line("hole_to_polyhole_threshold", "quality_settings_precision#polyhole-detection-margin");
-        optgroup->append_single_option_line("hole_to_polyhole_twisted", "quality_settings_precision#polyhole-twist");
-        optgroup->append_single_option_line("hole_to_polyhole_max_edges", "quality_settings_precision#maximum-polyhole-edge-count");
-
-        optgroup = page->new_optgroup(L("Ironing"), L"param_ironing");
-        optgroup->append_single_option_line("ironing_type", "quality_settings_ironing#type");
-        optgroup->append_single_option_line("ironing_pattern", "quality_settings_ironing#pattern");
-        optgroup->append_single_option_line("ironing_flow", "quality_settings_ironing#flow");
-        optgroup->append_single_option_line("ironing_spacing", "quality_settings_ironing#line-spacing");
-        optgroup->append_single_option_line("ironing_inset", "quality_settings_ironing#inset");
-        optgroup->append_single_option_line("ironing_angle", "quality_settings_ironing#angle-offset");
-        optgroup->append_single_option_line("ironing_angle_fixed", "quality_settings_ironing#fixed-angle");
-
-        optgroup = page->new_optgroup(L("Z contouring"), L"param_z_contouring");
-        optgroup->append_single_option_line("zaa_enabled", "quality_settings_z_contouring");
-        optgroup->append_single_option_line("zaa_minimize_perimeter_height", "quality_settings_z_contouring#minimize-wall-height-angle");
-        optgroup->append_single_option_line("zaa_min_z", "quality_settings_z_contouring#minimum-z-height");
-        optgroup->append_single_option_line("zaa_dont_alternate_fill_direction", "quality_settings_z_contouring#dont-alternate-fill-direction");
-        // Orca: it's not used yet, so hide it in UI for now
-        // optgroup->append_single_option_line("ironing_expansion");
 
         optgroup = page->new_optgroup(L("Wall generator"), L"param_wall_generator");
         optgroup->append_single_option_line("wall_generator", "quality_settings_wall_generator");
@@ -3531,22 +3518,11 @@ void TabPrint::build()
         optgroup->append_single_option_line("max_travel_detour_distance", "quality_settings_wall_and_surfaces#max-detour-length");
 
         optgroup->append_single_option_line("small_area_infill_flow_compensation", "quality_settings_wall_and_surfaces#small-area-flow-compensation");
-        Option option = optgroup->get_option("small_area_infill_flow_compensation_model");
+        option = optgroup->get_option("small_area_infill_flow_compensation_model");
         option.opt.full_width = true;
         option.opt.is_code = true;
         option.opt.height = 15;
         optgroup->append_single_option_line(option, "quality_settings_wall_and_surfaces#small-area-flow-compensation");
-
-        optgroup = page->new_optgroup(L("Bridging"), L"param_bridge");
-        optgroup->append_single_option_line("bridge_flow", "quality_settings_bridging#flow-ratio");
-        optgroup->append_single_option_line("internal_bridge_flow", "quality_settings_bridging#flow-ratio");
-        optgroup->append_single_option_line("bridge_density", "quality_settings_bridging#bridge-density");
-        optgroup->append_single_option_line("internal_bridge_density", "quality_settings_bridging#bridge-density");
-        optgroup->append_single_option_line("thick_bridges", "quality_settings_bridging#thick-bridges");
-        optgroup->append_single_option_line("thick_internal_bridges", "quality_settings_bridging#thick-bridges");
-        optgroup->append_single_option_line("enable_extra_bridge_layer", "quality_settings_bridging#extra-bridge-layers");
-        optgroup->append_single_option_line("dont_filter_internal_bridges", "quality_settings_bridging#filter-out-small-internal-bridges");
-        optgroup->append_single_option_line("counterbore_hole_bridging", "quality_settings_bridging#bridge-counterbore-hole");
 
         optgroup = page->new_optgroup(L("Overhangs"), L"param_overhang");
         optgroup->append_single_option_line("detect_overhang_wall", "quality_settings_overhangs#detect-overhang-wall");
@@ -3559,34 +3535,7 @@ void TabPrint::build()
         optgroup->append_single_option_line("overhang_reverse_internal_only", "quality_settings_overhangs#reverse-internal-only");
         optgroup->append_single_option_line("overhang_reverse_threshold", "quality_settings_overhangs#reverse-threshold");
 
-    page = add_options_page(L("Strength"), "custom-gcode_strength"); // ORCA: icon only visible on placeholders
-        optgroup = page->new_optgroup(L("Walls"), L"param_wall");
-        optgroup->append_single_option_line("wall_loops", "strength_settings_walls#wall-loops");
-        optgroup->append_single_option_line("alternate_extra_wall", "strength_settings_walls#alternate-extra-wall");
-        optgroup->append_single_option_line("detect_thin_wall", "strength_settings_walls#detect-thin-wall");
-
-        optgroup = page->new_optgroup(L("Top/bottom shells"), L"param_shell");
-
-        optgroup->append_single_option_line("top_shell_layers", "strength_settings_top_bottom_shells#shell-layers");
-        optgroup->append_single_option_line("top_shell_thickness", "strength_settings_top_bottom_shells#shell-thickness");
-        optgroup->append_single_option_line("top_color_penetration_layers", "strength_settings_top_bottom_shells#paint-penetration-layers");
-        optgroup->append_single_option_line("top_surface_density", "strength_settings_top_bottom_shells#surface-density");
-        optgroup->append_single_option_line("top_surface_pattern", "strength_settings_top_bottom_shells#surface-pattern");
-        optgroup->append_single_option_line("top_surface_fill_order", "strength_settings_top_bottom_shells#fill-order");
-        optgroup->append_single_option_line("top_layer_direction", "strength_settings_infill#top-bottom-direction");
-        optgroup->append_single_option_line("top_surface_expansion", "strength_settings_top_bottom_shells#surface-expansion");
-        optgroup->append_single_option_line("top_surface_expansion_margin", "strength_settings_top_bottom_shells#surface-expansion-margin");
-        optgroup->append_single_option_line("top_surface_expansion_direction", "strength_settings_top_bottom_shells#surface-expansion-direction");
-        optgroup->append_single_option_line("bottom_shell_layers", "strength_settings_top_bottom_shells#shell-layers");
-        optgroup->append_single_option_line("bottom_shell_thickness", "strength_settings_top_bottom_shells#shell-thickness");
-        optgroup->append_single_option_line("bottom_color_penetration_layers", "strength_settings_top_bottom_shells#paint-penetration-layers");
-        optgroup->append_single_option_line("bottom_surface_density", "strength_settings_top_bottom_shells#surface-density");
-        optgroup->append_single_option_line("bottom_surface_pattern", "strength_settings_top_bottom_shells#surface-pattern");
-        optgroup->append_single_option_line("bottom_surface_fill_order", "strength_settings_top_bottom_shells#fill-order");
-        optgroup->append_single_option_line("bottom_layer_direction", "strength_settings_infill#top-bottom-direction");
-        optgroup->append_single_option_line("center_of_surface_pattern", "strength_settings_top_bottom_shells#center-surface-pattern-on");
-        optgroup->append_single_option_line("top_bottom_infill_wall_overlap", "strength_settings_top_bottom_shells#infillwall-overlap");
-
+    page = add_options_page(L("Infill"), "custom-gcode_strength");
         optgroup = page->new_optgroup(L("Infill"), L"param_infill");
         optgroup->append_single_option_line("sparse_infill_density", "strength_settings_infill#sparse-infill-density");
         optgroup->append_single_option_line("fill_multiline", "strength_settings_infill#fill-multiline");
@@ -3624,6 +3573,26 @@ void TabPrint::build()
         optgroup->append_single_option_line("separated_infills", "strength_settings_infill#separated-infills");
         optgroup->append_single_option_line("infill_wall_overlap", "strength_settings_infill#infill-wall-overlap");
 
+        optgroup = page->new_optgroup(L("Bridging"), L"param_bridge");
+        optgroup->append_single_option_line("bridge_flow", "quality_settings_bridging#flow-ratio");
+        optgroup->append_single_option_line("internal_bridge_flow", "quality_settings_bridging#flow-ratio");
+        optgroup->append_single_option_line("bridge_density", "quality_settings_bridging#bridge-density");
+        optgroup->append_single_option_line("internal_bridge_density", "quality_settings_bridging#bridge-density");
+        optgroup->append_single_option_line("thick_bridges", "quality_settings_bridging#thick-bridges");
+        optgroup->append_single_option_line("thick_internal_bridges", "quality_settings_bridging#thick-bridges");
+        optgroup->append_single_option_line("enable_extra_bridge_layer", "quality_settings_bridging#extra-bridge-layers");
+        optgroup->append_single_option_line("dont_filter_internal_bridges", "quality_settings_bridging#filter-out-small-internal-bridges");
+        optgroup->append_single_option_line("counterbore_hole_bridging", "quality_settings_bridging#bridge-counterbore-hole");
+
+        optgroup = page->new_optgroup(L("Ironing"), L"param_ironing");
+        optgroup->append_single_option_line("ironing_type", "quality_settings_ironing#type");
+        optgroup->append_single_option_line("ironing_pattern", "quality_settings_ironing#pattern");
+        optgroup->append_single_option_line("ironing_flow", "quality_settings_ironing#flow");
+        optgroup->append_single_option_line("ironing_spacing", "quality_settings_ironing#line-spacing");
+        optgroup->append_single_option_line("ironing_inset", "quality_settings_ironing#inset");
+        optgroup->append_single_option_line("ironing_angle", "quality_settings_ironing#angle-offset");
+        optgroup->append_single_option_line("ironing_angle_fixed", "quality_settings_ironing#fixed-angle");
+
         optgroup = page->new_optgroup(L("Advanced"), L"param_advanced");
         optgroup->append_single_option_line("align_infill_direction_to_model", "strength_settings_advanced#align-directions-to-model");
         optgroup->append_single_option_line("extra_solid_infills", "strength_settings_infill#extra-solid-infill");
@@ -3636,8 +3605,100 @@ void TabPrint::build()
         optgroup->append_single_option_line("detect_narrow_internal_solid_infill", "strength_settings_advanced#detect-narrow-internal-solid-infill");
         optgroup->append_single_option_line("ensure_vertical_shell_thickness", "strength_settings_advanced#ensure-vertical-shell-thickness");
 
-    page = add_options_page(L("Speed"), "custom-gcode_speed"); // ORCA: icon only visible on placeholders
-        // Orca: each speed below is followed by its volumetric alternative; ConfigManipulation shows one of the two.
+    page = add_options_page(L("Skirt and brim"), "custom-gcode_other");
+        optgroup = page->new_optgroup(L("Skirt"), L"param_skirt");
+        optgroup->append_single_option_line("skirt_loops", "others_settings_skirt#loops");
+        optgroup->append_single_option_line("skirt_type", "others_settings_skirt#type");
+        optgroup->append_single_option_line("min_skirt_length", "others_settings_skirt#minimum-extrusion-length");
+        optgroup->append_single_option_line("skirt_distance", "others_settings_skirt#distance");
+        optgroup->append_single_option_line("skirt_start_angle", "others_settings_skirt#start-point");
+        optgroup->append_single_option_line("skirt_speed", "others_settings_skirt#speed");
+        optgroup->append_single_option_line("skirt_height", "others_settings_skirt#height");
+        optgroup->append_single_option_line("draft_shield", "others_settings_skirt#shield");
+        optgroup->append_single_option_line("single_loop_draft_shield", "others_settings_skirt#single-loop-after-first-layer");
+
+        optgroup = page->new_optgroup(L("Brim"), L"param_adhension");
+        optgroup->append_single_option_line("brim_type", "others_settings_brim#type");
+        optgroup->append_single_option_line("brim_width", "others_settings_brim#width");
+        optgroup->append_single_option_line("leading_brim_length", "others_settings_brim#leading-length");
+        optgroup->append_single_option_line("extra_brim_width", "others_settings_brim#extra-width");
+        optgroup->append_single_option_line("brim_object_gap", "others_settings_brim#brim-object-gap");
+        optgroup->append_single_option_line("brim_flow_ratio", "others_settings_brim#brim-flow-ratio");
+        optgroup->append_single_option_line("brim_use_efc_outline", "others_settings_brim#brim-use-efc-outline");
+        optgroup->append_single_option_line("combine_brims", "others_settings_brim#combine-brims");
+        optgroup->append_single_option_line("brim_ears_max_angle", "others_settings_brim#ear-max-angle");
+        optgroup->append_single_option_line("brim_ears_detection_length", "others_settings_brim#ear-detection-radius");
+        optgroup->append_single_option_line("brim_ears_outer_only", "others_settings_brim#brim-ears-outer-only");
+
+    page = add_options_page(L("Support"), "custom-gcode_support");
+        optgroup = page->new_optgroup(L("Support"), L"param_support");
+        optgroup->append_single_option_line("enable_support", "support_settings_support");
+        optgroup->append_single_option_line("support_type", "support_settings_support#type");
+        optgroup->append_single_option_line("support_style", "support_settings_support#style");
+        optgroup->append_single_option_line("support_threshold_angle", "support_settings_support#threshold-angle");
+        optgroup->append_single_option_line("support_threshold_overlap", "support_settings_support#threshold-overlap");
+        optgroup->append_single_option_line("raft_first_layer_density", "support_settings_support#initial-layer-density");
+        optgroup->append_single_option_line("raft_first_layer_expansion", "support_settings_support#initial-layer-expansion");
+        optgroup->append_single_option_line("support_on_build_plate_only", "support_settings_support#on-build-plate-only");
+        optgroup->append_single_option_line("support_critical_regions_only", "support_settings_support#support-critical-regions-only");
+        optgroup->append_single_option_line("support_remove_small_overhang", "support_settings_support#ignore-small-overhangs");
+        //optgroup->append_single_option_line("enforce_support_layers", "support_settings_support");
+
+        optgroup = page->new_optgroup(L("Raft"), L"param_raft");
+        optgroup->append_single_option_line("raft_layers", "support_settings_raft");
+        optgroup->append_single_option_line("raft_contact_distance", "support_settings_raft");
+        optgroup->append_single_option_line("raft_expansion", "support_settings_raft");
+
+        optgroup = page->new_optgroup(L("Filament for Supports"), L"param_support_filament");
+        optgroup->append_single_option_line("support_filament", "support_settings_filament#base");
+        optgroup->append_single_option_line("support_interface_filament", "support_settings_filament#interface");
+        optgroup->append_single_option_line("support_interface_not_for_body", "support_settings_filament#avoid-interface-filament-for-base");
+
+        optgroup = page->new_optgroup(L("Support ironing"), L"param_ironing");
+        optgroup->append_single_option_line("support_ironing", "support_settings_ironing");
+        optgroup->append_single_option_line("support_ironing_pattern", "support_settings_ironing#pattern");
+        optgroup->append_single_option_line("support_ironing_flow", "support_settings_ironing#flow");
+        optgroup->append_single_option_line("support_ironing_spacing", "support_settings_ironing#line-spacing");
+
+        //optgroup = page->new_optgroup(L("Options for support material and raft"));
+
+        // Support
+        optgroup = page->new_optgroup(L("Advanced"), L"param_advanced");
+        optgroup->append_single_option_line("support_top_z_distance", "support_settings_advanced#z-distance");
+        optgroup->append_single_option_line("support_bottom_z_distance", "support_settings_advanced#z-distance");
+        optgroup->append_single_option_line("tree_support_wall_count", "support_settings_advanced#support-wall-loops");
+        optgroup->append_single_option_line("support_base_pattern", "support_settings_advanced#base-pattern");
+        optgroup->append_single_option_line("support_base_pattern_spacing", "support_settings_advanced#base-pattern-spacing");
+        optgroup->append_single_option_line("support_angle", "support_settings_advanced#pattern-angle");
+        optgroup->append_single_option_line("support_interface_top_layers", "support_settings_advanced#interface-layers");
+        optgroup->append_single_option_line("support_interface_bottom_layers", "support_settings_advanced#interface-layers");
+        optgroup->append_single_option_line("support_interface_pattern", "support_settings_advanced#interface-pattern");
+        optgroup->append_single_option_line("support_interface_spacing", "support_settings_advanced#interface-spacing");
+        optgroup->append_single_option_line("support_bottom_interface_spacing", "support_settings_advanced#interface-spacing");
+        optgroup->append_single_option_line("support_expansion", "support_settings_advanced#normal-support-expansion");
+        //optgroup->append_single_option_line("support_interface_loop_pattern", "support_settings_advanced");
+
+        optgroup->append_single_option_line("support_object_xy_distance", "support_settings_advanced#supportobject-xy-distance");
+        optgroup->append_single_option_line("support_object_first_layer_gap", "support_settings_advanced#supportobject-first-layer-gap");
+        optgroup->append_single_option_line("bridge_no_support", "support_settings_advanced#dont-support-bridges");
+        optgroup->append_single_option_line("max_bridge_length", "support_settings_advanced#max-bridge-length");
+        optgroup->append_single_option_line("independent_support_layer_height", "support_settings_advanced#independent-support-layer-height");
+
+        optgroup = page->new_optgroup(L("Tree supports"), L"param_support_tree");
+        optgroup->append_single_option_line("tree_support_tip_diameter", "support_settings_tree#tip-diameter");
+        optgroup->append_single_option_line("tree_support_branch_distance", "support_settings_tree#branch-distance");
+        optgroup->append_single_option_line("tree_support_branch_distance_organic", "support_settings_tree#branch-distance");
+        optgroup->append_single_option_line("tree_support_top_rate", "support_settings_tree#branch-density");
+        optgroup->append_single_option_line("tree_support_branch_diameter", "support_settings_tree#branch-diameter");
+        optgroup->append_single_option_line("tree_support_branch_diameter_organic", "support_settings_tree#branch-diameter");
+        optgroup->append_single_option_line("tree_support_branch_diameter_angle", "support_settings_tree#branch-diameter-angle");
+        optgroup->append_single_option_line("tree_support_branch_angle", "support_settings_tree#branch-angle");
+        optgroup->append_single_option_line("tree_support_branch_angle_organic", "support_settings_tree#branch-angle");
+        optgroup->append_single_option_line("tree_support_angle_slow", "support_settings_tree#preferred-branch-angle");
+        optgroup->append_single_option_line("tree_support_auto_brim", "support_settings_tree#auto-brim-width");
+        optgroup->append_single_option_line("tree_support_brim_width", "support_settings_tree#tree-support-brim-width");
+
+    page = add_options_page(L("Speed"), "custom-gcode_speed");
         optgroup = page->new_optgroup(L("Speed definition"), L"param_volumetric_speed", 15);
         optgroup->append_single_option_line("enable_volumetric_speeds", "speed_settings_other_layers_speed#volumetric-speeds");
         optgroup = page->new_optgroup(L("First layer speed"), L"param_speed_first", 15);
@@ -3727,75 +3788,7 @@ void TabPrint::build()
         optgroup->append_single_option_line("max_volumetric_extrusion_rate_slope_segment_length", "speed_settings_advanced");
         optgroup->append_single_option_line("extrusion_rate_smoothing_external_perimeter_only", "speed_settings_advanced#apply-only-on-external-features");
 
-    page = add_options_page(L("Support"), "custom-gcode_support"); // ORCA: icon only visible on placeholders
-        optgroup = page->new_optgroup(L("Support"), L"param_support");
-        optgroup->append_single_option_line("enable_support", "support_settings_support");
-        optgroup->append_single_option_line("support_type", "support_settings_support#type");
-        optgroup->append_single_option_line("support_style", "support_settings_support#style");
-        optgroup->append_single_option_line("support_threshold_angle", "support_settings_support#threshold-angle");
-        optgroup->append_single_option_line("support_threshold_overlap", "support_settings_support#threshold-overlap");
-        optgroup->append_single_option_line("raft_first_layer_density", "support_settings_support#initial-layer-density");
-        optgroup->append_single_option_line("raft_first_layer_expansion", "support_settings_support#initial-layer-expansion");
-        optgroup->append_single_option_line("support_on_build_plate_only", "support_settings_support#on-build-plate-only");
-        optgroup->append_single_option_line("support_critical_regions_only", "support_settings_support#support-critical-regions-only");
-        optgroup->append_single_option_line("support_remove_small_overhang", "support_settings_support#ignore-small-overhangs");
-        //optgroup->append_single_option_line("enforce_support_layers", "support_settings_support");
-
-        optgroup = page->new_optgroup(L("Raft"), L"param_raft");
-        optgroup->append_single_option_line("raft_layers", "support_settings_raft");
-        optgroup->append_single_option_line("raft_contact_distance", "support_settings_raft");
-        optgroup->append_single_option_line("raft_expansion", "support_settings_raft");
-
-        optgroup = page->new_optgroup(L("Filament for Supports"), L"param_support_filament");
-        optgroup->append_single_option_line("support_filament", "support_settings_filament#base");
-        optgroup->append_single_option_line("support_interface_filament", "support_settings_filament#interface");
-        optgroup->append_single_option_line("support_interface_not_for_body", "support_settings_filament#avoid-interface-filament-for-base");
-
-        optgroup = page->new_optgroup(L("Support ironing"), L"param_ironing");
-        optgroup->append_single_option_line("support_ironing", "support_settings_ironing");
-        optgroup->append_single_option_line("support_ironing_pattern", "support_settings_ironing#pattern");
-        optgroup->append_single_option_line("support_ironing_flow", "support_settings_ironing#flow");
-        optgroup->append_single_option_line("support_ironing_spacing", "support_settings_ironing#line-spacing");
-
-        //optgroup = page->new_optgroup(L("Options for support material and raft"));
-
-        // Support
-        optgroup = page->new_optgroup(L("Advanced"), L"param_advanced");
-        optgroup->append_single_option_line("support_top_z_distance", "support_settings_advanced#z-distance");
-        optgroup->append_single_option_line("support_bottom_z_distance", "support_settings_advanced#z-distance");
-        optgroup->append_single_option_line("tree_support_wall_count", "support_settings_advanced#support-wall-loops");
-        optgroup->append_single_option_line("support_base_pattern", "support_settings_advanced#base-pattern");
-        optgroup->append_single_option_line("support_base_pattern_spacing", "support_settings_advanced#base-pattern-spacing");
-        optgroup->append_single_option_line("support_angle", "support_settings_advanced#pattern-angle");
-        optgroup->append_single_option_line("support_interface_top_layers", "support_settings_advanced#interface-layers");
-        optgroup->append_single_option_line("support_interface_bottom_layers", "support_settings_advanced#interface-layers");
-        optgroup->append_single_option_line("support_interface_pattern", "support_settings_advanced#interface-pattern");
-        optgroup->append_single_option_line("support_interface_spacing", "support_settings_advanced#interface-spacing");
-        optgroup->append_single_option_line("support_bottom_interface_spacing", "support_settings_advanced#interface-spacing");
-        optgroup->append_single_option_line("support_expansion", "support_settings_advanced#normal-support-expansion");
-        //optgroup->append_single_option_line("support_interface_loop_pattern", "support_settings_advanced");
-
-        optgroup->append_single_option_line("support_object_xy_distance", "support_settings_advanced#supportobject-xy-distance");
-        optgroup->append_single_option_line("support_object_first_layer_gap", "support_settings_advanced#supportobject-first-layer-gap");
-        optgroup->append_single_option_line("bridge_no_support", "support_settings_advanced#dont-support-bridges");
-        optgroup->append_single_option_line("max_bridge_length", "support_settings_advanced#max-bridge-length");
-        optgroup->append_single_option_line("independent_support_layer_height", "support_settings_advanced#independent-support-layer-height");
-
-        optgroup = page->new_optgroup(L("Tree supports"), L"param_support_tree");
-        optgroup->append_single_option_line("tree_support_tip_diameter", "support_settings_tree#tip-diameter");
-        optgroup->append_single_option_line("tree_support_branch_distance", "support_settings_tree#branch-distance");
-        optgroup->append_single_option_line("tree_support_branch_distance_organic", "support_settings_tree#branch-distance");
-        optgroup->append_single_option_line("tree_support_top_rate", "support_settings_tree#branch-density");
-        optgroup->append_single_option_line("tree_support_branch_diameter", "support_settings_tree#branch-diameter");
-        optgroup->append_single_option_line("tree_support_branch_diameter_organic", "support_settings_tree#branch-diameter");
-        optgroup->append_single_option_line("tree_support_branch_diameter_angle", "support_settings_tree#branch-diameter-angle");
-        optgroup->append_single_option_line("tree_support_branch_angle", "support_settings_tree#branch-angle");
-        optgroup->append_single_option_line("tree_support_branch_angle_organic", "support_settings_tree#branch-angle");
-        optgroup->append_single_option_line("tree_support_angle_slow", "support_settings_tree#preferred-branch-angle");
-        optgroup->append_single_option_line("tree_support_auto_brim", "support_settings_tree#auto-brim-width");
-        optgroup->append_single_option_line("tree_support_brim_width", "support_settings_tree#tree-support-brim-width");
-
-    page = add_options_page(L("Multimaterial"), "custom-gcode_multi_material"); // ORCA: icon only visible on placeholders
+    page = add_options_page(L("Multimaterial"), "custom-gcode_multi_material");
         optgroup = page->new_optgroup(L("Prime tower"), L"param_tower");
         optgroup->append_single_option_line("enable_prime_tower", "multimaterial_settings_prime_tower");
         optgroup->append_single_option_line("prime_tower_skip_points", "multimaterial_settings_prime_tower#skip-points");
@@ -3855,30 +3848,41 @@ void TabPrint::build()
         optgroup->append_single_option_line("interlocking_depth", "multimaterial_settings_advanced#interlocking-depth");
         optgroup->append_single_option_line("interlocking_boundary_avoidance", "multimaterial_settings_advanced#interlocking-boundary-avoidance");
 
-    page = add_options_page(L("Others"), "custom-gcode_other"); // ORCA: icon only visible on placeholders
-        optgroup = page->new_optgroup(L("Skirt"), L"param_skirt");
-        optgroup->append_single_option_line("skirt_loops", "others_settings_skirt#loops");
-        optgroup->append_single_option_line("skirt_type", "others_settings_skirt#type");
-        optgroup->append_single_option_line("min_skirt_length", "others_settings_skirt#minimum-extrusion-length");
-        optgroup->append_single_option_line("skirt_distance", "others_settings_skirt#distance");
-        optgroup->append_single_option_line("skirt_start_angle", "others_settings_skirt#start-point");
-        optgroup->append_single_option_line("skirt_speed", "others_settings_skirt#speed");
-        optgroup->append_single_option_line("skirt_height", "others_settings_skirt#height");
-        optgroup->append_single_option_line("draft_shield", "others_settings_skirt#shield");
-        optgroup->append_single_option_line("single_loop_draft_shield", "others_settings_skirt#single-loop-after-first-layer");
+    page = add_options_page(L("Advanced"), "custom-gcode_other");
+        optgroup = page->new_optgroup(L("Line width"), L"param_line_width");
+        optgroup->append_single_option_line("line_width","quality_settings_line_width");
+        optgroup->append_single_option_line("initial_layer_line_width","quality_settings_line_width#first-layer");
+        optgroup->append_single_option_line("outer_wall_line_width","quality_settings_line_width#outer-wall");
+        optgroup->append_single_option_line("inner_wall_line_width","quality_settings_line_width#inner-wall");
+        optgroup->append_single_option_line("top_surface_line_width","quality_settings_line_width#top-surface");
+        optgroup->append_single_option_line("sparse_infill_line_width","quality_settings_line_width#sparse-infill");
+        optgroup->append_single_option_line("internal_solid_infill_line_width","quality_settings_line_width#internal-solid-infill");
+        optgroup->append_single_option_line("support_line_width","quality_settings_line_width#support");
+        optgroup->append_single_option_line("bridge_line_width","quality_settings_line_width#bridge");
 
-        optgroup = page->new_optgroup(L("Brim"), L"param_adhension");
-        optgroup->append_single_option_line("brim_type", "others_settings_brim#type");
-        optgroup->append_single_option_line("brim_width", "others_settings_brim#width");
-        optgroup->append_single_option_line("leading_brim_length", "others_settings_brim#leading-length");
-        optgroup->append_single_option_line("extra_brim_width", "others_settings_brim#extra-width");
-        optgroup->append_single_option_line("brim_object_gap", "others_settings_brim#brim-object-gap");
-        optgroup->append_single_option_line("brim_flow_ratio", "others_settings_brim#brim-flow-ratio");
-        optgroup->append_single_option_line("brim_use_efc_outline", "others_settings_brim#brim-use-efc-outline");
-        optgroup->append_single_option_line("combine_brims", "others_settings_brim#combine-brims");
-        optgroup->append_single_option_line("brim_ears_max_angle", "others_settings_brim#ear-max-angle");
-        optgroup->append_single_option_line("brim_ears_detection_length", "others_settings_brim#ear-detection-radius");
-        optgroup->append_single_option_line("brim_ears_outer_only", "others_settings_brim#brim-ears-outer-only");
+        optgroup = page->new_optgroup(L("Precision"), L"param_precision");
+        optgroup->append_single_option_line("slice_closing_radius", "quality_settings_precision#slice-gap-closing-radius");
+        optgroup->append_single_option_line("resolution", "quality_settings_precision#resolution");
+        optgroup->append_single_option_line("enable_arc_fitting", "quality_settings_precision#arc-fitting");
+        optgroup->append_single_option_line("xy_hole_compensation", "quality_settings_precision#x-y-compensation");
+        optgroup->append_single_option_line("xy_contour_compensation", "quality_settings_precision#x-y-compensation");
+        optgroup->append_single_option_line("elefant_foot_compensation", "quality_settings_precision#elephant-foot-compensation");
+        optgroup->append_single_option_line("elefant_foot_layers_density", "quality_settings_precision#elephant-foot-compensation-density");
+        optgroup->append_single_option_line("elefant_foot_compensation_layers", "quality_settings_precision#elephant-foot-compensation");
+        optgroup->append_single_option_line("precise_outer_wall", "quality_settings_precision#precise-wall");
+        optgroup->append_single_option_line("precise_z_height", "quality_settings_precision#precise-z-height");
+        optgroup->append_single_option_line("hole_to_polyhole", "quality_settings_precision#polyholes");
+        optgroup->append_single_option_line("hole_to_polyhole_threshold", "quality_settings_precision#polyhole-detection-margin");
+        optgroup->append_single_option_line("hole_to_polyhole_twisted", "quality_settings_precision#polyhole-twist");
+        optgroup->append_single_option_line("hole_to_polyhole_max_edges", "quality_settings_precision#maximum-polyhole-edge-count");
+
+        optgroup = page->new_optgroup(L("Z contouring"), L"param_z_contouring");
+        optgroup->append_single_option_line("zaa_enabled", "quality_settings_z_contouring");
+        optgroup->append_single_option_line("zaa_minimize_perimeter_height", "quality_settings_z_contouring#minimize-wall-height-angle");
+        optgroup->append_single_option_line("zaa_min_z", "quality_settings_z_contouring#minimum-z-height");
+        optgroup->append_single_option_line("zaa_dont_alternate_fill_direction", "quality_settings_z_contouring#dont-alternate-fill-direction");
+        // Orca: it's not used yet, so hide it in UI for now
+        // optgroup->append_single_option_line("ironing_expansion");
 
         optgroup = page->new_optgroup(L("Special mode"), L"param_special");
         optgroup->append_single_option_line("slicing_mode", "others_settings_special_mode#slicing-mode");
@@ -3907,6 +3911,7 @@ void TabPrint::build()
         optgroup->append_single_option_line("fuzzy_skin_layers_between_ripple_offset", "others_settings_fuzzy_skin#layers-between-ripple-offset");
         optgroup->append_single_option_line("fuzzy_skin_first_layer", "others_settings_fuzzy_skin#apply-fuzzy-skin-to-first-layer");
 
+    page = add_options_page(L("Output options"), "custom-gcode_other");
         optgroup = page->new_optgroup(L("G-code output"), L"param_gcode");
         optgroup->append_single_option_line("reduce_infill_retraction", "others_settings_g_code_output#reduce-infill-retraction");
         optgroup->append_single_option_line("gcode_add_line_number", "others_settings_g_code_output#add-line-number");
@@ -4777,7 +4782,7 @@ void TabPrintLayer::build()
     TabPrintModel::build();
 
     const auto others_page_it = std::find_if(m_pages.begin(), m_pages.end(), [](const PageShp &p) {
-        return p->title() == L("Others");
+        return p->title() == L("Advanced"); // APslicer : « Mode spécial » est dans la page Avancé
     });
     if (others_page_it == m_pages.end())
         return;

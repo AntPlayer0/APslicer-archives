@@ -27,7 +27,7 @@ done
 $M call settings_set_mode '{"mode":"advanced"}' > /dev/null 2>&1 || true
 $M call widget_list '{"target":"main","query":"▾","include_imgui":false,"include_web":false}' > "$OUT/menus.txt" 2>&1 || true
 i=20
-for cat in Strength Support Multimaterial Others Quality; do
+for cat in Infill Support Speed Advanced "Output options"; do
     ref=$(python3 - "$OUT/menus.txt" <<'PY'
 import re, sys
 for line in open(sys.argv[1], encoding='utf-8', errors='ignore'):
