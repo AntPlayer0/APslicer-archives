@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Bambu Lab Support for PLA @System",
+    "inherits": "Bambu Lab Support for PLA @base",
+    "from": "system",
+    "setting_id": "TtPRAsSHpjkfjTic",
+    "instantiation": "true",
+    "compatible_printers": []
+}

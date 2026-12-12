@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "RigidBot",
-    "bed_model": "cura_rigidbotbig_platform.stl",
-    "bed_texture": "apslicer_bed_texture.png",
+    "bed_model": "apslicer_plaque_rect_400x300.stl",
+    "bed_texture": "apslicer_tex_RigidBot_400x300.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }

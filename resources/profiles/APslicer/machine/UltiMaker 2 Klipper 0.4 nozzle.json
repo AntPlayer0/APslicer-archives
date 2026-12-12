@@ -1,241 +1,241 @@
 {
-    "type": "machine",
-    "name": "UltiMaker 2 Klipper 0.4 nozzle",
-    "inherits": "fdm_apslicer_common",
-    "from": "system",
-    "setting_id": "PlJqntRqUiyWZCSz",
-    "instantiation": "true",
-    "printer_technology": "FFF",
-    "deretraction_speed": [
-        "40",
-        "40",
-        "40"
-    ],
-    "extruder_colour": [
-        "#FCE94F"
-    ],
-    "extruder_offset": [
-        "0x0"
-    ],
-    "auxiliary_fan": "0",
-    "machine_max_acceleration_travel": [
-        "3000",
-        "3000",
-        "3000",
-        "3000",
-        "3000",
-        "3000"
-    ],
-    "machine_max_junction_deviation": [
-        "0.013",
-        "0",
-        "0.013",
-        "0",
-        "0.013",
-        "0"
-    ],
-    "machine_max_acceleration_e": [
-        "5000",
-        "5000",
-        "5000",
-        "5000",
-        "5000",
-        "5000"
-    ],
-    "machine_max_acceleration_extruding": [
-        "1500",
-        "1500",
-        "1500",
-        "1500",
-        "1500",
-        "1500"
-    ],
-    "machine_max_acceleration_retracting": [
-        "1500",
-        "1500",
-        "1500",
-        "1500",
-        "1500",
-        "1500"
-    ],
-    "machine_max_acceleration_x": [
-        "3000",
-        "3000",
-        "3000",
-        "3000",
-        "3000",
-        "3000"
-    ],
-    "machine_max_acceleration_y": [
-        "3000",
-        "3000",
-        "3000",
-        "3000",
-        "3000",
-        "3000"
-    ],
-    "machine_max_acceleration_z": [
-        "500",
-        "500",
-        "500",
-        "500",
-        "500",
-        "500"
-    ],
-    "machine_max_speed_e": [
-        "100",
-        "100",
-        "100",
-        "100",
-        "100",
-        "100"
-    ],
-    "machine_max_speed_x": [
-        "300",
-        "300",
-        "300",
-        "300",
-        "300",
-        "300"
-    ],
-    "machine_max_speed_y": [
-        "300",
-        "300",
-        "300",
-        "300",
-        "300",
-        "300"
-    ],
-    "machine_max_speed_z": [
-        "40",
-        "40",
-        "40",
-        "40",
-        "40",
-        "40"
-    ],
-    "machine_max_jerk_e": [
-        "2.5",
-        "2.5",
-        "2.5",
-        "2.5",
-        "2.5",
-        "2.5"
-    ],
-    "machine_max_jerk_x": [
-        "20",
-        "20",
-        "20",
-        "20",
-        "20",
-        "20"
-    ],
-    "machine_max_jerk_y": [
-        "20",
-        "20",
-        "20",
-        "20",
-        "20",
-        "20"
-    ],
-    "machine_max_jerk_z": [
-        "0.4",
-        "0.4",
-        "0.4",
-        "0.4",
-        "0.4",
-        "0.4"
-    ],
-    "machine_min_extruding_rate": [
-        "0"
-    ],
-    "machine_min_travel_rate": [
-        "0"
-    ],
-    "max_layer_height": [
-        "0.3"
-    ],
-    "min_layer_height": [
-        "0.08"
-    ],
-    "printer_variant": "0.4",
-    "retraction_minimum_travel": [
-        "2",
-        "2",
-        "2"
-    ],
-    "retract_before_wipe": [
-        "0%",
-        "0%",
-        "0%"
-    ],
-    "retract_when_changing_layer": [
-        "1",
-        "1",
-        "1"
-    ],
-    "retraction_length": [
-        "6",
-        "6",
-        "6"
-    ],
-    "retract_length_toolchange": [
-        "25",
-        "25",
-        "25"
-    ],
-    "z_hop": [
-        "0",
-        "0",
-        "0"
-    ],
-    "retract_restart_extra": [
-        "0",
-        "0",
-        "0"
-    ],
-    "retract_restart_extra_toolchange": [
-        "0",
-        "0",
-        "0"
-    ],
-    "retraction_speed": [
-        "50",
-        "50",
-        "50"
-    ],
-    "single_extruder_multi_material": "1",
-    "wipe": [
-        "1",
-        "1",
-        "1"
-    ],
-    "wipe_distance": [
-        "0.2",
-        "0.2",
-        "0.2"
-    ],
-    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\nG92 E0\n",
-    "nozzle_diameter": [
-        "0.4"
-    ],
-    "printable_area": [
-        "0x0",
-        "223x0",
-        "223x223",
-        "0x223"
-    ],
-    "printable_height": "205",
-    "scan_first_layer": "0",
-    "extruder_clearance_radius": "65",
-    "extruder_clearance_height_to_rod": "36",
-    "extruder_clearance_height_to_lid": "140",
-    "printer_model": "UltiMaker 2 Klipper",
-    "gcode_flavor": "klipper",
-    "machine_start_gcode": "; Démarrage Klipper (APslicer) : marche sans macro. Si tu as une macro PRINT_START, mets-la ici à la place.\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nM104 S150\nG28\n; BED_MESH_CALIBRATE ; enlève le « ; » au début pour palper le plateau à chaque impression\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z2.0 F3000\nG1 X5 Y20 Z0.3 F5000\nG1 X5 Y100 E10 F1500 ; ligne de purge\nG1 X5.4 Y100 F5000\nG1 X5.4 Y20 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
-    "machine_end_gcode": "; Fin Klipper (APslicer). Si tu as une macro PRINT_END, mets-la ici à la place.\nG91\nG1 E-2 F2700\nG1 Z10 F3000\nG90\nM104 S0\nM140 S0\nM106 S0\nM84",
-    "use_relative_e_distances": "1",
-    "printer_structure": "corexy",
-    "printer_notes": "APslicer - source : OrcaSlicer + Klipper. Confiance : non évaluée. Variante Klipper du profil officiel. Vérifie la 1re couche et la rétraction avant une longue impression.",
-    "default_print_profile": "0.20mm Standard Rapide @APslicer"
+	"type": "machine",
+	"name": "UltiMaker 2 Klipper 0.4 nozzle",
+	"inherits": "fdm_apslicer_common",
+	"from": "system",
+	"setting_id": "PlJqntRqUiyWZCSz",
+	"instantiation": "true",
+	"printer_technology": "FFF",
+	"deretraction_speed": [
+		"40",
+		"40",
+		"40"
+	],
+	"extruder_colour": [
+		"#FCE94F"
+	],
+	"extruder_offset": [
+		"0x0"
+	],
+	"auxiliary_fan": "0",
+	"machine_max_acceleration_travel": [
+		"3000",
+		"3000",
+		"3000",
+		"3000",
+		"3000",
+		"3000"
+	],
+	"machine_max_junction_deviation": [
+		"0.013",
+		"0",
+		"0.013",
+		"0",
+		"0.013",
+		"0"
+	],
+	"machine_max_acceleration_e": [
+		"5000",
+		"5000",
+		"5000",
+		"5000",
+		"5000",
+		"5000"
+	],
+	"machine_max_acceleration_extruding": [
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500"
+	],
+	"machine_max_acceleration_retracting": [
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500"
+	],
+	"machine_max_acceleration_x": [
+		"3000",
+		"3000",
+		"3000",
+		"3000",
+		"3000",
+		"3000"
+	],
+	"machine_max_acceleration_y": [
+		"3000",
+		"3000",
+		"3000",
+		"3000",
+		"3000",
+		"3000"
+	],
+	"machine_max_acceleration_z": [
+		"500",
+		"500",
+		"500",
+		"500",
+		"500",
+		"500"
+	],
+	"machine_max_speed_e": [
+		"100",
+		"100",
+		"100",
+		"100",
+		"100",
+		"100"
+	],
+	"machine_max_speed_x": [
+		"300",
+		"300",
+		"300",
+		"300",
+		"300",
+		"300"
+	],
+	"machine_max_speed_y": [
+		"300",
+		"300",
+		"300",
+		"300",
+		"300",
+		"300"
+	],
+	"machine_max_speed_z": [
+		"40",
+		"40",
+		"40",
+		"40",
+		"40",
+		"40"
+	],
+	"machine_max_jerk_e": [
+		"2.5",
+		"2.5",
+		"2.5",
+		"2.5",
+		"2.5",
+		"2.5"
+	],
+	"machine_max_jerk_x": [
+		"20",
+		"20",
+		"20",
+		"20",
+		"20",
+		"20"
+	],
+	"machine_max_jerk_y": [
+		"20",
+		"20",
+		"20",
+		"20",
+		"20",
+		"20"
+	],
+	"machine_max_jerk_z": [
+		"0.4",
+		"0.4",
+		"0.4",
+		"0.4",
+		"0.4",
+		"0.4"
+	],
+	"machine_min_extruding_rate": [
+		"0"
+	],
+	"machine_min_travel_rate": [
+		"0"
+	],
+	"max_layer_height": [
+		"0.3"
+	],
+	"min_layer_height": [
+		"0.08"
+	],
+	"printer_variant": "0.4",
+	"retraction_minimum_travel": [
+		"2",
+		"2",
+		"2"
+	],
+	"retract_before_wipe": [
+		"0%",
+		"0%",
+		"0%"
+	],
+	"retract_when_changing_layer": [
+		"1",
+		"1",
+		"1"
+	],
+	"retraction_length": [
+		"6",
+		"6",
+		"6"
+	],
+	"retract_length_toolchange": [
+		"25",
+		"25",
+		"25"
+	],
+	"z_hop": [
+		"0",
+		"0",
+		"0"
+	],
+	"retract_restart_extra": [
+		"0",
+		"0",
+		"0"
+	],
+	"retract_restart_extra_toolchange": [
+		"0",
+		"0",
+		"0"
+	],
+	"retraction_speed": [
+		"50",
+		"50",
+		"50"
+	],
+	"single_extruder_multi_material": "1",
+	"wipe": [
+		"1",
+		"1",
+		"1"
+	],
+	"wipe_distance": [
+		"0.2",
+		"0.2",
+		"0.2"
+	],
+	"before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\nG92 E0\n",
+	"nozzle_diameter": [
+		"0.4"
+	],
+	"printable_area": [
+		"0x0",
+		"223x0",
+		"223x223",
+		"0x223"
+	],
+	"printable_height": "205",
+	"scan_first_layer": "0",
+	"extruder_clearance_radius": "65",
+	"extruder_clearance_height_to_rod": "36",
+	"extruder_clearance_height_to_lid": "140",
+	"printer_model": "UltiMaker 2 Klipper",
+	"gcode_flavor": "klipper",
+	"machine_start_gcode": "; Démarrage Klipper (APslicer) : marche sans macro. Si tu as une macro PRINT_START, mets-la ici à la place.\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nM104 S150\nG28\n; BED_MESH_CALIBRATE ; enlève le « ; » au début pour palper le plateau à chaque impression\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z2.0 F3000\nG1 X5 Y20 Z0.3 F5000\nG1 X5 Y100 E10 F1500 ; ligne de purge\nG1 X5.4 Y100 F5000\nG1 X5.4 Y20 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
+	"machine_end_gcode": "; Fin Klipper (APslicer). Si tu as une macro PRINT_END, mets-la ici à la place.\nG91\nG1 E-2 F2700\nG1 Z10 F3000\nG90\nM104 S0\nM140 S0\nM106 S0\nM84",
+	"use_relative_e_distances": "1",
+	"printer_structure": "corexy",
+	"printer_notes": "APslicer - source : OrcaSlicer + Klipper. Confiance : non évaluée. Variante Klipper du profil officiel. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"default_print_profile": "0.20mm Standard Rapide @APslicer"
 }

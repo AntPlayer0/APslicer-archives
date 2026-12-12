@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "Ideagen3D",
-    "bed_model": "cura_ideagen3D_sapphire_plus.stl",
-    "bed_texture": "apslicer_bed_texture.png",
+    "bed_model": "apslicer_plaque_rect_300x300.stl",
+    "bed_texture": "apslicer_tex_Ideagen3D_300x300.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }

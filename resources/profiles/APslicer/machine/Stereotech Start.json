@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "Stereotech",
-    "bed_model": "cura_stereotech_start.stl",
-    "bed_texture": "apslicer_bed_texture.png",
+    "bed_model": "apslicer_plaque_rect_190x190.stl",
+    "bed_texture": "apslicer_tex_Stereotech_190x190.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }

@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Creality CR PETG @System",
+    "inherits": "Creality CR PETG @base",
+    "from": "system",
+    "setting_id": "DnSzP36iJ8LSzYF2",
+    "instantiation": "true",
+    "compatible_printers": []
+}

@@ -1,6 +1,6 @@
 {
 	"name": "OrcaFilamentLibrary",
-	"version": "02.04.50.33",
+	"version": "02.04.50.32",
 	"force_update": "0",
 	"description": "Orca Filament Library",
 	"filament_list": [
@@ -907,6 +907,10 @@
 		{
 			"name": "Eryone ASA-HS @base",
 			"sub_path": "filament/Eryone/Eryone ASA-HS @base.json"
+		},
+		{
+			"name": "Extrudr DuraPro - ASA @base",
+			"sub_path": "filament/Extrudr/Extrudr DuraPro - ASA @base.json"
 		},
 		{
 			"name": "Extrudr DuraPro - ASA-CF @base",
@@ -2429,6 +2433,10 @@
 			"sub_path": "filament/CoLiDo/CoLiDo PETG @base.json"
 		},
 		{
+			"name": "Creality CR PETG @base",
+			"sub_path": "filament/Creality/Creality CR PETG @base.json"
+		},
+		{
 			"name": "Creality CR-PETG @base",
 			"sub_path": "filament/Creality/Creality CR-PETG @base.json"
 		},
@@ -2571,6 +2579,10 @@
 		{
 			"name": "Extrudr PETG @base",
 			"sub_path": "filament/Extrudr/Extrudr PETG @base.json"
+		},
+		{
+			"name": "Extrudr X - PETG-CF @base",
+			"sub_path": "filament/Extrudr/Extrudr X - PETG-CF @base.json"
 		},
 		{
 			"name": "Extrudr X - REC PETG @base",
@@ -3377,12 +3389,20 @@
 			"sub_path": "filament/Yumi/Yumi PETG @base.json"
 		},
 		{
+			"name": "add north ESD - PETG @base",
+			"sub_path": "filament/add north/add north ESD - PETG @base.json"
+		},
+		{
 			"name": "add north Economy - PETG @base",
 			"sub_path": "filament/add north/add north Economy - PETG @base.json"
 		},
 		{
 			"name": "add north Flame Retardant V0 - PETG @base",
 			"sub_path": "filament/add north/add north Flame Retardant V0 - PETG @base.json"
+		},
+		{
+			"name": "add north PETG @base",
+			"sub_path": "filament/add north/add north PETG @base.json"
 		},
 		{
 			"name": "add north PRO Matte - PETG @base",
@@ -3473,6 +3493,10 @@
 			"sub_path": "filament/eSun/eSun Basic PETG @base.json"
 		},
 		{
+			"name": "eSun PETG-CF @base",
+			"sub_path": "filament/eSun/eSun PETG-CF @base.json"
+		},
+		{
 			"name": "Generic PHA @System",
 			"sub_path": "filament/Generic PHA @System.json"
 		},
@@ -3487,6 +3511,10 @@
 		{
 			"name": "3D-Fuel PLA Black @base",
 			"sub_path": "filament/3D-Fuel/3D-Fuel PLA Black @base.json"
+		},
+		{
+			"name": "3D-Fuel PLA+ @base",
+			"sub_path": "filament/3D-Fuel/3D-Fuel PLA+ @base.json"
 		},
 		{
 			"name": "3D-Fuel Silk PLA+ @base",
@@ -3893,6 +3921,10 @@
 			"sub_path": "filament/Bambu Lab/Bambu Lab PLA Wood @base.json"
 		},
 		{
+			"name": "Bambu Lab PLA+WOOD @base",
+			"sub_path": "filament/Bambu Lab/Bambu Lab PLA+WOOD @base.json"
+		},
+		{
 			"name": "Bambu Lab PLA-CF @base",
 			"sub_path": "filament/Bambu Lab/Bambu Lab PLA-CF @base.json"
 		},
@@ -3923,6 +3955,14 @@
 		{
 			"name": "Bambu Lab Support W @base",
 			"sub_path": "filament/Bambu Lab/Bambu Lab Support W @base.json"
+		},
+		{
+			"name": "Bambu Lab Support for PLA @base",
+			"sub_path": "filament/Bambu Lab/Bambu Lab Support for PLA @base.json"
+		},
+		{
+			"name": "Bambu Lab Support for PLA PETG @base",
+			"sub_path": "filament/Bambu Lab/Bambu Lab Support for PLA PETG @base.json"
 		},
 		{
 			"name": "Bambu Lab Tough+ PLA @base",
@@ -4107,6 +4147,10 @@
 		{
 			"name": "Creality ENDER FAST PLA @base",
 			"sub_path": "filament/Creality/Creality ENDER FAST PLA @base.json"
+		},
+		{
+			"name": "Creality Ender PLA @base",
+			"sub_path": "filament/Creality/Creality Ender PLA @base.json"
 		},
 		{
 			"name": "Creality Ender-PLA @base",
@@ -4635,6 +4679,14 @@
 		{
 			"name": "Fusion PLA @base",
 			"sub_path": "filament/Fusion/Fusion PLA @base.json"
+		},
+		{
+			"name": "GEEETECH Matte PLA @base",
+			"sub_path": "filament/GEEETECH/GEEETECH Matte PLA @base.json"
+		},
+		{
+			"name": "GEEETECH PLA @base",
+			"sub_path": "filament/GEEETECH/GEEETECH PLA @base.json"
 		},
 		{
 			"name": "GST3D PLA+ @base",
@@ -5273,12 +5325,8 @@
 			"sub_path": "filament/Printed Solid/Printed Solid Jessie PLA @base.json"
 		},
 		{
-			"name": "ProtoPasta HT PLA @base",
-			"sub_path": "filament/ProtoPasta/ProtoPasta HT PLA @base.json"
-		},
-		{
-			"name": "ProtoPasta Proto-pasta HTPLA @base",
-			"sub_path": "filament/ProtoPasta/ProtoPasta Proto-pasta HTPLA @base.json"
+			"name": "Proto-pasta HTPLA @base",
+			"sub_path": "filament/Proto-pasta/Proto-pasta HTPLA @base.json"
 		},
 		{
 			"name": "Prusament (NFC) PLA @base",
@@ -5837,6 +5885,10 @@
 			"sub_path": "filament/ZYYX/ZYYX PLA @base.json"
 		},
 		{
+			"name": "add north E - PLA @base",
+			"sub_path": "filament/add north/add north E - PLA @base.json"
+		},
+		{
 			"name": "add north Economy - PLA @base",
 			"sub_path": "filament/add north/add north Economy - PLA @base.json"
 		},
@@ -6045,6 +6097,10 @@
 			"sub_path": "filament/BASF Forward AM/BASF Forward AM Ultrafuse PP-GF30 @base.json"
 		},
 		{
+			"name": "Bambu Lab PPS-CF @base",
+			"sub_path": "filament/Bambu Lab/Bambu Lab PPS-CF @base.json"
+		},
+		{
 			"name": "Eryone PP @base",
 			"sub_path": "filament/Eryone/Eryone PP @base.json"
 		},
@@ -6183,10 +6239,6 @@
 		{
 			"name": "Generic PPA-GF @System",
 			"sub_path": "filament/Generic PPA-GF @System.json"
-		},
-		{
-			"name": "Bambu Lab PPS-CF @base",
-			"sub_path": "filament/Bambu Lab/Bambu Lab PPS-CF @base.json"
 		},
 		{
 			"name": "Bambu PPS-CF @base",
@@ -6423,6 +6475,14 @@
 		{
 			"name": "Bambu Lab TPU @base",
 			"sub_path": "filament/Bambu Lab/Bambu Lab TPU @base.json"
+		},
+		{
+			"name": "Bambu Lab TPU-85A @base",
+			"sub_path": "filament/Bambu Lab/Bambu Lab TPU-85A @base.json"
+		},
+		{
+			"name": "Bambu Lab TPU-90A @base",
+			"sub_path": "filament/Bambu Lab/Bambu Lab TPU-90A @base.json"
 		},
 		{
 			"name": "Bambu TPU 85A @base",
@@ -6777,6 +6837,10 @@
 			"sub_path": "filament/Prusament/Prusament TPU 95A @base.json"
 		},
 		{
+			"name": "Prusament TPU-95A @base",
+			"sub_path": "filament/Prusament/Prusament TPU-95A @base.json"
+		},
+		{
 			"name": "QIDI Generic TPU 95A @base",
 			"sub_path": "filament/QIDI/QIDI Generic TPU 95A @base.json"
 		},
@@ -6963,6 +7027,10 @@
 		{
 			"name": "eSUN TPU-95A @base",
 			"sub_path": "filament/eSUN/eSUN TPU-95A @base.json"
+		},
+		{
+			"name": "eSun TPU-95A @base",
+			"sub_path": "filament/eSun/eSun TPU-95A @base.json"
 		},
 		{
 			"name": "FusRock ABS-GF @BBL A1",
@@ -7803,6 +7871,10 @@
 		{
 			"name": "Eryone ASA-HS @System",
 			"sub_path": "filament/Eryone/Eryone ASA-HS @System.json"
+		},
+		{
+			"name": "Extrudr DuraPro - ASA @System",
+			"sub_path": "filament/Extrudr/Extrudr DuraPro - ASA @System.json"
 		},
 		{
 			"name": "Extrudr DuraPro - ASA-CF @System",
@@ -9609,6 +9681,10 @@
 			"sub_path": "filament/CoLiDo/CoLiDo PETG @System.json"
 		},
 		{
+			"name": "Creality CR PETG @System",
+			"sub_path": "filament/Creality/Creality CR PETG @System.json"
+		},
+		{
 			"name": "Creality CR-PETG @System",
 			"sub_path": "filament/Creality/Creality CR-PETG @System.json"
 		},
@@ -9767,6 +9843,10 @@
 		{
 			"name": "Extrudr PETG @System",
 			"sub_path": "filament/Extrudr/Extrudr PETG @System.json"
+		},
+		{
+			"name": "Extrudr X - PETG-CF @System",
+			"sub_path": "filament/Extrudr/Extrudr X - PETG-CF @System.json"
 		},
 		{
 			"name": "Extrudr X - REC PETG @System",
@@ -10817,12 +10897,20 @@
 			"sub_path": "filament/Yumi/Yumi PETG @System.json"
 		},
 		{
+			"name": "add north ESD - PETG @System",
+			"sub_path": "filament/add north/add north ESD - PETG @System.json"
+		},
+		{
 			"name": "add north Economy - PETG @System",
 			"sub_path": "filament/add north/add north Economy - PETG @System.json"
 		},
 		{
 			"name": "add north Flame Retardant V0 - PETG @System",
 			"sub_path": "filament/add north/add north Flame Retardant V0 - PETG @System.json"
+		},
+		{
+			"name": "add north PETG @System",
+			"sub_path": "filament/add north/add north PETG @System.json"
 		},
 		{
 			"name": "add north PRO Matte - PETG @System",
@@ -10913,6 +11001,10 @@
 			"sub_path": "filament/eSun/eSun Basic PETG @System.json"
 		},
 		{
+			"name": "eSun PETG-CF @System",
+			"sub_path": "filament/eSun/eSun PETG-CF @System.json"
+		},
+		{
 			"name": "Goofoo PHA @base",
 			"sub_path": "filament/Goofoo/Goofoo PHA @base.json"
 		},
@@ -10927,6 +11019,10 @@
 		{
 			"name": "3D-Fuel PLA Black @System",
 			"sub_path": "filament/3D-Fuel/3D-Fuel PLA Black @System.json"
+		},
+		{
+			"name": "3D-Fuel PLA+ @System",
+			"sub_path": "filament/3D-Fuel/3D-Fuel PLA+ @System.json"
 		},
 		{
 			"name": "3D-Fuel Silk PLA+ @System",
@@ -11673,6 +11769,10 @@
 			"sub_path": "filament/Bambu Lab/Bambu Lab PLA Wood @System.json"
 		},
 		{
+			"name": "Bambu Lab PLA+WOOD @System",
+			"sub_path": "filament/Bambu Lab/Bambu Lab PLA+WOOD @System.json"
+		},
+		{
 			"name": "Bambu Lab PLA-CF @System",
 			"sub_path": "filament/Bambu Lab/Bambu Lab PLA-CF @System.json"
 		},
@@ -11703,6 +11803,14 @@
 		{
 			"name": "Bambu Lab Support W @System",
 			"sub_path": "filament/Bambu Lab/Bambu Lab Support W @System.json"
+		},
+		{
+			"name": "Bambu Lab Support for PLA @System",
+			"sub_path": "filament/Bambu Lab/Bambu Lab Support for PLA @System.json"
+		},
+		{
+			"name": "Bambu Lab Support for PLA PETG @System",
+			"sub_path": "filament/Bambu Lab/Bambu Lab Support for PLA PETG @System.json"
 		},
 		{
 			"name": "Bambu Lab Tough+ PLA @System",
@@ -11951,6 +12059,10 @@
 		{
 			"name": "Creality ENDER FAST PLA @System",
 			"sub_path": "filament/Creality/Creality ENDER FAST PLA @System.json"
+		},
+		{
+			"name": "Creality Ender PLA @System",
+			"sub_path": "filament/Creality/Creality Ender PLA @System.json"
 		},
 		{
 			"name": "Creality Ender-PLA @System",
@@ -12671,6 +12783,14 @@
 		{
 			"name": "Fusion PLA @System",
 			"sub_path": "filament/Fusion/Fusion PLA @System.json"
+		},
+		{
+			"name": "GEEETECH Matte PLA @System",
+			"sub_path": "filament/GEEETECH/GEEETECH Matte PLA @System.json"
+		},
+		{
+			"name": "GEEETECH PLA @System",
+			"sub_path": "filament/GEEETECH/GEEETECH PLA @System.json"
 		},
 		{
 			"name": "GST3D PLA+ @System",
@@ -13937,12 +14057,8 @@
 			"sub_path": "filament/Printed Solid/Printed Solid Jessie PLA @System.json"
 		},
 		{
-			"name": "ProtoPasta HT PLA @System",
-			"sub_path": "filament/ProtoPasta/ProtoPasta HT PLA @System.json"
-		},
-		{
-			"name": "ProtoPasta Proto-pasta HTPLA @System",
-			"sub_path": "filament/ProtoPasta/ProtoPasta Proto-pasta HTPLA @System.json"
+			"name": "Proto-pasta HTPLA @System",
+			"sub_path": "filament/Proto-pasta/Proto-pasta HTPLA @System.json"
 		},
 		{
 			"name": "Prusament (NFC) PLA @System",
@@ -14501,6 +14617,10 @@
 			"sub_path": "filament/ZYYX/ZYYX PLA @System.json"
 		},
 		{
+			"name": "add north E - PLA @System",
+			"sub_path": "filament/add north/add north E - PLA @System.json"
+		},
+		{
 			"name": "add north Economy - PLA @System",
 			"sub_path": "filament/add north/add north Economy - PLA @System.json"
 		},
@@ -14709,6 +14829,10 @@
 			"sub_path": "filament/BASF Forward AM/BASF Forward AM Ultrafuse PP-GF30 @System.json"
 		},
 		{
+			"name": "Bambu Lab PPS-CF @System",
+			"sub_path": "filament/Bambu Lab/Bambu Lab PPS-CF @System.json"
+		},
+		{
 			"name": "Eryone PP @System",
 			"sub_path": "filament/Eryone/Eryone PP @System.json"
 		},
@@ -14879,10 +15003,6 @@
 		{
 			"name": "FusRock Flashforge PPA-GF @System",
 			"sub_path": "filament/FusRock/FusRock Flashforge PPA-GF @System.json"
-		},
-		{
-			"name": "Bambu Lab PPS-CF @System",
-			"sub_path": "filament/Bambu Lab/Bambu Lab PPS-CF @System.json"
 		},
 		{
 			"name": "Flashforge PPS @System",
@@ -15191,6 +15311,14 @@
 		{
 			"name": "Bambu Lab TPU @System",
 			"sub_path": "filament/Bambu Lab/Bambu Lab TPU @System.json"
+		},
+		{
+			"name": "Bambu Lab TPU-85A @System",
+			"sub_path": "filament/Bambu Lab/Bambu Lab TPU-85A @System.json"
+		},
+		{
+			"name": "Bambu Lab TPU-90A @System",
+			"sub_path": "filament/Bambu Lab/Bambu Lab TPU-90A @System.json"
 		},
 		{
 			"name": "Bambu TPU 85A @System",
@@ -15701,6 +15829,10 @@
 			"sub_path": "filament/Prusament/Prusament TPU 95A @System.json"
 		},
 		{
+			"name": "Prusament TPU-95A @System",
+			"sub_path": "filament/Prusament/Prusament TPU-95A @System.json"
+		},
+		{
 			"name": "QIDI Generic TPU 95A @System",
 			"sub_path": "filament/QIDI/QIDI Generic TPU 95A @System.json"
 		},
@@ -15887,6 +16019,10 @@
 		{
 			"name": "eSUN TPU-95A @System",
 			"sub_path": "filament/eSUN/eSUN TPU-95A @System.json"
+		},
+		{
+			"name": "eSun TPU-95A @System",
+			"sub_path": "filament/eSun/eSun TPU-95A @System.json"
 		},
 		{
 			"name": "Goofoo ABS @System",

@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "IMADE3D",
-    "bed_model": "cura_imade3d_jellybox_platform.stl",
-    "bed_texture": "apslicer_bed_texture.png",
+    "bed_model": "apslicer_plaque_rect_170x160.stl",
+    "bed_texture": "apslicer_tex_IMADE3D_170x160.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }

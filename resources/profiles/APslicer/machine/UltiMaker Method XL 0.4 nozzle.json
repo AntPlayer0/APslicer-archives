@@ -1,51 +1,51 @@
 {
-    "type": "machine",
-    "name": "UltiMaker Method XL 0.4 nozzle",
-    "inherits": "fdm_apslicer_common",
-    "from": "system",
-    "setting_id": "kYR0a0MmN2OMPhT0",
-    "instantiation": "true",
-    "machine_max_speed_e": [
-        "45",
-        "45",
-        "45",
-        "45",
-        "45",
-        "45"
-    ],
-    "printer_model": "UltiMaker Method XL",
-    "printer_variant": "0.4",
-    "nozzle_diameter": [
-        "0.4"
-    ],
-    "printable_area": [
-        "-205x-160",
-        "205x-160",
-        "205x160",
-        "-205x160"
-    ],
-    "printable_height": "319.9",
-    "gcode_flavor": "marlin",
-    "machine_start_gcode": "; Démarrage générique (APslicer)\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nM104 S[nozzle_temperature_initial_layer]\nG28\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z2.0 F3000\nG1 X-202 Y-150 Z0.3 F5000\nG1 X-202 Y-50 E10 F1500 ; ligne de purge\nG1 X-201.6 Y-50 F5000\nG1 X-201.6 Y-150 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
-    "machine_end_gcode": "; Fin générique (APslicer)\nG91\nG1 E-2 F2700\nG1 Z10 F3000\nG90\nM104 S0\nM140 S0\nM106 S0\nG28 X Y\nM84",
-    "use_relative_e_distances": "1",
-    "printer_structure": "corexy",
-    "max_layer_height": [
-        "0.3"
-    ],
-    "min_layer_height": [
-        "0.08"
-    ],
-    "printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code générique (simple et sûr). Vérifie la 1re couche et la rétraction avant une longue impression.",
-    "retraction_length": [
-        "0.75",
-        "0.75",
-        "0.75"
-    ],
-    "retraction_speed": [
-        "5",
-        "5",
-        "5"
-    ],
-    "default_print_profile": "0.20mm Standard Rapide @APslicer"
+	"type": "machine",
+	"name": "UltiMaker Method XL 0.4 nozzle",
+	"inherits": "fdm_apslicer_common",
+	"from": "system",
+	"setting_id": "kYR0a0MmN2OMPhT0",
+	"instantiation": "true",
+	"machine_max_speed_e": [
+		"45",
+		"45",
+		"45",
+		"45",
+		"45",
+		"45"
+	],
+	"printer_model": "UltiMaker Method XL",
+	"printer_variant": "0.4",
+	"nozzle_diameter": [
+		"0.4"
+	],
+	"printable_area": [
+		"-205x-160",
+		"205x-160",
+		"205x160",
+		"-205x160"
+	],
+	"printable_height": "319.9",
+	"gcode_flavor": "marlin",
+	"machine_start_gcode": "; Démarrage générique (APslicer)\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nM104 S[nozzle_temperature_initial_layer]\nG28\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z2.0 F3000\nG1 X-202 Y-150 Z0.3 F5000\nG1 X-202 Y-50 E10 F1500 ; ligne de purge\nG1 X-201.6 Y-50 F5000\nG1 X-201.6 Y-150 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
+	"machine_end_gcode": "; Fin générique (APslicer)\nG91\nG1 E-2 F2700\nG1 Z10 F3000\nG90\nM104 S0\nM140 S0\nM106 S0\nG28 X Y\nM84",
+	"use_relative_e_distances": "1",
+	"printer_structure": "corexy",
+	"max_layer_height": [
+		"0.3"
+	],
+	"min_layer_height": [
+		"0.08"
+	],
+	"printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code générique (simple et sûr). Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"retraction_length": [
+		"0.75",
+		"0.75",
+		"0.75"
+	],
+	"retraction_speed": [
+		"5",
+		"5",
+		"5"
+	],
+	"default_print_profile": "0.20mm Standard Rapide @APslicer"
 }

@@ -5,8 +5,8 @@
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "Type A Machines",
-    "bed_model": "cura_tam_series1.stl",
-    "bed_texture": "apslicer_bed_texture.png",
+    "bed_model": "apslicer_plaque_rect_305x305.stl",
+    "bed_texture": "apslicer_tex_Type_A_Machines_305x305.png",
     "hotend_model": "",
     "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
 }

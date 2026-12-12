@@ -12,10 +12,10 @@
         "PET-CF"
     ],
     "nozzle_temperature": [
-        "220"
+        "280"
     ],
     "nozzle_temperature_initial_layer": [
-        "220"
+        "280"
     ],
     "nozzle_temperature_range_low": [
         "260"
@@ -48,16 +48,16 @@
         "20"
     ],
     "filament_flow_ratio": [
-        "0.96"
+        "0.98"
     ],
     "filament_max_volumetric_speed": [
         "8"
     ],
     "fan_min_speed": [
-        "100"
+        "10"
     ],
     "fan_max_speed": [
-        "100"
+        "30"
     ],
     "close_fan_the_first_x_layers": [
         "1"

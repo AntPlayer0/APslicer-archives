@@ -1101,8 +1101,8 @@ Raise3D;Raise3D N2 Dual;305;305;305;Non précisé;Grande (≤ 40 cm);Marlin;Ajou
 Raise3D;Raise3D N2 Plus Dual;305;305;610;Non précisé;Grande (≤ 40 cm);Marlin;Ajoutée par APslicer;;Cura
 Raise3D;Raise3D N2 Plus Single;305;305;610;Non précisé;Grande (≤ 40 cm);Marlin;Ajoutée par APslicer;;Cura
 Raise3D;Raise3D N2 Single;305;305;305;Non précisé;Grande (≤ 40 cm);Marlin;Ajoutée par APslicer;;Cura
-Raise3D;Raise3D Pro3;300;300;300;Non précisé;Grande (≤ 40 cm);Marlin;Déjà dans OrcaSlicer;;OrcaSlicer, Creality Print, ElegooSlicer, Anycubic Slicer Next
-Raise3D;Raise3D Pro3 Plus;255;300;605;Non précisé;Grande (≤ 40 cm);Marlin;Déjà dans OrcaSlicer;;OrcaSlicer, Creality Print, ElegooSlicer, Anycubic Slicer Next
+Raise3D;Raise3D Pro3;255;300;300;Non précisé;Grande (≤ 40 cm);Marlin;Déjà dans OrcaSlicer;;OrcaSlicer, Creality Print, ElegooSlicer, Anycubic Slicer Next
+Raise3D;Raise3D Pro3 Plus;300;300;605;Non précisé;Grande (≤ 40 cm);Marlin;Déjà dans OrcaSlicer;;OrcaSlicer, Creality Print, ElegooSlicer, Anycubic Slicer Next
 Raise3D;Raise3D T450;450;350;400;CoreXY (cube, rapide);Très grande (> 40 cm);Marlin;Ajoutée par APslicer;;Recherche web
 Raise3D;Raise3D T700;700;500;1000;CoreXY (cube, rapide);Très grande (> 40 cm);Marlin;Ajoutée par APslicer;;Recherche web
 RapideLite;RapideLite RL200;200;200;190;Non précisé;Standard (≤ 26 cm);Marlin;Ajoutée par APslicer;;Marlin
@@ -1435,11 +1435,11 @@ Volumic;EXO42 IDRE;372;420;400;Non précisé;Très grande (> 40 cm);Klipper;Déj
 Volumic;EXO42 Performance;420;420;420;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Volumic;EXO42 Stage 2;420;420;420;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Volumic;EXO65;650;650;650;Non précisé;Très grande (> 40 cm);Marlin;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
-Volumic;EXO65 IDRE;334;650;630;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
+Volumic;EXO65 IDRE;602;650;630;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Volumic;EXO65 Performance;650;650;650;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Volumic;EXO65 Stage 2;650;650;650;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Volumic;SH65;650;300;300;Non précisé;Très grande (> 40 cm);Marlin;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next, Cura
-Volumic;SH65 IDRE;602;300;280;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
+Volumic;SH65 IDRE;304;300;280;Non précisé;Grande (≤ 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Volumic;SH65 Performance;650;300;300;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Volumic;SH65 Stage 2;650;300;300;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Volumic;Volumic Stream20Dual MK2;165;200;240;CoreXY (cube, rapide);Standard (≤ 26 cm);Marlin;Ajoutée par APslicer;;Cura
@@ -1538,7 +1538,7 @@ Wanhao France;D12 300 PRO SMARTPAD MONO DUAL PoopTool;310;310;400;Non précisé;
 Wanhao France;D12 500 PRO M2 DIRECT;0;0;0;Non précisé;Inconnue;Inconnu;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Wanhao France;D12 500 PRO M2 MONO DUAL;500;500;500;Non précisé;Très grande (> 40 cm);Marlin;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Wanhao France;D12 500 PRO M2 MONO DUAL PoopTool;510;510;500;Non précisé;Très grande (> 40 cm);Marlin;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
-Wanhao France;D12 500 PRO SMARTPAD DIRECT;500;500;500;Non précisé;Très grande (> 40 cm);Marlin;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
+Wanhao France;D12 500 PRO SMARTPAD DIRECT;500;500;500;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Wanhao France;D12 500 PRO SMARTPAD MONO DUAL;500;500;500;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 Wanhao France;D12 500 PRO SMARTPAD MONO DUAL PoopTool;510;510;500;Non précisé;Très grande (> 40 cm);Klipper;Déjà dans OrcaSlicer;;OrcaSlicer, ElegooSlicer, Anycubic Slicer Next
 WASP;WASP 3MT HDP;1000;1000;1000;Delta (bras);Très grande (> 40 cm);RepRapFirmware;Ajoutée par APslicer;;Recherche web

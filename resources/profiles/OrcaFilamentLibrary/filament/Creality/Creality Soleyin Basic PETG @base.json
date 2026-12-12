@@ -18,28 +18,28 @@
         "250"
     ],
     "nozzle_temperature_range_low": [
-        "220"
+        "230"
     ],
     "nozzle_temperature_range_high": [
-        "270"
+        "250"
     ],
     "hot_plate_temp": [
-        "80"
+        "70"
     ],
     "hot_plate_temp_initial_layer": [
-        "80"
+        "70"
     ],
     "textured_plate_temp": [
-        "80"
+        "70"
     ],
     "textured_plate_temp_initial_layer": [
-        "80"
+        "70"
     ],
     "eng_plate_temp": [
-        "80"
+        "70"
     ],
     "eng_plate_temp_initial_layer": [
-        "80"
+        "70"
     ],
     "filament_density": [
         "1.25"
@@ -48,13 +48,13 @@
         "15.9"
     ],
     "filament_flow_ratio": [
-        "0.96"
+        "0.95"
     ],
     "filament_max_volumetric_speed": [
         "16"
     ],
     "fan_min_speed": [
-        "60"
+        "40"
     ],
     "fan_max_speed": [
         "80"
