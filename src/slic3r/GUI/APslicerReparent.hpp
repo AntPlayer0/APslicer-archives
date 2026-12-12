@@ -82,6 +82,22 @@ inline std::string meilleur_parent(const std::string& voulu, const std::vector<s
     return meilleur;
 }
 
+// Réglages propres à Creality Print qui ont un équivalent sous un autre nom dans APslicer.
+inline int traduire_cles(nlohmann::json& j)
+{
+    static const std::vector<std::pair<std::string, std::string>> noms = {
+        {"tree_support_wall_count_tree", "tree_support_wall_count"}, // Creality Print : parois des supports arbres
+    };
+    int n = 0;
+    for (const auto& [ancien, nouveau] : noms)
+        if (j.contains(ancien)) {
+            if (!j.contains(nouveau)) j[nouveau] = j[ancien];
+            j.erase(ancien);
+            ++n;
+        }
+    return n;
+}
+
 // Pour chaque .json dont le parent n'existe pas : une copie dans `out_dir`, rattachée au préréglage système
 // le plus proche compatible avec l'imprimante choisie. Renvoie la liste des fichiers à importer.
 inline std::vector<std::string> rattacher_parents(const std::vector<std::string>& files, const std::string& out_dir, PresetBundle& pb,
@@ -105,21 +121,26 @@ inline std::vector<std::string> rattacher_parents(const std::vector<std::string>
         if (type == "filament" || j.contains("filament_settings_id") || j.contains("filament_type")) { col = &pb.filaments; filament = true; }
         else if (type == "machine" || type == "printer" || j.contains("printer_settings_id") || j.contains("printer_model")) col = &pb.printers;
         else if (type == "process" || j.contains("print_settings_id") || j.contains("layer_height") || j.contains("wall_loops")) col = &pb.prints;
-        const std::string parent = j["inherits"].get<std::string>();
-        if (col == nullptr || col->find_preset(parent, false) != nullptr) { out.push_back(f); continue; }
-        std::vector<std::string> candidats;
-        for (const Preset& p : *col)
-            if (p.is_system && p.is_visible && (col == &pb.printers || p.is_compatible)) candidats.push_back(p.name);
-        const std::string choisi = meilleur_parent(parent, candidats, filament);
-        if (choisi.empty()) { out.push_back(f); continue; }
-        j["inherits"] = choisi;
-        j.erase("base_id"); // identifiant du parent d'origine, faux pour le nouveau parent
+        const std::string parent   = j["inherits"].get<std::string>();
+        const bool        renommes = traduire_cles(j) > 0;
+        bool              rattache = false;
+        if (col != nullptr && col->find_preset(parent, false) == nullptr) {
+            std::vector<std::string> candidats;
+            for (const Preset& p : *col)
+                if (p.is_system && p.is_visible && (col == &pb.printers || p.is_compatible)) candidats.push_back(p.name);
+            if (const std::string choisi = meilleur_parent(parent, candidats, filament); !choisi.empty()) {
+                j["inherits"] = choisi;
+                j.erase("base_id"); // identifiant du parent d'origine, faux pour le nouveau parent
+                rattache = true;
+            }
+        }
+        if (!renommes && !rattache) { out.push_back(f); continue; }
         boost::filesystem::create_directories(out_dir);
         const std::string dest = (boost::filesystem::path(out_dir) / boost::filesystem::path(f).filename()).string();
         boost::nowide::ofstream o(dest);
         o << j.dump(4);
         out.push_back(dest);
-        ++rattaches;
+        if (rattache) ++rattaches;
     }
     return out;
 }

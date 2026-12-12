@@ -128,7 +128,9 @@ TEST_CASE("settings from Creality Print attach to the closest APslicer preset", 
 
     // le fichier exporté par Creality Print : tous ses réglages sont de vrais réglages APslicer
     boost::nowide::ifstream in(std::string(TEST_DATA_DIR) + "/apslicer/creality_print_process.json");
-    const nlohmann::json j = nlohmann::json::parse(in);
+    nlohmann::json j = nlohmann::json::parse(in);
+    CHECK(Slic3r::GUI::apimport::traduire_cles(j) == 1); // tree_support_wall_count_tree (Creality) -> tree_support_wall_count
+    CHECK(j.value("tree_support_wall_count", std::string()) == "2");
     int inconnus = 0;
     for (auto it = j.begin(); it != j.end(); ++it) {
         const std::string k = it.key();

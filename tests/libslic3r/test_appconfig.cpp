@@ -395,12 +395,13 @@ TEST_CASE("AppConfig keeps only the preview drag modes it knows", "[AppConfig]")
     }
 }
 
-TEST_CASE("Signing in releases the pre-wizard stealth default", "[AppConfig]") {
+TEST_CASE("APslicer starts offline and stays offline after signing in", "[AppConfig]") {
+    // APslicer : pas de cloud d Orca, le mode hors ligne est enregistré comme un choix de l utilisateur
     AppConfig config;
     CHECK(config.get_stealth_mode());
 
     config.set_cloud_logged_in(true);
-    CHECK_FALSE(config.get_stealth_mode());
+    CHECK(config.get_stealth_mode());
 }
 
 TEST_CASE("The Stealth mode setting stays on after sign-in", "[AppConfig]") {

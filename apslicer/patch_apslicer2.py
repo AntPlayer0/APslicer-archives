@@ -413,6 +413,12 @@ def appliquer(patch):
          r'        apsl->SetBitmap(create_scaled_bitmap("settings", this, TOPBAR_ICON_SIZE));\n'),
     ])
 
+    # Test d'Orca : chez APslicer, le mode hors ligne est un vrai réglage dès le départ, il reste après une connexion
+    patch('tests/libslic3r/test_appconfig.cpp', [
+        ('TEST_CASE("Signing in releases the pre-wizard stealth default", "[AppConfig]") {\n    AppConfig config;\n    CHECK(config.get_stealth_mode());\n\n    config.set_cloud_logged_in(true);\n    CHECK_FALSE(config.get_stealth_mode());\n}',
+         'TEST_CASE("APslicer starts offline and stays offline after signing in", "[AppConfig]") {\n    // APslicer : pas de cloud d Orca, le mode hors ligne est enregistré comme un choix de l utilisateur\n    AppConfig config;\n    CHECK(config.get_stealth_mode());\n\n    config.set_cloud_logged_in(true);\n    CHECK(config.get_stealth_mode());\n}'),
+    ])
+
     # imprimante dont les réglages n'ont qu'une source fragile : le dire tout de suite (point 12)
     patch('src/slic3r/GUI/Plater.cpp', [
         (re.compile(r'\A(?![\s\S]*APslicer : réglages à vérifier)([\s\S]*?    case Preset::TYPE_PRINTER:\n    \{\n        update_all_preset_comboboxes\(\);\n)'),
