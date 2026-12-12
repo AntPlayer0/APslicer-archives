@@ -51,6 +51,10 @@ def couleurs_dans_graphisme(t):
 
 
 def appliquer(patch):
+    # les couleurs s'appliquent tout de suite : elles ne demandent plus de redémarrage
+    patch('tests/slic3rutils/test_operations.cpp', [
+        ('SETTING_USE_ENCRYPTED_TOKEN_FILE, "apslicer_accent", "apslicer_plate_color", "apslicer_text_color", "apslicer_bg_color"};',
+         'SETTING_USE_ENCRYPTED_TOKEN_FILE};')])
     patch('src/slic3r/GUI/Preferences.cpp', [
         (re.compile(r'\A(?![\s\S]*#include "APslicerColours\.hpp")([\s\S]*?#include "Preferences\.hpp"\n)'), r'\1#include "APslicerColours.hpp"\n'),
         (ANCIEN, NOUVEAU),
