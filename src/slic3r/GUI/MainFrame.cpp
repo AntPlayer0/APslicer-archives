@@ -1633,7 +1633,11 @@ void MainFrame::init_tabpanel() {
                 t->restore_last_select_item(); m_param_dialog->panel()->OnActivate(); } // APslicer : première catégorie affichée
         m_last_selected_tab = m_tabpanel->GetSelectedPageName();
         if (m_last_selected_tab == "apslicer_print_settings" && m_param_panel != nullptr)
-            m_param_panel->OnActivate(); // APslicer
+            CallAfter([this] { // APslicer : réglages globaux, une fois le changement de page terminé
+                if (m_param_panel == nullptr || m_tabpanel->GetSelectedPageName() != "apslicer_print_settings") return;
+                if (Tab* tp = wxGetApp().get_tab(Preset::TYPE_PRINT)) { m_param_panel->set_active_tab(tp); tp->restore_last_select_item(); }
+                m_param_panel->OnActivate();
+            });
         // APslicer : défilement des pages de réglages, calculé une fois la page à l écran
         if (m_last_selected_tab == "apslicer_print_settings" || m_last_selected_tab == "apslicer_filament" || m_last_selected_tab == "apslicer_printer")
             if (wxWindow* pg = m_tabpanel->GetCurrentPage())

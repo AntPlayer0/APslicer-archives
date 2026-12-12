@@ -498,6 +498,42 @@ def appliquer(patch):
 """),
     ])
 
+    # Plantage (journaux d'Antho du 12/12, Tab::OnActivate -> ConfigOptionsGroup::refresh sur une fenêtre détruite) :
+    # en ouvrant « Réglages d'impression », la page réactivait l'onglet courant du panneau, qui pouvait être celui d'un
+    # objet supprimé. On montre toujours les réglages globaux, et seulement une fois le changement de page terminé.
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        ('        if (m_last_selected_tab == "apslicer_print_settings" && m_param_panel != nullptr)\n            m_param_panel->OnActivate(); // APslicer\n',
+         '        if (m_last_selected_tab == "apslicer_print_settings" && m_param_panel != nullptr)\n'
+         '            CallAfter([this] { // APslicer : réglages globaux, une fois le changement de page terminé\n'
+         '                if (m_param_panel == nullptr || m_tabpanel->GetSelectedPageName() != "apslicer_print_settings") return;\n'
+         '                if (Tab* tp = wxGetApp().get_tab(Preset::TYPE_PRINT)) { m_param_panel->set_active_tab(tp); tp->restore_last_select_item(); }\n'
+         '                m_param_panel->OnActivate();\n'
+         '            });\n'),
+    ])
+
+    # Plantage (même journal) : tous les onglets d'un panneau de réglages dessinent dans la même zone. Quand l'un vide
+    # cette zone, les fenêtres des autres sont détruites mais ces autres onglets gardaient leurs adresses, et les
+    # rafraîchir plantait (Page::refresh -> OG_CustomCtrl détruit). On fait oublier ces fenêtres à tous les onglets
+    # de la zone avant de la vider ; ils les reconstruisent quand on les rouvre.
+    patch('src/slic3r/GUI/Tab.hpp', [
+        (re.compile(r'(    virtual void    clear_pages\(\);\n)(?!    wxScrolledWindow\* page_view\(\))'),
+         r'\1    wxScrolledWindow* page_view() const { return m_page_view; } // APslicer : zone où l onglet dessine ses pages\n'),
+    ])
+    patch('src/slic3r/GUI/ParamsPanel.cpp', [
+        ('void ParamsPanel::clear_page()\n{\n    if (m_page_sizer)\n        m_page_sizer->Clear(true);\n}\n',
+         'void ParamsPanel::clear_page()\n{\n'
+         '    // APslicer : les onglets qui dessinent ici perdent leurs fenêtres avec la zone : ils les oublient d abord\n'
+         '    static bool en_cours = false;\n'
+         '    if (!en_cours) {\n'
+         '        en_cours = true;\n'
+         '        for (wxPanel* w : {m_tab_print, m_tab_print_plate, m_tab_print_object, m_tab_print_part, m_tab_print_layer, m_tab_filament, m_tab_printer})\n'
+         '            if (Tab* t = dynamic_cast<Tab*>(w); t != nullptr && t->page_view() == m_page_view)\n'
+         '                t->clear_pages();\n'
+         '        en_cours = false;\n'
+         '    }\n'
+         '    if (m_page_sizer)\n        m_page_sizer->Clear(true);\n}\n'),
+    ])
+
     # imprimante dont les réglages n'ont qu'une source fragile : le dire tout de suite (point 12)
     patch('src/slic3r/GUI/Plater.cpp', [
         (re.compile(r'\A(?![\s\S]*APslicer : réglages à vérifier)([\s\S]*?    case Preset::TYPE_PRINTER:\n    \{\n        update_all_preset_comboboxes\(\);\n)'),

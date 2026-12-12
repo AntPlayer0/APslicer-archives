@@ -466,6 +466,7 @@ public:
     DirtyPresetAnswer m_dirty_preset_answer = DirtyPresetAnswer::Ask;
 
     virtual void    clear_pages();
+    wxScrolledWindow* page_view() const { return m_page_view; } // APslicer : zone où l onglet dessine ses pages
     virtual void    update_description_lines();
     virtual void    activate_selected_page(std::function<void()> throw_if_canceled);
 

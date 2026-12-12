@@ -569,6 +569,15 @@ void ParamsPanel::refresh_tabs()
 
 void ParamsPanel::clear_page()
 {
+    // APslicer : les onglets qui dessinent ici perdent leurs fenêtres avec la zone : ils les oublient d abord
+    static bool en_cours = false;
+    if (!en_cours) {
+        en_cours = true;
+        for (wxPanel* w : {m_tab_print, m_tab_print_plate, m_tab_print_object, m_tab_print_part, m_tab_print_layer, m_tab_filament, m_tab_printer})
+            if (Tab* t = dynamic_cast<Tab*>(w); t != nullptr && t->page_view() == m_page_view)
+                t->clear_pages();
+        en_cours = false;
+    }
     if (m_page_sizer)
         m_page_sizer->Clear(true);
 }
