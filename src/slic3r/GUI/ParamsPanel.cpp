@@ -7,6 +7,7 @@
 #include "libslic3r/PresetBundle.hpp"
 #include "libslic3r/Preset.hpp"
 #include "ParamsPanel.hpp"
+#include <wx/bookctrl.h>
 #include "Tab.hpp"
 #include "MainFrame.hpp"
 #include "GUI_App.hpp"
@@ -635,7 +636,9 @@ void ParamsPanel::set_active_tab(wxPanel* tab)
         } else if (m_tab_print_plate && ((TabPrintPlate*)m_tab_print_plate)->has_model_config()) {
             cur_tab = (Tab*)m_tab_print_plate;
         }
-        Show(cur_tab != nullptr);
+        if (dynamic_cast<wxBookCtrlBase*>(GetParent()) == nullptr) // APslicer : page d un carnet : il gère la visibilité
+            Show(cur_tab != nullptr);
+        // APslicer : page d un carnet : rien à montrer ici
         wxGetApp().sidebar().show_object_list(m_mode_region->GetValue());
         if (m_current_tab == cur_tab)
             return;

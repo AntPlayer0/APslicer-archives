@@ -372,6 +372,16 @@ def appliquer(patch):
          r'                                "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept.", apslicer_rattaches), apslicer_rattaches);\n'),
     ])
 
+    # Bug Windows (panneau de droite vide, textes qui disparaissent) : la page « Réglages d'impression » est le même panneau
+    # que celui d'Orca. Quand on bascule Global / Objets, Orca appelait Show() dessus : sous Windows, une page cachée
+    # d'un carnet d'onglets s'affichait alors PAR-DESSUS la page Préparer. Le carnet gère seul ce qui est visible.
+    patch('src/slic3r/GUI/ParamsPanel.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include <wx/bookctrl\.h>)([\s\S]*?#include "ParamsPanel\.hpp"\n)'), r'\1#include <wx/bookctrl.h>\n'),
+        (re.compile(r'(\n        )Show\(cur_tab != nullptr\);\n(?!        // APslicer : page d un carnet)'),
+         r'\1if (dynamic_cast<wxBookCtrlBase*>(GetParent()) == nullptr) // APslicer : page d un carnet : il gère la visibilité\n'
+         r'            Show(cur_tab != nullptr);\n        // APslicer : page d un carnet : rien à montrer ici\n'),
+    ])
+
     # imprimante dont les réglages n'ont qu'une source fragile : le dire tout de suite (point 12)
     patch('src/slic3r/GUI/Plater.cpp', [
         (re.compile(r'\A(?![\s\S]*APslicer : réglages à vérifier)([\s\S]*?    case Preset::TYPE_PRINTER:\n    \{\n        update_all_preset_comboboxes\(\);\n)'),

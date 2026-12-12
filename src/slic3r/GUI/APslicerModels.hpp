@@ -61,8 +61,13 @@ public:
                 if (is_model_url(e.GetURL())) { e.Veto(); download(e.GetURL()); } else e.Skip();
             });
             m_web->Bind(wxEVT_WEBVIEW_NEWWINDOW, [this](wxWebViewEvent& e) {
-                if (is_model_url(e.GetURL())) download(e.GetURL());
-                else if (m_web) WebView::LoadUrl(m_web, e.GetURL()); // les liens « nouvelle fenêtre » restent dans l'onglet
+                // Un lien « nouvel onglet » (clic sur un modèle) : on l'ouvre ici même. Sans Veto(), wxWidgets attend
+                // qu'on crée une fenêtre pour la page et rien ne s'affiche.
+                e.Veto();
+                const wxString url = e.GetURL();
+                if (url.IsEmpty() || m_web == nullptr) return;
+                if (is_model_url(url)) download(url);
+                else WebView::LoadUrl(m_web, url);
             });
         }
         // dossier Téléchargements : seuls les fichiers arrivés après l'ouverture de l'onglet sont importés
