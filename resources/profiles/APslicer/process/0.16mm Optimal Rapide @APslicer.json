@@ -1,87 +1,87 @@
 {
-    "type": "process",
-    "name": "0.16mm Optimal Rapide @APslicer",
-    "inherits": "fdm_process_apslicer_common",
-    "from": "system",
-    "setting_id": "jSvizt9utsVNzLnK",
-    "instantiation": "true",
-    "layer_height": "0.16",
-    "initial_layer_print_height": "0.2",
-    "compatible_printers": [],
-    "compatible_printers_condition": "printer_structure == \"corexy\" and nozzle_diameter[0] == 0.4",
-    "outer_wall_speed": [
-        "120",
-        "120",
-        "120"
-    ],
-    "inner_wall_speed": [
-        "180",
-        "180",
-        "180"
-    ],
-    "sparse_infill_speed": [
-        "200",
-        "200",
-        "200"
-    ],
-    "internal_solid_infill_speed": [
-        "180",
-        "180",
-        "180"
-    ],
-    "top_surface_speed": [
-        "100",
-        "100",
-        "100"
-    ],
-    "gap_infill_speed": [
-        "100",
-        "100",
-        "100"
-    ],
-    "support_speed": [
-        "120",
-        "120",
-        "120"
-    ],
-    "support_interface_speed": [
-        "60",
-        "60",
-        "60"
-    ],
-    "bridge_speed": [
-        "50",
-        "50",
-        "50"
-    ],
-    "travel_speed": [
-        "300",
-        "300",
-        "300"
-    ],
-    "default_acceleration": [
-        "4000",
-        "4000",
-        "4000"
-    ],
-    "outer_wall_acceleration": [
-        "2500",
-        "2500",
-        "2500"
-    ],
-    "inner_wall_acceleration": [
-        "4000",
-        "4000",
-        "4000"
-    ],
-    "top_surface_acceleration": [
-        "2500",
-        "2500",
-        "2500"
-    ],
-    "travel_acceleration": [
-        "5000",
-        "5000",
-        "5000"
-    ]
+	"type": "process",
+	"name": "0.16mm Optimal Rapide @APslicer",
+	"inherits": "fdm_process_apslicer_common",
+	"from": "system",
+	"setting_id": "jSvizt9utsVNzLnK",
+	"instantiation": "true",
+	"layer_height": "0.16",
+	"initial_layer_print_height": "0.2",
+	"compatible_printers": [],
+	"compatible_printers_condition": "printer_structure == \"corexy\" and nozzle_diameter[0] == 0.4",
+	"outer_wall_speed": [
+		"120",
+		"120",
+		"120"
+	],
+	"inner_wall_speed": [
+		"180",
+		"180",
+		"180"
+	],
+	"sparse_infill_speed": [
+		"200",
+		"200",
+		"200"
+	],
+	"internal_solid_infill_speed": [
+		"180",
+		"180",
+		"180"
+	],
+	"top_surface_speed": [
+		"100",
+		"100",
+		"100"
+	],
+	"gap_infill_speed": [
+		"100",
+		"100",
+		"100"
+	],
+	"support_speed": [
+		"120",
+		"120",
+		"120"
+	],
+	"support_interface_speed": [
+		"60",
+		"60",
+		"60"
+	],
+	"bridge_speed": [
+		"50",
+		"50",
+		"50"
+	],
+	"travel_speed": [
+		"300",
+		"300",
+		"300"
+	],
+	"default_acceleration": [
+		"4000",
+		"4000",
+		"4000"
+	],
+	"outer_wall_acceleration": [
+		"2500",
+		"2500",
+		"2500"
+	],
+	"inner_wall_acceleration": [
+		"4000",
+		"4000",
+		"4000"
+	],
+	"top_surface_acceleration": [
+		"2500",
+		"2500",
+		"2500"
+	],
+	"travel_acceleration": [
+		"5000",
+		"5000",
+		"5000"
+	]
 }

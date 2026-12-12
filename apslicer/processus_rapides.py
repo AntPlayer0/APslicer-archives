@@ -27,7 +27,13 @@ def champ(d, k, n=0):
     return champ(json.load(open(f, encoding='utf-8')), k, n + 1) if p and os.path.exists(f) else None
 
 
-modele = json.load(open(os.path.join(VD, 'process', 'fdm_process_apslicer_common.json'), encoding='utf-8'))
+# Couture « la plus proche » pour toutes les imprimantes (comme Creality Print) : elle reste modifiable dans les réglages
+fc = os.path.join(VD, 'process', 'fdm_process_apslicer_common.json')
+commun = json.load(open(fc, encoding='utf-8'))
+if commun.get('seam_position') != 'nearest':
+    commun['seam_position'] = 'nearest'
+    json.dump(commun, open(fc, 'w', encoding='utf-8'), ensure_ascii=False, indent=4)
+modele = commun
 largeur = len(modele.get('outer_wall_speed', ['0']))  # même nombre de valeurs que le profil commun (variantes de buse)
 for nom, couche in COUCHES:
     d = {'type': 'process', 'name': f'{nom} @APslicer', 'inherits': 'fdm_process_apslicer_common', 'from': 'system',
@@ -35,7 +41,11 @@ for nom, couche in COUCHES:
          'compatible_printers': [], 'compatible_printers_condition': CONDITION}
     for k, v in VITESSES.items():
         d[k] = [str(v)] * largeur if isinstance(modele.get(k), list) else str(v)
-    json.dump(d, open(os.path.join(VD, 'process', f'{nom} @APslicer.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=4)
+    fp = os.path.join(VD, 'process', f'{nom} @APslicer.json')
+    if os.path.exists(fp):  # garder l'identifiant déjà donné
+        ancien = json.load(open(fp, encoding='utf-8'))
+        if ancien.get('setting_id'): d['setting_id'] = ancien['setting_id']
+    json.dump(d, open(fp, 'w', encoding='utf-8'), ensure_ascii=False, indent=4)
 
 n = 0
 for f in glob.glob(os.path.join(VD, 'machine', '*.json')):
