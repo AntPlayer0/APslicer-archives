@@ -62,6 +62,8 @@ jobs:
             echo "Rien de nouveau cette semaine."; exit 0
           fi
           V=$(cat apslicer/VERSION); IFS=. read -r A B C <<< "$V"; NV="$A.$B.$((C+1))"
+          # APslicer 2 (version de test) : même numéro, le brouillon est mis à jour
+          [ "${GITHUB_REF_NAME}" = "apslicer-2" ] && NV="$V"
           echo "$NV" > apslicer/VERSION
           python apslicer/rebrand.py
           git add -A
@@ -71,4 +73,20 @@ jobs:
       - name: Lancer la compilation (Windows, Linux, Mac)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run build_all.yml --ref ${GITHUB_REF_NAME}
+        run: |
+          # APslicer 2 : version de test Windows (compilation, tests, découpe de toutes les imprimantes) ;
+          # si tout réussit, le brouillon de la version est mis à jour tout seul
+          if [ "${GITHUB_REF_NAME}" = "apslicer-2" ]; then
+            gh workflow run apslicer_windows_rapide.yml --ref apslicer-2
+          else
+            gh workflow run build_all.yml --ref ${GITHUB_REF_NAME}
+          fi
+
+  # Chaque lundi, la même mise à jour est faite aussi sur APslicer 2 (les lancements programmés ne partent que de main)
+  apslicer2:
+    if: github.event_name == 'schedule' && github.repository != 'OrcaSlicer/OrcaSlicer'
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run apslicer_mise_a_jour.yml -R ${{ github.repository }} --ref apslicer-2

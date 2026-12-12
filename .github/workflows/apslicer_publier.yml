@@ -4,10 +4,11 @@ name: APslicer - publier la version
 # on publie les fichiers Windows / Linux / Mac comme nouvelle version d'APslicer.
 # Les utilisateurs voient alors "nouvelle version disponible" au lancement.
 on:
+  # APslicer 2 : chaque version de test réussie (compilation, tests, découpe de toutes les imprimantes) met à jour le brouillon
   workflow_run:
-    workflows: ["Build all"]
+    workflows: ["Build all", "APslicer 2 - version de test Windows (rapide)"]
     types: [completed]
-    branches: [main]
+    branches: [main, apslicer-2]
   # À la main : publier une compilation déjà terminée (numéro de la compilation "Build all")
   workflow_dispatch:
     inputs:
@@ -24,7 +25,11 @@ jobs:
     # Le Mac peut manquer (GitHub n'a pas toujours de machine Mac libre) : on publie quand même
     # si tout le reste (Windows, Linux, tests) a réussi. Les tests de pilotage MCP (outil de développement)
     # ne bloquent pas non plus la publication.
-    if: (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') && github.repository != 'OrcaSlicer/OrcaSlicer'
+    if: >-
+      github.repository != 'OrcaSlicer/OrcaSlicer' && (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       ((github.event.workflow_run.name == 'Build all' && github.event.workflow_run.head_branch == 'main') ||
+        (github.event.workflow_run.name == 'APslicer 2 - version de test Windows (rapide)' && github.event.workflow_run.head_branch == 'apslicer-2'))))
     runs-on: ubuntu-24.04
     env:
       RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
@@ -59,7 +64,7 @@ jobs:
             # nom clair : APslicer_<version>_Windows_x64_portable.zip (sans le numéro de version d'Orca)
             n=$(basename "$d" | sed 's/OrcaSlicer/APslicer/g; s/_V[0-9][0-9.]*\(-dev\)\?//; s/^APslicer_/APslicer_'"$(cat apslicer/VERSION)"'_/')
             # APslicer 2 : Windows seulement
-            if [ "${{ github.ref_name }}" = "apslicer-2" ]; then case "$n" in *Windows*) ;; *) continue;; esac; fi
+            if [ "${{ github.event.workflow_run.head_branch || github.ref_name }}" = "apslicer-2" ]; then case "$n" in *Windows*) ;; *) continue;; esac; fi
             case "$n" in *profile_validator*|*profile-validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
             # Version portable : dossier data_dir vide, pour que les reglages restent a cote du logiciel
             case "$n" in *Windows*portable*) mkdir -p "$d/data_dir" && touch "$d/data_dir/.garder";; esac
@@ -90,7 +95,7 @@ jobs:
             [ -n "$(ls out)" ] && for a in $(gh api "repos/${{ github.repository }}/releases/$ID/assets" --jq '.[] | "\(.id)=\(.name)"'); do
               [ -f "out/${a#*=}" ] || gh api -X DELETE "repos/${{ github.repository }}/releases/assets/${a%%=*}"
             done
-            git fetch -q origin "${{ github.ref_name }}" && git show "FETCH_HEAD:apslicer/NOTES_VERSION.md" > notes.md
+            git fetch -q origin "${{ github.event.workflow_run.head_branch || github.ref_name }}" && git show "FETCH_HEAD:apslicer/NOTES_VERSION.md" > notes.md
             gh api -X PATCH "repos/${{ github.repository }}/releases/$ID" -F body=@notes.md > /dev/null
             exit 0
           fi
