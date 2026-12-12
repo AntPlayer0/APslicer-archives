@@ -48,6 +48,28 @@ for noms in groupes.values():
             existants.add(nn.lower()); deplaces += 1
         if not os.listdir(os.path.join(LIB, autre)): os.rmdir(os.path.join(LIB, autre))
 
+# même nom à la casse près dans un dossier (« Support for PLA » / « Support For PLA ») : on garde celui d'OrcaSlicer
+remplace = {}
+for d in os.listdir(LIB):
+    dd = os.path.join(LIB, d)
+    if not os.path.isdir(dd): continue
+    par_nom = collections.defaultdict(list)
+    for p in glob.glob(os.path.join(dd, '*.json')):
+        par_nom[charge(p)['name'].lower()].append(p)
+    for chemins in par_nom.values():
+        if len(chemins) < 2: continue
+        chemins.sort(key=lambda p: ('APslicer' in open(p, encoding='utf-8-sig').read(), p))
+        garde_nom = charge(chemins[0])['name']
+        for p in chemins[1:]:
+            remplace[charge(p)['name']] = garde_nom
+            os.remove(p); retires += 1
+if remplace:
+    for p in glob.glob(os.path.join(LIB, '*', '*.json')):
+        j = charge(p)
+        if j.get('inherits') in remplace:
+            j['inherits'] = remplace[j['inherits']]
+            json.dump(j, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=4)
+
 # un @System dont le @base a été retiré : on le rattache au @base qui existe sous le bon nom, sinon on le retire
 noms_ok = {charge(p)['name'] for p in glob.glob(os.path.join(LIB, '*', '*.json'))}
 for p in glob.glob(os.path.join(LIB, '*', '*.json')):
