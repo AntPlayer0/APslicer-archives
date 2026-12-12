@@ -1,0 +1,51 @@
+name: APslicer - lire un plantage (symboles)
+
+# Traduit les adresses d'un journal de plantage Windows (crash_*.log, « 0x1:0x... OrcaSlicer.dll »)
+# en noms de fonctions et lignes de code, avec les symboles (PDB) de la même compilation.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Numero de la compilation qui a produit la version plantee"
+        required: true
+      decalages:
+        description: "Decalages dans la section 1, separes par des espaces (ex. 0x1B19DFB 0x1C44382)"
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  symboles:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: "*"
+          path: art
+      - name: Lire les adresses
+        shell: pwsh
+        run: |
+          $dll = Get-ChildItem -Recurse art -Filter OrcaSlicer.dll | Where-Object { $_.FullName -notmatch "portable" } | Select-Object -First 1
+          if (-not $dll) { $dll = Get-ChildItem -Recurse art -Filter OrcaSlicer.dll | Select-Object -First 1 }
+          $pdb = Get-ChildItem -Recurse art -Filter OrcaSlicer.pdb | Select-Object -First 1
+          if (-not $pdb) { Get-ChildItem -Recurse art -Include *.7z,*.zip | ForEach-Object { 7z x $_.FullName -oart\pdb -y | Out-Null }; $pdb = Get-ChildItem -Recurse art -Filter OrcaSlicer.pdb | Select-Object -First 1 }
+          Write-Host "DLL: $($dll.FullName)"; Write-Host "PDB: $($pdb.FullName)"
+          Copy-Item $pdb.FullName (Join-Path $dll.DirectoryName "OrcaSlicer.pdb") -Force
+          $sym = (Get-Command llvm-symbolizer -ErrorAction SilentlyContinue).Source
+          if (-not $sym) { $sym = "C:\Program Files\LLVM\bin\llvm-symbolizer.exe" }
+          $readobj = Join-Path (Split-Path $sym) "llvm-readobj.exe"
+          $sections = & $readobj --sections "$($dll.FullName)" | Out-String
+          $va = [regex]::Match($sections, "Name: \.text[\s\S]*?VirtualAddress: (0x[0-9A-Fa-f]+)").Groups[1].Value
+          if (-not $va) { $va = "0x1000" }
+          Write-Host ".text VirtualAddress = $va"
+          $text = [Convert]::ToInt64($va.Replace("0x",""), 16)
+          # adresse relative à l'image = adresse de la section 1 + décalage
+          foreach ($d in "${{ inputs.decalages }}".Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries)) {
+            $a = $text + [Convert]::ToInt64($d.Replace("0x",""), 16)
+            Write-Host "=== $d"
+            & $sym --obj="$($dll.FullName)" --relative-address --inlining --demangle ("0x{0:X}" -f $a)
+          }
