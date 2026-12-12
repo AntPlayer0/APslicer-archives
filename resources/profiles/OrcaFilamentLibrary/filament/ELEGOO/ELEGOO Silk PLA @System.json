@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "ELEGOO Silk PLA @System",
-    "inherits": "ELEGOO Silk PLA @base",
-    "from": "system",
-    "setting_id": "6i3xrVWd31PpSOZq",
-    "instantiation": "true",
-    "compatible_printers": []
-}

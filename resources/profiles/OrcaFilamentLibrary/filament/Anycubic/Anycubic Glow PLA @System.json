@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Anycubic Glow PLA @System",
+    "inherits": "Anycubic Glow PLA @base",
+    "from": "system",
+    "setting_id": "M5r2j6HhVv1MWGYi",
+    "instantiation": "true",
+    "compatible_printers": []
+}

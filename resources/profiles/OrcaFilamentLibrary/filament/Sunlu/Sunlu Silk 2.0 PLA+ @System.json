@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Sunlu Silk 2.0 PLA+ @System",
-    "inherits": "Sunlu Silk 2.0 PLA+ @base",
-    "from": "system",
-    "setting_id": "s4v7KXmSnB1oaVAz",
-    "instantiation": "true",
-    "compatible_printers": []
-}

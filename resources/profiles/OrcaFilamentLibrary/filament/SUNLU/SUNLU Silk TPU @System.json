@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "SUNLU Silk TPU @System",
+    "inherits": "SUNLU Silk TPU @base",
+    "from": "system",
+    "setting_id": "lqRDR4FSmSDVF3ta",
+    "instantiation": "true",
+    "compatible_printers": []
+}

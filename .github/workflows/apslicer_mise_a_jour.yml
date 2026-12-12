@@ -73,6 +73,12 @@ jobs:
             [ "$b" -lt $(( a * 98 / 100 )) ] && ok=0
           done
           [ $ok = 1 ] || { echo "::error::Des imprimantes, filaments ou plateaux disparaitraient : rien n'est enregistré"; exit 1; }
+          # Windows ne distingue pas majuscules et minuscules : deux fichiers ou dossiers « eSun » / « eSUN » s'écraseraient
+          dbl=$(find resources -print | tr 'A-Z' 'a-z' | sort | uniq -d | head -5)
+          [ -z "$dbl" ] || { echo "::error::Noms en double pour Windows : $dbl"; exit 1; }
+          # contrôle officiel de tous les profils
+          python scripts/orca_profile_tool.py check --profiles resources/profiles | tee /tmp/verif.log | tail -4
+          grep -q "Files with errors   : 0" /tmp/verif.log || { echo "::error::Des profils ont des erreurs : rien n'est enregistré"; exit 1; }
 
       - name: Nouvelle version si quelque chose a change
         run: |

@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "ANYCUBIC High Speed PLA @System",
-    "inherits": "ANYCUBIC High Speed PLA @base",
-    "from": "system",
-    "setting_id": "NsbOD4NuzJTEWQ0F",
-    "instantiation": "true",
-    "compatible_printers": []
-}

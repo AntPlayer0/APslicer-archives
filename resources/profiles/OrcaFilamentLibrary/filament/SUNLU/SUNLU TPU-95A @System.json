@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "SUNLU TPU-95A @System",
+    "inherits": "SUNLU TPU-95A @base",
+    "from": "system",
+    "setting_id": "V6qPNyAgHJnqA7rw",
+    "instantiation": "true",
+    "compatible_printers": []
+}

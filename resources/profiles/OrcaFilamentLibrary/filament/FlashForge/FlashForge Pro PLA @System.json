@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "FlashForge Pro PLA @System",
-    "inherits": "FlashForge Pro PLA @base",
-    "from": "system",
-    "setting_id": "vw8RXXCWSszbxUb4",
-    "instantiation": "true",
-    "compatible_printers": []
-}

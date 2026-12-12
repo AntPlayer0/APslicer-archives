@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "ANYCUBIC Metal PLA @System",
-    "inherits": "ANYCUBIC Metal PLA @base",
-    "from": "system",
-    "setting_id": "9jeAlZZ3Jef80BYc",
-    "instantiation": "true",
-    "compatible_printers": []
-}

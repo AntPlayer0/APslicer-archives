@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Elegoo PRO PETG @System",
+    "inherits": "Elegoo PRO PETG @base",
+    "from": "system",
+    "setting_id": "GXFP36RVTjGEU8Do",
+    "instantiation": "true",
+    "compatible_printers": []
+}

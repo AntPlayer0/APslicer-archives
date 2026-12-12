@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Sunlu 2.0 PP @System",
-    "inherits": "Sunlu 2.0 PP @base",
-    "from": "system",
-    "setting_id": "RqadWNIU1hcEvzWo",
-    "instantiation": "true",
-    "compatible_printers": []
-}

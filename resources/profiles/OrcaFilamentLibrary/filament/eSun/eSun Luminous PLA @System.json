@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "eSun Luminous PLA @System",
-    "inherits": "eSun Luminous PLA @base",
-    "from": "system",
-    "setting_id": "ms9CnkEMBJXdkKMz",
-    "instantiation": "true",
-    "compatible_printers": []
-}

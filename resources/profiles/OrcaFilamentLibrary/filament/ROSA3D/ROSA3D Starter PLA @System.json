@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "ROSA3D Starter PLA @System",
+    "inherits": "ROSA3D Starter PLA @base",
+    "from": "system",
+    "setting_id": "WrZWoPFHhOXaXobf",
+    "instantiation": "true",
+    "compatible_printers": []
+}

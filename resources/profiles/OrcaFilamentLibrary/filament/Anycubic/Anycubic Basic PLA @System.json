@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Anycubic Basic PLA @System",
+    "inherits": "Anycubic Basic PLA @base",
+    "from": "system",
+    "setting_id": "mB9il79ufJf7akqw",
+    "instantiation": "true",
+    "compatible_printers": []
+}

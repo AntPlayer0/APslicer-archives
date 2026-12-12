@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Flashforge Starter PLA @System",
+    "inherits": "Flashforge Starter PLA @base",
+    "from": "system",
+    "setting_id": "lVJeNcKmB6UEV9rd",
+    "instantiation": "true",
+    "compatible_printers": []
+}

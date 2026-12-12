@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Rosa3D ABS @System",
-    "inherits": "Rosa3D ABS @base",
-    "from": "system",
-    "setting_id": "nsdOiltQlnBHk9eU",
-    "instantiation": "true",
-    "compatible_printers": []
-}

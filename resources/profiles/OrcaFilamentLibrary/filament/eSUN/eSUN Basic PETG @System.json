@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "eSUN Basic PETG @System",
+    "inherits": "eSUN Basic PETG @base",
+    "from": "system",
+    "setting_id": "t3dcEOA1UZibkRYk",
+    "instantiation": "true",
+    "compatible_printers": []
+}

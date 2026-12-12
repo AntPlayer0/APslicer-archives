@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "SUNLU Silk 2.0 PLA+ @System",
+    "inherits": "SUNLU Silk 2.0 PLA+ @base",
+    "from": "system",
+    "setting_id": "THLM51GPA8SYKVhK",
+    "instantiation": "true",
+    "compatible_printers": []
+}

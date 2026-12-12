@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "eSUN ePLA+HS @System",
+    "inherits": "eSUN ePLA+HS @base",
+    "from": "system",
+    "setting_id": "V9a2myzjxnqlr4mA",
+    "instantiation": "true",
+    "compatible_printers": []
+}

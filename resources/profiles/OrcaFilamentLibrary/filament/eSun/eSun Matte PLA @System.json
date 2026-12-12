@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "eSun Matte PLA @System",
-    "inherits": "eSun Matte PLA @base",
-    "from": "system",
-    "setting_id": "LAHwzquEhFqQabWz",
-    "instantiation": "true",
-    "compatible_printers": []
-}

@@ -24,6 +24,8 @@ python3 build_filaments.py "$T"
 TOOL="python3 $O/scripts/orca_profile_tool.py"
 python3 "$HERE/processus_rapides.py" "$T"
 [ -d "$ANT_SRC/spoolmandb" ] && python3 "$HERE/filaments_spoolman.py" "$T" "$ANT_SRC/spoolmandb"
+# une seule écriture par marque (Windows confond eSun et eSUN)
+python3 "$HERE/marques_filaments.py" "$T"
 for c in normalize update-index generate-id fix-variant; do $TOOL $c --vendor APslicer --vendor OrcaFilamentLibrary --profiles "$T" > "$HERE/outil_$c.log" 2>&1 || true; done
 $TOOL check --vendor APslicer --vendor OrcaFilamentLibrary --profiles "$T" > "$HERE/verification.log" 2>&1 || true
 tail -4 "$HERE/verification.log"

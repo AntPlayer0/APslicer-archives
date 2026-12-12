@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "eSun Silk Mystic PLA @System",
-    "inherits": "eSun Silk Mystic PLA @base",
-    "from": "system",
-    "setting_id": "P8X5868OYnrsKUw1",
-    "instantiation": "true",
-    "compatible_printers": []
-}

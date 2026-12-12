@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "eSUN ePLA-Silk @System",
+    "inherits": "eSUN ePLA-Silk @base",
+    "from": "system",
+    "setting_id": "KPEKdQpeXmaY8NR1",
+    "instantiation": "true",
+    "compatible_printers": []
+}

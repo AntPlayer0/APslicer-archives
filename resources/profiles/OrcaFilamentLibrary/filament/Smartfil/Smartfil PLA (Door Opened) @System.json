@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Smartfil PLA (Door Opened) @System",
-    "inherits": "Smartfil PLA (Door Opened) @base",
-    "from": "system",
-    "setting_id": "grUVbyCtMQEk43fx",
-    "instantiation": "true",
-    "compatible_printers": []
-}

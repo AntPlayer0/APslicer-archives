@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Sunlu ABS @System",
-    "inherits": "Sunlu ABS @base",
-    "from": "system",
-    "setting_id": "uln6WZd3UxMcfRj9",
-    "instantiation": "true",
-    "compatible_printers": []
-}

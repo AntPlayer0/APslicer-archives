@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "SMARTFIL PLA (Door Opened) @System",
+    "inherits": "SMARTFIL PLA (Door Opened) @base",
+    "from": "system",
+    "setting_id": "cM6uFVzS7Mn1B0YD",
+    "instantiation": "true",
+    "compatible_printers": []
+}

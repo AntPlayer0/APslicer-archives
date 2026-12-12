@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Anycubic Matte PLA @System",
+    "inherits": "Anycubic Matte PLA @base",
+    "from": "system",
+    "setting_id": "vw8HmckrHdeWaO6g",
+    "instantiation": "true",
+    "compatible_printers": []
+}

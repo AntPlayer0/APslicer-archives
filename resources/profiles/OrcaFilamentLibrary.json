@@ -1,6 +1,6 @@
 {
 	"name": "OrcaFilamentLibrary",
-	"version": "02.04.50.33",
+	"version": "02.04.50.34",
 	"force_update": "0",
 	"description": "Orca Filament Library",
 	"filament_list": [
@@ -637,6 +637,10 @@
 			"sub_path": "filament/REDD/REDD ABS @base.json"
 		},
 		{
+			"name": "ROSA3D ABS @base",
+			"sub_path": "filament/ROSA3D/ROSA3D ABS @base.json"
+		},
+		{
 			"name": "RatRig PunkFil ABS @base",
 			"sub_path": "filament/RatRig/RatRig PunkFil ABS @base.json"
 		},
@@ -649,8 +653,8 @@
 			"sub_path": "filament/Recycling Fabrik/Recycling Fabrik rABS @base.json"
 		},
 		{
-			"name": "Rosa3D ABS @base",
-			"sub_path": "filament/Rosa3D/Rosa3D ABS @base.json"
+			"name": "SUNLU ABS @base",
+			"sub_path": "filament/SUNLU/SUNLU ABS @base.json"
 		},
 		{
 			"name": "SeeMeCNC ABS 0.4 nozzle @base",
@@ -703,10 +707,6 @@
 		{
 			"name": "Snapmaker J1 ABS Benchy @base",
 			"sub_path": "filament/Snapmaker/Snapmaker J1 ABS Benchy @base.json"
-		},
-		{
-			"name": "Sunlu ABS @base",
-			"sub_path": "filament/Sunlu/Sunlu ABS @base.json"
 		},
 		{
 			"name": "TiZYX ABS @base",
@@ -1069,16 +1069,16 @@
 			"sub_path": "filament/REDLINE FILAMENT/REDLINE FILAMENT ASA-X @base.json"
 		},
 		{
+			"name": "ROSA3D ASA @base",
+			"sub_path": "filament/ROSA3D/ROSA3D ASA @base.json"
+		},
+		{
 			"name": "RatRig PunkFil ASACF @base",
 			"sub_path": "filament/RatRig/RatRig PunkFil ASACF @base.json"
 		},
 		{
 			"name": "RatRig Punkfil ASA @base",
 			"sub_path": "filament/RatRig/RatRig Punkfil ASA @base.json"
-		},
-		{
-			"name": "Rosa3D ASA @base",
-			"sub_path": "filament/Rosa3D/Rosa3D ASA @base.json"
 		},
 		{
 			"name": "Snapmaker (RFID) ASA @base",
@@ -2501,10 +2501,6 @@
 			"sub_path": "filament/E3D/E3D Edge @base.json"
 		},
 		{
-			"name": "ELEGOO PRO PETG @base",
-			"sub_path": "filament/ELEGOO/ELEGOO PRO PETG @base.json"
-		},
-		{
 			"name": "Elas PETG Basic @base",
 			"sub_path": "filament/Elas/Elas PETG Basic @base.json"
 		},
@@ -2515,6 +2511,10 @@
 		{
 			"name": "Elegoo PETG @base",
 			"sub_path": "filament/Elegoo/Elegoo PETG @base.json"
+		},
+		{
+			"name": "Elegoo PRO PETG @base",
+			"sub_path": "filament/Elegoo/Elegoo PRO PETG @base.json"
 		},
 		{
 			"name": "Eolas Prints PETG @System",
@@ -3161,6 +3161,10 @@
 			"sub_path": "filament/Recycling Fabrik/Recycling Fabrik rPETG @base.json"
 		},
 		{
+			"name": "SUNLU 2.0 PETG @base",
+			"sub_path": "filament/SUNLU/SUNLU 2.0 PETG @base.json"
+		},
+		{
 			"name": "SUNLU PETG @base",
 			"sub_path": "filament/SUNLU/SUNLU PETG @base.json"
 		},
@@ -3271,10 +3275,6 @@
 		{
 			"name": "Spectrum PETG Matt @base",
 			"sub_path": "filament/Spectrum/Spectrum PETG Matt @base.json"
-		},
-		{
-			"name": "Sunlu 2.0 PETG @base",
-			"sub_path": "filament/Sunlu/Sunlu 2.0 PETG @base.json"
 		},
 		{
 			"name": "Taulman T-Glase @base",
@@ -3437,6 +3437,10 @@
 			"sub_path": "filament/eMotionTech/eMotionTech PETG @base.json"
 		},
 		{
+			"name": "eSUN Basic PETG @base",
+			"sub_path": "filament/eSUN/eSUN Basic PETG @base.json"
+		},
+		{
 			"name": "eSUN PET-Basic @base",
 			"sub_path": "filament/eSUN/eSUN PET-Basic @base.json"
 		},
@@ -3467,10 +3471,6 @@
 		{
 			"name": "eSUN PETG-CF @base",
 			"sub_path": "filament/eSUN/eSUN PETG-CF @base.json"
-		},
-		{
-			"name": "eSun Basic PETG @base",
-			"sub_path": "filament/eSun/eSun Basic PETG @base.json"
 		},
 		{
 			"name": "Generic PHA @System",
@@ -3545,26 +3545,6 @@
 			"sub_path": "filament/AMOLEN/AMOLEN bronze PLA @base.json"
 		},
 		{
-			"name": "ANYCUBIC Basic PLA @base",
-			"sub_path": "filament/ANYCUBIC/ANYCUBIC Basic PLA @base.json"
-		},
-		{
-			"name": "ANYCUBIC Glow PLA @base",
-			"sub_path": "filament/ANYCUBIC/ANYCUBIC Glow PLA @base.json"
-		},
-		{
-			"name": "ANYCUBIC High Speed PLA @base",
-			"sub_path": "filament/ANYCUBIC/ANYCUBIC High Speed PLA @base.json"
-		},
-		{
-			"name": "ANYCUBIC Matte PLA @base",
-			"sub_path": "filament/ANYCUBIC/ANYCUBIC Matte PLA @base.json"
-		},
-		{
-			"name": "ANYCUBIC Metal PLA @base",
-			"sub_path": "filament/ANYCUBIC/ANYCUBIC Metal PLA @base.json"
-		},
-		{
 			"name": "Afinia PLA @base",
 			"sub_path": "filament/Afinia/Afinia PLA @base.json"
 		},
@@ -3607,6 +3587,26 @@
 		{
 			"name": "AnkerMake PLA+ Silk @base",
 			"sub_path": "filament/AnkerMake/AnkerMake PLA+ Silk @base.json"
+		},
+		{
+			"name": "Anycubic Basic PLA @base",
+			"sub_path": "filament/Anycubic/Anycubic Basic PLA @base.json"
+		},
+		{
+			"name": "Anycubic Glow PLA @base",
+			"sub_path": "filament/Anycubic/Anycubic Glow PLA @base.json"
+		},
+		{
+			"name": "Anycubic High Speed PLA @base",
+			"sub_path": "filament/Anycubic/Anycubic High Speed PLA @base.json"
+		},
+		{
+			"name": "Anycubic Matte PLA @base",
+			"sub_path": "filament/Anycubic/Anycubic Matte PLA @base.json"
+		},
+		{
+			"name": "Anycubic Metal PLA @base",
+			"sub_path": "filament/Anycubic/Anycubic Metal PLA @base.json"
 		},
 		{
 			"name": "Anycubic PLA @base",
@@ -4229,14 +4229,6 @@
 			"sub_path": "filament/E2D/E2D PLA-Silk @base.json"
 		},
 		{
-			"name": "ELEGOO Matte PLA @base",
-			"sub_path": "filament/ELEGOO/ELEGOO Matte PLA @base.json"
-		},
-		{
-			"name": "ELEGOO Silk PLA @base",
-			"sub_path": "filament/ELEGOO/ELEGOO Silk PLA @base.json"
-		},
-		{
 			"name": "EUMAKERS PLA @base",
 			"sub_path": "filament/EUMAKERS/EUMAKERS PLA @base.json"
 		},
@@ -4253,12 +4245,20 @@
 			"sub_path": "filament/Elegoo/Elegoo Generic PLA Matte @base.json"
 		},
 		{
+			"name": "Elegoo Matte PLA @base",
+			"sub_path": "filament/Elegoo/Elegoo Matte PLA @base.json"
+		},
+		{
 			"name": "Elegoo PLA @base",
 			"sub_path": "filament/Elegoo/Elegoo PLA @base.json"
 		},
 		{
 			"name": "Elegoo PLA Translucent @base",
 			"sub_path": "filament/Elegoo/Elegoo PLA Translucent @base.json"
+		},
+		{
+			"name": "Elegoo Silk PLA @base",
+			"sub_path": "filament/Elegoo/Elegoo Silk PLA @base.json"
 		},
 		{
 			"name": "Eolas Prints INGEO 850 @base",
@@ -4533,14 +4533,6 @@
 			"sub_path": "filament/Filo3D/Filo3D PLA Red @base.json"
 		},
 		{
-			"name": "FlashForge Pro PLA @base",
-			"sub_path": "filament/FlashForge/FlashForge Pro PLA @base.json"
-		},
-		{
-			"name": "FlashForge Starter PLA @base",
-			"sub_path": "filament/FlashForge/FlashForge Starter PLA @base.json"
-		},
-		{
 			"name": "Flashforge HS PLA @base",
 			"sub_path": "filament/Flashforge/Flashforge HS PLA @base.json"
 		},
@@ -4597,8 +4589,16 @@
 			"sub_path": "filament/Flashforge/Flashforge PLA-CF @base.json"
 		},
 		{
+			"name": "Flashforge Pro PLA @base",
+			"sub_path": "filament/Flashforge/Flashforge Pro PLA @base.json"
+		},
+		{
 			"name": "Flashforge R PLA @base",
 			"sub_path": "filament/Flashforge/Flashforge R PLA @base.json"
+		},
+		{
+			"name": "Flashforge Starter PLA @base",
+			"sub_path": "filament/Flashforge/Flashforge Starter PLA @base.json"
 		},
 		{
 			"name": "Floreon3D PLA @base",
@@ -5273,12 +5273,12 @@
 			"sub_path": "filament/Printed Solid/Printed Solid Jessie PLA @base.json"
 		},
 		{
-			"name": "ProtoPasta HT PLA @base",
-			"sub_path": "filament/ProtoPasta/ProtoPasta HT PLA @base.json"
+			"name": "Protopasta HT PLA @base",
+			"sub_path": "filament/Protopasta/Protopasta HT PLA @base.json"
 		},
 		{
-			"name": "ProtoPasta Proto-pasta HTPLA @base",
-			"sub_path": "filament/ProtoPasta/ProtoPasta Proto-pasta HTPLA @base.json"
+			"name": "Protopasta Proto-pasta HTPLA @base",
+			"sub_path": "filament/Protopasta/Protopasta Proto-pasta HTPLA @base.json"
 		},
 		{
 			"name": "Prusament (NFC) PLA @base",
@@ -5401,6 +5401,10 @@
 			"sub_path": "filament/ROSA3D/ROSA3D PLA Starter @base.json"
 		},
 		{
+			"name": "ROSA3D Starter PLA @base",
+			"sub_path": "filament/ROSA3D/ROSA3D Starter PLA @base.json"
+		},
+		{
 			"name": "RatRig GENERIC PLA @base",
 			"sub_path": "filament/RatRig/RatRig GENERIC PLA @base.json"
 		},
@@ -5413,12 +5417,20 @@
 			"sub_path": "filament/Recycling Fabrik/Recycling Fabrik rPLA @base.json"
 		},
 		{
-			"name": "Rosa3D Starter PLA @base",
-			"sub_path": "filament/Rosa3D/Rosa3D Starter PLA @base.json"
-		},
-		{
 			"name": "SMARTFIL Basic PLA @base",
 			"sub_path": "filament/SMARTFIL/SMARTFIL Basic PLA @base.json"
+		},
+		{
+			"name": "SMARTFIL PLA (Door Opened) @base",
+			"sub_path": "filament/SMARTFIL/SMARTFIL PLA (Door Opened) @base.json"
+		},
+		{
+			"name": "SUNLU 2.0 PLA+ @base",
+			"sub_path": "filament/SUNLU/SUNLU 2.0 PLA+ @base.json"
+		},
+		{
+			"name": "SUNLU High Speed Marble PLA @base",
+			"sub_path": "filament/SUNLU/SUNLU High Speed Marble PLA @base.json"
 		},
 		{
 			"name": "SUNLU PLA Marble @base",
@@ -5435,6 +5447,10 @@
 		{
 			"name": "SUNLU PLA+ @base",
 			"sub_path": "filament/SUNLU/SUNLU PLA+ @base.json"
+		},
+		{
+			"name": "SUNLU Silk 2.0 PLA+ @base",
+			"sub_path": "filament/SUNLU/SUNLU Silk 2.0 PLA+ @base.json"
 		},
 		{
 			"name": "SUNLU Silk PLA+ @base",
@@ -5483,10 +5499,6 @@
 		{
 			"name": "Smart Materials 3D Smartfil Wood @base",
 			"sub_path": "filament/Smart Materials 3D/Smart Materials 3D Smartfil Wood @base.json"
-		},
-		{
-			"name": "Smartfil PLA (Door Opened) @base",
-			"sub_path": "filament/Smartfil/Smartfil PLA (Door Opened) @base.json"
 		},
 		{
 			"name": "Snapmaker Breakaway Support For PLA @base",
@@ -5667,18 +5679,6 @@
 		{
 			"name": "Spectrum Tough PLA @base",
 			"sub_path": "filament/Spectrum/Spectrum Tough PLA @base.json"
-		},
-		{
-			"name": "Sunlu 2.0 PLA+ @base",
-			"sub_path": "filament/Sunlu/Sunlu 2.0 PLA+ @base.json"
-		},
-		{
-			"name": "Sunlu High Speed Marble PLA @base",
-			"sub_path": "filament/Sunlu/Sunlu High Speed Marble PLA @base.json"
-		},
-		{
-			"name": "Sunlu Silk 2.0 PLA+ @base",
-			"sub_path": "filament/Sunlu/Sunlu Silk 2.0 PLA+ @base.json"
 		},
 		{
 			"name": "Tectonic-3D AURA PLA @base",
@@ -5941,6 +5941,22 @@
 			"sub_path": "filament/eMotionTech/eMotionTech PLA @base.json"
 		},
 		{
+			"name": "eSUN Basic PLA @base",
+			"sub_path": "filament/eSUN/eSUN Basic PLA @base.json"
+		},
+		{
+			"name": "eSUN Cored Luminous PLA @base",
+			"sub_path": "filament/eSUN/eSUN Cored Luminous PLA @base.json"
+		},
+		{
+			"name": "eSUN Luminous PLA @base",
+			"sub_path": "filament/eSUN/eSUN Luminous PLA @base.json"
+		},
+		{
+			"name": "eSUN Matte PLA @base",
+			"sub_path": "filament/eSUN/eSUN Matte PLA @base.json"
+		},
+		{
 			"name": "eSUN PLA Black @base",
 			"sub_path": "filament/eSUN/eSUN PLA Black @base.json"
 		},
@@ -5993,44 +6009,28 @@
 			"sub_path": "filament/eSUN/eSUN PLA-Silk @base.json"
 		},
 		{
+			"name": "eSUN Silk Magic PLA @base",
+			"sub_path": "filament/eSUN/eSUN Silk Magic PLA @base.json"
+		},
+		{
+			"name": "eSUN Silk Mystic PLA @base",
+			"sub_path": "filament/eSUN/eSUN Silk Mystic PLA @base.json"
+		},
+		{
+			"name": "eSUN ePLA+HS @base",
+			"sub_path": "filament/eSUN/eSUN ePLA+HS @base.json"
+		},
+		{
 			"name": "eSUN ePLA-LW @System",
 			"sub_path": "filament/eSUN/eSUN ePLA-LW @System.json"
 		},
 		{
-			"name": "eSun Basic PLA @base",
-			"sub_path": "filament/eSun/eSun Basic PLA @base.json"
+			"name": "eSUN ePLA-Silk @base",
+			"sub_path": "filament/eSUN/eSUN ePLA-Silk @base.json"
 		},
 		{
-			"name": "eSun Cored Luminous PLA @base",
-			"sub_path": "filament/eSun/eSun Cored Luminous PLA @base.json"
-		},
-		{
-			"name": "eSun Luminous PLA @base",
-			"sub_path": "filament/eSun/eSun Luminous PLA @base.json"
-		},
-		{
-			"name": "eSun Matte PLA @base",
-			"sub_path": "filament/eSun/eSun Matte PLA @base.json"
-		},
-		{
-			"name": "eSun Silk Magic PLA @base",
-			"sub_path": "filament/eSun/eSun Silk Magic PLA @base.json"
-		},
-		{
-			"name": "eSun Silk Mystic PLA @base",
-			"sub_path": "filament/eSun/eSun Silk Mystic PLA @base.json"
-		},
-		{
-			"name": "eSun ePLA+HS @base",
-			"sub_path": "filament/eSun/eSun ePLA+HS @base.json"
-		},
-		{
-			"name": "eSun ePLA-Silk @base",
-			"sub_path": "filament/eSun/eSun ePLA-Silk @base.json"
-		},
-		{
-			"name": "eSun lite PLA @base",
-			"sub_path": "filament/eSun/eSun lite PLA @base.json"
+			"name": "eSUN lite PLA @base",
+			"sub_path": "filament/eSUN/eSUN lite PLA @base.json"
 		},
 		{
 			"name": "fdm_filament_pla_silk",
@@ -6117,8 +6117,8 @@
 			"sub_path": "filament/QIDI/QIDI Generic PP-CF_GF @base.json"
 		},
 		{
-			"name": "Sunlu 2.0 PP @base",
-			"sub_path": "filament/Sunlu/Sunlu 2.0 PP @base.json"
+			"name": "SUNLU 2.0 PP @base",
+			"sub_path": "filament/SUNLU/SUNLU 2.0 PP @base.json"
 		},
 		{
 			"name": "Tectonic-3D KRATIR PP CF @base",
@@ -6797,6 +6797,14 @@
 			"sub_path": "filament/REDD/REDD TPE @base.json"
 		},
 		{
+			"name": "SUNLU Silk TPU @base",
+			"sub_path": "filament/SUNLU/SUNLU Silk TPU @base.json"
+		},
+		{
+			"name": "SUNLU TPU-95A @base",
+			"sub_path": "filament/SUNLU/SUNLU TPU-95A @base.json"
+		},
+		{
 			"name": "SainSmart TPU @base",
 			"sub_path": "filament/SainSmart/SainSmart TPU @base.json"
 		},
@@ -6867,14 +6875,6 @@
 		{
 			"name": "Snapmaker TPU High-Flow @base",
 			"sub_path": "filament/Snapmaker/Snapmaker TPU High-Flow @base.json"
-		},
-		{
-			"name": "Sunlu Silk TPU @base",
-			"sub_path": "filament/Sunlu/Sunlu Silk TPU @base.json"
-		},
-		{
-			"name": "Sunlu TPU-95A @base",
-			"sub_path": "filament/Sunlu/Sunlu TPU-95A @base.json"
 		},
 		{
 			"name": "TiZYX FLEX @base",
@@ -7509,6 +7509,10 @@
 			"sub_path": "filament/REDD/REDD ABS @System.json"
 		},
 		{
+			"name": "ROSA3D ABS @System",
+			"sub_path": "filament/ROSA3D/ROSA3D ABS @System.json"
+		},
+		{
 			"name": "RatRig PunkFil ABS @System",
 			"sub_path": "filament/RatRig/RatRig PunkFil ABS @System.json"
 		},
@@ -7521,8 +7525,8 @@
 			"sub_path": "filament/Recycling Fabrik/Recycling Fabrik rABS @System.json"
 		},
 		{
-			"name": "Rosa3D ABS @System",
-			"sub_path": "filament/Rosa3D/Rosa3D ABS @System.json"
+			"name": "SUNLU ABS @System",
+			"sub_path": "filament/SUNLU/SUNLU ABS @System.json"
 		},
 		{
 			"name": "SeeMeCNC ABS 0.4 nozzle @System",
@@ -7575,10 +7579,6 @@
 		{
 			"name": "Snapmaker J1 ABS Benchy @System",
 			"sub_path": "filament/Snapmaker/Snapmaker J1 ABS Benchy @System.json"
-		},
-		{
-			"name": "Sunlu ABS @System",
-			"sub_path": "filament/Sunlu/Sunlu ABS @System.json"
 		},
 		{
 			"name": "TiZYX ABS @System",
@@ -7981,16 +7981,16 @@
 			"sub_path": "filament/REDLINE FILAMENT/REDLINE FILAMENT ASA-X @System.json"
 		},
 		{
+			"name": "ROSA3D ASA @System",
+			"sub_path": "filament/ROSA3D/ROSA3D ASA @System.json"
+		},
+		{
 			"name": "RatRig PunkFil ASACF @System",
 			"sub_path": "filament/RatRig/RatRig PunkFil ASACF @System.json"
 		},
 		{
 			"name": "RatRig Punkfil ASA @System",
 			"sub_path": "filament/RatRig/RatRig Punkfil ASA @System.json"
-		},
-		{
-			"name": "Rosa3D ASA @System",
-			"sub_path": "filament/Rosa3D/Rosa3D ASA @System.json"
 		},
 		{
 			"name": "Snapmaker (RFID) ASA @System",
@@ -9681,10 +9681,6 @@
 			"sub_path": "filament/E3D/E3D Edge @System.json"
 		},
 		{
-			"name": "ELEGOO PRO PETG @System",
-			"sub_path": "filament/ELEGOO/ELEGOO PRO PETG @System.json"
-		},
-		{
 			"name": "Elas PETG Basic @System",
 			"sub_path": "filament/Elas/Elas PETG Basic @System.json"
 		},
@@ -9723,6 +9719,10 @@
 		{
 			"name": "Elegoo Rapid PETG @base",
 			"sub_path": "filament/Elegoo/Elegoo Rapid PETG @base.json"
+		},
+		{
+			"name": "Elegoo PRO PETG @System",
+			"sub_path": "filament/Elegoo/Elegoo PRO PETG @System.json"
 		},
 		{
 			"name": "Eryone PETG @System",
@@ -10601,6 +10601,10 @@
 			"sub_path": "filament/Recycling Fabrik/Recycling Fabrik rPETG @System.json"
 		},
 		{
+			"name": "SUNLU 2.0 PETG @System",
+			"sub_path": "filament/SUNLU/SUNLU 2.0 PETG @System.json"
+		},
+		{
 			"name": "SUNLU PETG @System",
 			"sub_path": "filament/SUNLU/SUNLU PETG @System.json"
 		},
@@ -10711,10 +10715,6 @@
 		{
 			"name": "Spectrum PETG Matt @System",
 			"sub_path": "filament/Spectrum/Spectrum PETG Matt @System.json"
-		},
-		{
-			"name": "Sunlu 2.0 PETG @System",
-			"sub_path": "filament/Sunlu/Sunlu 2.0 PETG @System.json"
 		},
 		{
 			"name": "Taulman T-Glase @System",
@@ -10877,6 +10877,10 @@
 			"sub_path": "filament/eMotionTech/eMotionTech PETG @System.json"
 		},
 		{
+			"name": "eSUN Basic PETG @System",
+			"sub_path": "filament/eSUN/eSUN Basic PETG @System.json"
+		},
+		{
 			"name": "eSUN PET-Basic @System",
 			"sub_path": "filament/eSUN/eSUN PET-Basic @System.json"
 		},
@@ -10907,10 +10911,6 @@
 		{
 			"name": "eSUN PETG-CF @System",
 			"sub_path": "filament/eSUN/eSUN PETG-CF @System.json"
-		},
-		{
-			"name": "eSun Basic PETG @System",
-			"sub_path": "filament/eSun/eSun Basic PETG @System.json"
 		},
 		{
 			"name": "Goofoo PHA @base",
@@ -10985,26 +10985,6 @@
 			"sub_path": "filament/AMOLEN/AMOLEN bronze PLA @System.json"
 		},
 		{
-			"name": "ANYCUBIC Basic PLA @System",
-			"sub_path": "filament/ANYCUBIC/ANYCUBIC Basic PLA @System.json"
-		},
-		{
-			"name": "ANYCUBIC Glow PLA @System",
-			"sub_path": "filament/ANYCUBIC/ANYCUBIC Glow PLA @System.json"
-		},
-		{
-			"name": "ANYCUBIC High Speed PLA @System",
-			"sub_path": "filament/ANYCUBIC/ANYCUBIC High Speed PLA @System.json"
-		},
-		{
-			"name": "ANYCUBIC Matte PLA @System",
-			"sub_path": "filament/ANYCUBIC/ANYCUBIC Matte PLA @System.json"
-		},
-		{
-			"name": "ANYCUBIC Metal PLA @System",
-			"sub_path": "filament/ANYCUBIC/ANYCUBIC Metal PLA @System.json"
-		},
-		{
 			"name": "Afinia PLA @System",
 			"sub_path": "filament/Afinia/Afinia PLA @System.json"
 		},
@@ -11051,6 +11031,26 @@
 		{
 			"name": "AnkerMake PLA+ Silk @System",
 			"sub_path": "filament/AnkerMake/AnkerMake PLA+ Silk @System.json"
+		},
+		{
+			"name": "Anycubic Basic PLA @System",
+			"sub_path": "filament/Anycubic/Anycubic Basic PLA @System.json"
+		},
+		{
+			"name": "Anycubic Glow PLA @System",
+			"sub_path": "filament/Anycubic/Anycubic Glow PLA @System.json"
+		},
+		{
+			"name": "Anycubic High Speed PLA @System",
+			"sub_path": "filament/Anycubic/Anycubic High Speed PLA @System.json"
+		},
+		{
+			"name": "Anycubic Matte PLA @System",
+			"sub_path": "filament/Anycubic/Anycubic Matte PLA @System.json"
+		},
+		{
+			"name": "Anycubic Metal PLA @System",
+			"sub_path": "filament/Anycubic/Anycubic Metal PLA @System.json"
 		},
 		{
 			"name": "Anycubic PLA @System",
@@ -12073,14 +12073,6 @@
 			"sub_path": "filament/E2D/E2D PLA-Silk @System.json"
 		},
 		{
-			"name": "ELEGOO Matte PLA @System",
-			"sub_path": "filament/ELEGOO/ELEGOO Matte PLA @System.json"
-		},
-		{
-			"name": "ELEGOO Silk PLA @System",
-			"sub_path": "filament/ELEGOO/ELEGOO Silk PLA @System.json"
-		},
-		{
 			"name": "EUMAKERS PLA @System",
 			"sub_path": "filament/EUMAKERS/EUMAKERS PLA @System.json"
 		},
@@ -12095,6 +12087,10 @@
 		{
 			"name": "Elegoo Generic PLA Matte @System",
 			"sub_path": "filament/Elegoo/Elegoo Generic PLA Matte @System.json"
+		},
+		{
+			"name": "Elegoo Matte PLA @System",
+			"sub_path": "filament/Elegoo/Elegoo Matte PLA @System.json"
 		},
 		{
 			"name": "Elegoo PLA @System",
@@ -12155,6 +12151,10 @@
 		{
 			"name": "Elegoo PLA Translucent @System",
 			"sub_path": "filament/Elegoo/Elegoo PLA Translucent @System.json"
+		},
+		{
+			"name": "Elegoo Silk PLA @System",
+			"sub_path": "filament/Elegoo/Elegoo Silk PLA @System.json"
 		},
 		{
 			"name": "Eolas Prints INGEO 850 @System",
@@ -12569,14 +12569,6 @@
 			"sub_path": "filament/Filo3D/Filo3D PLA Red @System.json"
 		},
 		{
-			"name": "FlashForge Pro PLA @System",
-			"sub_path": "filament/FlashForge/FlashForge Pro PLA @System.json"
-		},
-		{
-			"name": "FlashForge Starter PLA @System",
-			"sub_path": "filament/FlashForge/FlashForge Starter PLA @System.json"
-		},
-		{
 			"name": "Flashforge HS PLA @System",
 			"sub_path": "filament/Flashforge/Flashforge HS PLA @System.json"
 		},
@@ -12633,8 +12625,16 @@
 			"sub_path": "filament/Flashforge/Flashforge PLA-CF @System.json"
 		},
 		{
+			"name": "Flashforge Pro PLA @System",
+			"sub_path": "filament/Flashforge/Flashforge Pro PLA @System.json"
+		},
+		{
 			"name": "Flashforge R PLA @System",
 			"sub_path": "filament/Flashforge/Flashforge R PLA @System.json"
+		},
+		{
+			"name": "Flashforge Starter PLA @System",
+			"sub_path": "filament/Flashforge/Flashforge Starter PLA @System.json"
 		},
 		{
 			"name": "Floreon3D PLA @System",
@@ -13937,12 +13937,12 @@
 			"sub_path": "filament/Printed Solid/Printed Solid Jessie PLA @System.json"
 		},
 		{
-			"name": "ProtoPasta HT PLA @System",
-			"sub_path": "filament/ProtoPasta/ProtoPasta HT PLA @System.json"
+			"name": "Protopasta HT PLA @System",
+			"sub_path": "filament/Protopasta/Protopasta HT PLA @System.json"
 		},
 		{
-			"name": "ProtoPasta Proto-pasta HTPLA @System",
-			"sub_path": "filament/ProtoPasta/ProtoPasta Proto-pasta HTPLA @System.json"
+			"name": "Protopasta Proto-pasta HTPLA @System",
+			"sub_path": "filament/Protopasta/Protopasta Proto-pasta HTPLA @System.json"
 		},
 		{
 			"name": "Prusament (NFC) PLA @System",
@@ -14065,6 +14065,10 @@
 			"sub_path": "filament/ROSA3D/ROSA3D PLA Starter @System.json"
 		},
 		{
+			"name": "ROSA3D Starter PLA @System",
+			"sub_path": "filament/ROSA3D/ROSA3D Starter PLA @System.json"
+		},
+		{
 			"name": "RatRig GENERIC PLA @System",
 			"sub_path": "filament/RatRig/RatRig GENERIC PLA @System.json"
 		},
@@ -14077,12 +14081,20 @@
 			"sub_path": "filament/Recycling Fabrik/Recycling Fabrik rPLA @System.json"
 		},
 		{
-			"name": "Rosa3D Starter PLA @System",
-			"sub_path": "filament/Rosa3D/Rosa3D Starter PLA @System.json"
-		},
-		{
 			"name": "SMARTFIL Basic PLA @System",
 			"sub_path": "filament/SMARTFIL/SMARTFIL Basic PLA @System.json"
+		},
+		{
+			"name": "SMARTFIL PLA (Door Opened) @System",
+			"sub_path": "filament/SMARTFIL/SMARTFIL PLA (Door Opened) @System.json"
+		},
+		{
+			"name": "SUNLU 2.0 PLA+ @System",
+			"sub_path": "filament/SUNLU/SUNLU 2.0 PLA+ @System.json"
+		},
+		{
+			"name": "SUNLU High Speed Marble PLA @System",
+			"sub_path": "filament/SUNLU/SUNLU High Speed Marble PLA @System.json"
 		},
 		{
 			"name": "SUNLU PLA Marble @System",
@@ -14099,6 +14111,10 @@
 		{
 			"name": "SUNLU PLA+ @System",
 			"sub_path": "filament/SUNLU/SUNLU PLA+ @System.json"
+		},
+		{
+			"name": "SUNLU Silk 2.0 PLA+ @System",
+			"sub_path": "filament/SUNLU/SUNLU Silk 2.0 PLA+ @System.json"
 		},
 		{
 			"name": "SUNLU Silk PLA+ @System",
@@ -14147,10 +14163,6 @@
 		{
 			"name": "Smart Materials 3D Smartfil Wood @System",
 			"sub_path": "filament/Smart Materials 3D/Smart Materials 3D Smartfil Wood @System.json"
-		},
-		{
-			"name": "Smartfil PLA (Door Opened) @System",
-			"sub_path": "filament/Smartfil/Smartfil PLA (Door Opened) @System.json"
 		},
 		{
 			"name": "Snapmaker Breakaway Support For PLA @System",
@@ -14331,18 +14343,6 @@
 		{
 			"name": "Spectrum Tough PLA @System",
 			"sub_path": "filament/Spectrum/Spectrum Tough PLA @System.json"
-		},
-		{
-			"name": "Sunlu 2.0 PLA+ @System",
-			"sub_path": "filament/Sunlu/Sunlu 2.0 PLA+ @System.json"
-		},
-		{
-			"name": "Sunlu High Speed Marble PLA @System",
-			"sub_path": "filament/Sunlu/Sunlu High Speed Marble PLA @System.json"
-		},
-		{
-			"name": "Sunlu Silk 2.0 PLA+ @System",
-			"sub_path": "filament/Sunlu/Sunlu Silk 2.0 PLA+ @System.json"
 		},
 		{
 			"name": "Tectonic-3D AURA PLA @System",
@@ -14605,6 +14605,22 @@
 			"sub_path": "filament/eMotionTech/eMotionTech PLA @System.json"
 		},
 		{
+			"name": "eSUN Basic PLA @System",
+			"sub_path": "filament/eSUN/eSUN Basic PLA @System.json"
+		},
+		{
+			"name": "eSUN Cored Luminous PLA @System",
+			"sub_path": "filament/eSUN/eSUN Cored Luminous PLA @System.json"
+		},
+		{
+			"name": "eSUN Luminous PLA @System",
+			"sub_path": "filament/eSUN/eSUN Luminous PLA @System.json"
+		},
+		{
+			"name": "eSUN Matte PLA @System",
+			"sub_path": "filament/eSUN/eSUN Matte PLA @System.json"
+		},
+		{
 			"name": "eSUN PLA Black @System",
 			"sub_path": "filament/eSUN/eSUN PLA Black @System.json"
 		},
@@ -14657,40 +14673,24 @@
 			"sub_path": "filament/eSUN/eSUN PLA-Silk @System.json"
 		},
 		{
-			"name": "eSun Basic PLA @System",
-			"sub_path": "filament/eSun/eSun Basic PLA @System.json"
+			"name": "eSUN Silk Magic PLA @System",
+			"sub_path": "filament/eSUN/eSUN Silk Magic PLA @System.json"
 		},
 		{
-			"name": "eSun Cored Luminous PLA @System",
-			"sub_path": "filament/eSun/eSun Cored Luminous PLA @System.json"
+			"name": "eSUN Silk Mystic PLA @System",
+			"sub_path": "filament/eSUN/eSUN Silk Mystic PLA @System.json"
 		},
 		{
-			"name": "eSun Luminous PLA @System",
-			"sub_path": "filament/eSun/eSun Luminous PLA @System.json"
+			"name": "eSUN ePLA+HS @System",
+			"sub_path": "filament/eSUN/eSUN ePLA+HS @System.json"
 		},
 		{
-			"name": "eSun Matte PLA @System",
-			"sub_path": "filament/eSun/eSun Matte PLA @System.json"
+			"name": "eSUN ePLA-Silk @System",
+			"sub_path": "filament/eSUN/eSUN ePLA-Silk @System.json"
 		},
 		{
-			"name": "eSun Silk Magic PLA @System",
-			"sub_path": "filament/eSun/eSun Silk Magic PLA @System.json"
-		},
-		{
-			"name": "eSun Silk Mystic PLA @System",
-			"sub_path": "filament/eSun/eSun Silk Mystic PLA @System.json"
-		},
-		{
-			"name": "eSun ePLA+HS @System",
-			"sub_path": "filament/eSun/eSun ePLA+HS @System.json"
-		},
-		{
-			"name": "eSun ePLA-Silk @System",
-			"sub_path": "filament/eSun/eSun ePLA-Silk @System.json"
-		},
-		{
-			"name": "eSun lite PLA @System",
-			"sub_path": "filament/eSun/eSun lite PLA @System.json"
+			"name": "eSUN lite PLA @System",
+			"sub_path": "filament/eSUN/eSUN lite PLA @System.json"
 		},
 		{
 			"name": "COEX PLA+Silk @base",
@@ -14821,8 +14821,8 @@
 			"sub_path": "filament/QIDI/QIDI Generic PP-CF_GF @System.json"
 		},
 		{
-			"name": "Sunlu 2.0 PP @System",
-			"sub_path": "filament/Sunlu/Sunlu 2.0 PP @System.json"
+			"name": "SUNLU 2.0 PP @System",
+			"sub_path": "filament/SUNLU/SUNLU 2.0 PP @System.json"
 		},
 		{
 			"name": "Tectonic-3D KRATIR PP CF @System",
@@ -15721,6 +15721,14 @@
 			"sub_path": "filament/REDD/REDD TPE @System.json"
 		},
 		{
+			"name": "SUNLU Silk TPU @System",
+			"sub_path": "filament/SUNLU/SUNLU Silk TPU @System.json"
+		},
+		{
+			"name": "SUNLU TPU-95A @System",
+			"sub_path": "filament/SUNLU/SUNLU TPU-95A @System.json"
+		},
+		{
 			"name": "SainSmart TPU @System",
 			"sub_path": "filament/SainSmart/SainSmart TPU @System.json"
 		},
@@ -15791,14 +15799,6 @@
 		{
 			"name": "Snapmaker TPU High-Flow @System",
 			"sub_path": "filament/Snapmaker/Snapmaker TPU High-Flow @System.json"
-		},
-		{
-			"name": "Sunlu Silk TPU @System",
-			"sub_path": "filament/Sunlu/Sunlu Silk TPU @System.json"
-		},
-		{
-			"name": "Sunlu TPU-95A @System",
-			"sub_path": "filament/Sunlu/Sunlu TPU-95A @System.json"
 		},
 		{
 			"name": "TiZYX FLEX @System",

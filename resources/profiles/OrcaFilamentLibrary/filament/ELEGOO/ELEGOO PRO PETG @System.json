@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "ELEGOO PRO PETG @System",
-    "inherits": "ELEGOO PRO PETG @base",
-    "from": "system",
-    "setting_id": "rk6gEsDHFCV7o1dn",
-    "instantiation": "true",
-    "compatible_printers": []
-}

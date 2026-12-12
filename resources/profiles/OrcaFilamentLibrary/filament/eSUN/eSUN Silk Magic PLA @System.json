@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "eSUN Silk Magic PLA @System",
+    "inherits": "eSUN Silk Magic PLA @base",
+    "from": "system",
+    "setting_id": "viPDpXCQc2kVhKQw",
+    "instantiation": "true",
+    "compatible_printers": []
+}

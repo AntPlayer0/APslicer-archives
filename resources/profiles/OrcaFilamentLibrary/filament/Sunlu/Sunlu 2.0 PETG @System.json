@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Sunlu 2.0 PETG @System",
-    "inherits": "Sunlu 2.0 PETG @base",
-    "from": "system",
-    "setting_id": "Ne1btIW6NiOJduQT",
-    "instantiation": "true",
-    "compatible_printers": []
-}

@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Sunlu High Speed Marble PLA @System",
-    "inherits": "Sunlu High Speed Marble PLA @base",
-    "from": "system",
-    "setting_id": "CVLQoE7RmfyXc9k9",
-    "instantiation": "true",
-    "compatible_printers": []
-}

@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "SUNLU 2.0 PLA+ @System",
+    "inherits": "SUNLU 2.0 PLA+ @base",
+    "from": "system",
+    "setting_id": "S7aeQelkUzyHwFsk",
+    "instantiation": "true",
+    "compatible_printers": []
+}

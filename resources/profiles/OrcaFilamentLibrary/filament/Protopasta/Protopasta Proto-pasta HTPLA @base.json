@@ -1,0 +1,63 @@
+{
+    "type": "filament",
+    "name": "Protopasta Proto-pasta HTPLA @base",
+    "inherits": "fdm_filament_pla",
+    "from": "system",
+    "filament_id": "OF4naVLV",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Protopasta"
+    ],
+    "filament_type": [
+        "PLA"
+    ],
+    "nozzle_temperature": [
+        "200"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "200"
+    ],
+    "nozzle_temperature_range_low": [
+        "185"
+    ],
+    "nozzle_temperature_range_high": [
+        "215"
+    ],
+    "hot_plate_temp": [
+        "50"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "50"
+    ],
+    "textured_plate_temp": [
+        "50"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "50"
+    ],
+    "eng_plate_temp": [
+        "50"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "50"
+    ],
+    "filament_cost": [
+        "24"
+    ],
+    "filament_flow_ratio": [
+        "0.96"
+    ],
+    "fan_min_speed": [
+        "100"
+    ],
+    "fan_max_speed": [
+        "100"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "default_filament_colour": [
+        "#29B2B2"
+    ],
+    "description": "APslicer - réglages repris de PrusaSlicer."
+}

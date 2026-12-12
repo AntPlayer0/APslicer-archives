@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "eSUN Basic PLA @System",
+    "inherits": "eSUN Basic PLA @base",
+    "from": "system",
+    "setting_id": "8kv5LqChL6gIVEGn",
+    "instantiation": "true",
+    "compatible_printers": []
+}

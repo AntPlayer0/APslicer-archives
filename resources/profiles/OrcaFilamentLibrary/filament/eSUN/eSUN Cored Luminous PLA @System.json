@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "eSUN Cored Luminous PLA @System",
+    "inherits": "eSUN Cored Luminous PLA @base",
+    "from": "system",
+    "setting_id": "y39hpTpanFd6AoPD",
+    "instantiation": "true",
+    "compatible_printers": []
+}

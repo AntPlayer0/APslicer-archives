@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "eSUN lite PLA @System",
+    "inherits": "eSUN lite PLA @base",
+    "from": "system",
+    "setting_id": "PiDba9f8dc1DBDOM",
+    "instantiation": "true",
+    "compatible_printers": []
+}

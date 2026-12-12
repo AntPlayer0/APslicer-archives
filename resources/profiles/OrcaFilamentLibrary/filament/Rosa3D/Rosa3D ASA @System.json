@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Rosa3D ASA @System",
-    "inherits": "Rosa3D ASA @base",
-    "from": "system",
-    "setting_id": "bJECUC1N7ShIg89p",
-    "instantiation": "true",
-    "compatible_printers": []
-}

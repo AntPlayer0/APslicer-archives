@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Elegoo Matte PLA @System",
+    "inherits": "Elegoo Matte PLA @base",
+    "from": "system",
+    "setting_id": "n8gcJIF8Ewn918pu",
+    "instantiation": "true",
+    "compatible_printers": []
+}
