@@ -40,7 +40,10 @@ jobs:
           python-version: '3.12'
 
       - name: Outils
-        run: python -m pip install --quiet pillow polib
+        run: |
+          python -m pip install --quiet pillow polib numpy trimesh shapely fast_simplification mapbox_earcut cairocffi
+          # police libre pour écrire la marque sur les plaques et les dessins
+          [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] || { sudo apt-get update -q || true; sudo apt-get install -y -q fonts-dejavu-core; }
 
       - name: Imprimantes et filaments de tous les slicers
         run: bash apslicer/pipeline.sh resources/profiles
