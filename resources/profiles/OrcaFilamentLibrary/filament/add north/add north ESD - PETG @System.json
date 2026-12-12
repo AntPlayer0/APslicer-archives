@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "add north ESD - PETG @System",
+    "inherits": "add north ESD - PETG @base",
+    "from": "system",
+    "setting_id": "RqH9a3SUsUNEdqLP",
+    "instantiation": "true",
+    "compatible_printers": []
+}

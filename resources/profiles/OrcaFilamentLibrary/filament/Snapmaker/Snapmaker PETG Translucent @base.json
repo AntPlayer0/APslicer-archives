@@ -12,7 +12,7 @@
         "PETG"
     ],
     "nozzle_temperature": [
-        "245"
+        "250"
     ],
     "nozzle_temperature_initial_layer": [
         "250"
@@ -45,19 +45,19 @@
         "1.25"
     ],
     "filament_cost": [
-        "25"
+        "24.99"
     ],
     "filament_flow_ratio": [
         "0.97"
     ],
     "filament_max_volumetric_speed": [
-        "16"
+        "10"
     ],
     "fan_min_speed": [
-        "20"
+        "10"
     ],
     "fan_max_speed": [
-        "60"
+        "30"
     ],
     "close_fan_the_first_x_layers": [
         "3"

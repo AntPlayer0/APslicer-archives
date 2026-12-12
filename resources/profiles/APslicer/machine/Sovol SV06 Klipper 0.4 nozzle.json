@@ -7,9 +7,9 @@
 	"instantiation": "true",
 	"printer_technology": "FFF",
 	"deretraction_speed": [
-		"30",
-		"30",
-		"30"
+		"35",
+		"35",
+		"35"
 	],
 	"extruder_colour": [
 		"#FCE94F"
@@ -26,100 +26,100 @@
 		"5000"
 	],
 	"machine_max_acceleration_extruding": [
-		"1000",
-		"1250",
-		"1000",
-		"1250",
-		"1000",
-		"1250"
+		"5000",
+		"5000",
+		"5000",
+		"5000",
+		"5000",
+		"5000"
 	],
 	"machine_max_acceleration_retracting": [
 		"1000",
-		"1250",
 		"1000",
-		"1250",
 		"1000",
-		"1250"
+		"1000",
+		"1000",
+		"1000"
 	],
 	"machine_max_acceleration_x": [
-		"500",
-		"960",
-		"500",
-		"960",
-		"500",
-		"960"
+		"5000",
+		"5000",
+		"5000",
+		"5000",
+		"5000",
+		"5000"
 	],
 	"machine_max_acceleration_y": [
-		"500",
-		"960",
-		"500",
-		"960",
-		"500",
-		"960"
+		"5000",
+		"5000",
+		"5000",
+		"5000",
+		"5000",
+		"5000"
 	],
 	"machine_max_acceleration_z": [
-		"100",
-		"200",
-		"100",
-		"200",
-		"100",
-		"200"
+		"500",
+		"500",
+		"500",
+		"500",
+		"500",
+		"500"
 	],
 	"machine_max_speed_e": [
 		"30",
-		"120",
 		"30",
-		"120",
 		"30",
-		"120"
+		"30",
+		"30",
+		"30"
 	],
 	"machine_max_speed_x": [
-		"80",
-		"100",
-		"80",
-		"100",
-		"80",
-		"100"
+		"300",
+		"300",
+		"300",
+		"300",
+		"300",
+		"300"
 	],
 	"machine_max_speed_y": [
-		"80",
-		"100",
-		"80",
-		"100",
-		"80",
-		"100"
+		"300",
+		"300",
+		"300",
+		"300",
+		"300",
+		"300"
 	],
 	"machine_max_speed_z": [
 		"10",
-		"12",
 		"10",
-		"12",
 		"10",
-		"12"
+		"10",
+		"10",
+		"10"
 	],
 	"machine_max_jerk_e": [
-		"5",
-		"4.5",
-		"5",
-		"4.5",
-		"5",
-		"4.5"
+		"2.5",
+		"2.5",
+		"2.5",
+		"2.5",
+		"2.5",
+		"2.5"
 	],
 	"machine_max_jerk_x": [
-		"8",
-		"8",
-		"8",
-		"8",
-		"8",
-		"8"
+		"5",
+		"5",
+		"5",
+		"5",
+		"5",
+		"5"
 	],
 	"machine_max_jerk_y": [
-		"8",
-		"8",
-		"8",
-		"8",
-		"8",
-		"8"
+		"5",
+		"5",
+		"5",
+		"5",
+		"5",
+		"5"
 	],
 	"machine_max_jerk_z": [
 		"0.4",
@@ -150,14 +150,14 @@
 	],
 	"printer_variant": "0.4",
 	"retraction_minimum_travel": [
-		"1",
-		"1",
-		"1"
+		"2",
+		"2",
+		"2"
 	],
 	"retract_before_wipe": [
-		"0%",
-		"0%",
-		"0%"
+		"70%",
+		"70%",
+		"70%"
 	],
 	"retract_when_changing_layer": [
 		"1",
@@ -170,14 +170,14 @@
 		"0.5"
 	],
 	"retract_length_toolchange": [
-		"4",
-		"4",
-		"4"
+		"1",
+		"1",
+		"1"
 	],
 	"z_hop": [
-		"0",
-		"0",
-		"0"
+		"0.4",
+		"0.4",
+		"0.4"
 	],
 	"retract_restart_extra": [
 		"0",
@@ -190,41 +190,43 @@
 		"0"
 	],
 	"retraction_speed": [
-		"30",
-		"30",
-		"30"
+		"35",
+		"35",
+		"35"
 	],
 	"retract_lift_below": [
-		"0",
-		"0",
-		"0"
+		"248",
+		"248",
+		"248"
 	],
 	"single_extruder_multi_material": "1",
-	"change_filament_gcode": "M600\nG1 E0.4 F1500 ; prime after color change",
 	"wipe": [
 		"1",
 		"1",
 		"1"
 	],
 	"z_hop_types": ["Normal Lift", "Normal Lift", "Normal Lift"],
-	"before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\nG92 E0.0\n;[layer_z]\n\n",
+	"before_layer_change_gcode": "TIMELAPSE_TAKE_FRAME\nG92 E0",
 	"printable_area": [
 		"0x0",
 		"220x0",
 		"220x220",
 		"0x220"
 	],
-	"auxiliary_fan": "0",
+	"thumbnails_format": "PNG",
 	"machine_max_acceleration_travel": [
 		"1500",
-		"1250",
 		"1500",
-		"1250",
 		"1500",
-		"1250"
+		"1500",
+		"1500",
+		"1500"
 	],
-	"layer_change_gcode": ";AFTER_LAYER_CHANGE\n;[layer_z]",
-	"scan_first_layer": "0",
+	"wipe_distance": [
+		"2",
+		"2",
+		"2"
+	],
 	"printer_model": "Sovol SV06 Klipper",
 	"gcode_flavor": "klipper",
 	"machine_start_gcode": "; Démarrage Klipper (APslicer) : marche sans macro. Si tu as une macro PRINT_START, mets-la ici à la place.\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nM104 S150\nG28\n; BED_MESH_CALIBRATE ; enlève le « ; » au début pour palper le plateau à chaque impression\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z2.0 F3000\nG1 X5 Y20 Z0.3 F5000\nG1 X5 Y100 E10 F1500 ; ligne de purge\nG1 X5.4 Y100 F5000\nG1 X5.4 Y20 E10 F1500\nG92 E0\nG1 Z2.0 F3000",

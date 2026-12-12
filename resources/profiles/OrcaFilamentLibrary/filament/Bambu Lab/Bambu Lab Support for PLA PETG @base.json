@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Bambu Lab Support for PLA PETG @base",
+    "inherits": "fdm_filament_pla",
+    "from": "system",
+    "filament_id": "OFb3bcwn",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Bambu Lab"
+    ],
+    "filament_type": [
+        "PLA"
+    ],
+    "nozzle_temperature": [
+        "210"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "210"
+    ],
+    "nozzle_temperature_range_low": [
+        "195"
+    ],
+    "nozzle_temperature_range_high": [
+        "225"
+    ],
+    "filament_density": [
+        "1.28"
+    ],
+    "default_filament_colour": [
+        "#FFFFFF"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "55"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "55"
+    ],
+    "textured_plate_temp": [
+        "55"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "55"
+    ],
+    "eng_plate_temp": [
+        "55"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "55"
+    ]
+}

@@ -1,12 +1,12 @@
 {
     "type": "filament",
-    "name": "ProtoPasta Proto-pasta HTPLA @base",
+    "name": "Proto-pasta HTPLA @base",
     "inherits": "fdm_filament_pla",
     "from": "system",
-    "filament_id": "OFdGrHTv",
+    "filament_id": "OFKZWCce",
     "instantiation": "false",
     "filament_vendor": [
-        "ProtoPasta"
+        "Proto-pasta"
     ],
     "filament_type": [
         "PLA"

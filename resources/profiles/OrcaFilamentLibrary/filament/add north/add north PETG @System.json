@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "add north PETG @System",
+    "inherits": "add north PETG @base",
+    "from": "system",
+    "setting_id": "jNfrBP6T4m7zJkwJ",
+    "instantiation": "true",
+    "compatible_printers": []
+}

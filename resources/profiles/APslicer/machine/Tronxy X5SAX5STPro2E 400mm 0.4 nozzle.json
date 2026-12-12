@@ -1,11 +1,11 @@
 {
     "type": "machine",
-    "name": "Tronxy X5SAX5STPro2ED01 Plus 0.4 nozzle",
+    "name": "Tronxy X5SAX5STPro2E 400mm 0.4 nozzle",
     "inherits": "fdm_apslicer_common",
     "from": "system",
-    "setting_id": "OwdQGsFHRZNDQleD",
+    "setting_id": "30BsfNOWEFGpLmzo",
     "instantiation": "true",
-    "printer_model": "Tronxy X5SAX5STPro2ED01 Plus",
+    "printer_model": "Tronxy X5SAX5STPro2E 400mm",
     "printer_variant": "0.4",
     "nozzle_diameter": [
         "0.4"

@@ -1,6 +1,6 @@
 {
 	"name": "APslicer",
-	"version": "01.2612.11.2237",
+	"version": "01.2612.12.1833",
 	"force_update": "0",
 	"description": "APslicer : imprimantes absentes d'OrcaSlicer (anciennes, grand format, nouveautés)",
 	"machine_model_list": [
@@ -1887,10 +1887,6 @@
 		{
 			"name": "D12 500 PRO M2 MONO DUAL PoopTool Klipper",
 			"sub_path": "machine/D12 500 PRO M2 MONO DUAL PoopTool Klipper.json"
-		},
-		{
-			"name": "D12 500 PRO SMARTPAD DIRECT Klipper",
-			"sub_path": "machine/D12 500 PRO SMARTPAD DIRECT Klipper.json"
 		},
 		{
 			"name": "DMS DP5",
@@ -7297,12 +7293,12 @@
 			"sub_path": "machine/Tronxy X5SA-2E Klipper.json"
 		},
 		{
-			"name": "Tronxy X5SAX5STPro2ED01 Plus",
-			"sub_path": "machine/Tronxy X5SAX5STPro2ED01 Plus.json"
+			"name": "Tronxy X5SAX5STPro2E 400mm",
+			"sub_path": "machine/Tronxy X5SAX5STPro2E 400mm.json"
 		},
 		{
-			"name": "Tronxy X5SAX5STPro2ED01 Plus Klipper",
-			"sub_path": "machine/Tronxy X5SAX5STPro2ED01 Plus Klipper.json"
+			"name": "Tronxy X5SAX5STPro2E 400mm Klipper",
+			"sub_path": "machine/Tronxy X5SAX5STPro2E 400mm Klipper.json"
 		},
 		{
 			"name": "Tronxy X5sa V6",
@@ -10836,10 +10832,6 @@
 		{
 			"name": "D12 500 PRO M2 MONO DUAL PoopTool Klipper 0.4 nozzle",
 			"sub_path": "machine/D12 500 PRO M2 MONO DUAL PoopTool Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "D12 500 PRO SMARTPAD DIRECT Klipper 0.4 nozzle",
-			"sub_path": "machine/D12 500 PRO SMARTPAD DIRECT Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "DMS DP5 0.5 nozzle",
@@ -16558,12 +16550,12 @@
 			"sub_path": "machine/Tronxy X5SA-2E Klipper 0.4 nozzle.json"
 		},
 		{
-			"name": "Tronxy X5SAX5STPro2ED01 Plus 0.4 nozzle",
-			"sub_path": "machine/Tronxy X5SAX5STPro2ED01 Plus 0.4 nozzle.json"
+			"name": "Tronxy X5SAX5STPro2E 400mm 0.4 nozzle",
+			"sub_path": "machine/Tronxy X5SAX5STPro2E 400mm 0.4 nozzle.json"
 		},
 		{
-			"name": "Tronxy X5SAX5STPro2ED01 Plus Klipper 0.4 nozzle",
-			"sub_path": "machine/Tronxy X5SAX5STPro2ED01 Plus Klipper 0.4 nozzle.json"
+			"name": "Tronxy X5SAX5STPro2E 400mm Klipper 0.4 nozzle",
+			"sub_path": "machine/Tronxy X5SAX5STPro2E 400mm Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Tronxy X5sa V6 0.4 nozzle",

@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "eSun PETG-CF @System",
+    "inherits": "eSun PETG-CF @base",
+    "from": "system",
+    "setting_id": "rNo12IDeOkJsSnZ5",
+    "instantiation": "true",
+    "compatible_printers": []
+}

@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Extrudr X - PETG-CF @System",
+    "inherits": "Extrudr X - PETG-CF @base",
+    "from": "system",
+    "setting_id": "DOISqKgcOJ53xgms",
+    "instantiation": "true",
+    "compatible_printers": []
+}

@@ -12,55 +12,40 @@
         "PETG-CF"
     ],
     "nozzle_temperature": [
-        "255"
-    ],
-    "nozzle_temperature_initial_layer": [
-        "255"
-    ],
-    "nozzle_temperature_range_low": [
-        "240"
-    ],
-    "nozzle_temperature_range_high": [
         "270"
     ],
-    "hot_plate_temp": [
-        "70"
+    "nozzle_temperature_initial_layer": [
+        "270"
     ],
-    "hot_plate_temp_initial_layer": [
-        "70"
+    "nozzle_temperature_range_low": [
+        "255"
     ],
-    "textured_plate_temp": [
-        "70"
-    ],
-    "textured_plate_temp_initial_layer": [
-        "70"
-    ],
-    "eng_plate_temp": [
-        "70"
-    ],
-    "eng_plate_temp_initial_layer": [
-        "70"
+    "nozzle_temperature_range_high": [
+        "285"
     ],
     "filament_density": [
         "1.25"
     ],
-    "filament_cost": [
-        "31.99"
+    "default_filament_colour": [
+        "#000000"
     ],
-    "filament_flow_ratio": [
-        "0.95"
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "75"
     ],
-    "filament_max_volumetric_speed": [
-        "11.5"
+    "hot_plate_temp_initial_layer": [
+        "75"
     ],
-    "fan_min_speed": [
-        "5"
+    "textured_plate_temp": [
+        "75"
     ],
-    "fan_max_speed": [
-        "40"
+    "textured_plate_temp_initial_layer": [
+        "75"
     ],
-    "close_fan_the_first_x_layers": [
-        "3"
+    "eng_plate_temp": [
+        "75"
     ],
-    "description": "APslicer - réglages repris de OrcaSlicer (fabricants)."
+    "eng_plate_temp_initial_layer": [
+        "75"
+    ]
 }

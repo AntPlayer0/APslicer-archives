@@ -1,7 +1,7 @@
 {
     "type": "machine_model",
-    "name": "Tronxy X5SAX5STPro2ED01 Plus Klipper",
-    "model_id": "apslicer-tronxy-x5sax5stpro2ed01-plus-klipper",
+    "name": "Tronxy X5SAX5STPro2E 400mm",
+    "model_id": "apslicer-tronxy-x5sax5stpro2e-400mm",
     "nozzle_diameter": "0.4",
     "machine_tech": "FFF",
     "family": "Tronxy",

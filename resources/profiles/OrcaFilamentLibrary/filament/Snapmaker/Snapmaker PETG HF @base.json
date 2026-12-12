@@ -50,9 +50,6 @@
     "filament_flow_ratio": [
         "0.95"
     ],
-    "filament_max_volumetric_speed": [
-        "20"
-    ],
     "fan_min_speed": [
         "30"
     ],

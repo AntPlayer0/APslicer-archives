@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Creality Ender PLA @System",
+    "inherits": "Creality Ender PLA @base",
+    "from": "system",
+    "setting_id": "RXmOuyA60qLbjEXj",
+    "instantiation": "true",
+    "compatible_printers": []
+}
