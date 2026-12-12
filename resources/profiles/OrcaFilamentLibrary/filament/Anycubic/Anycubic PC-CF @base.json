@@ -42,13 +42,13 @@
         "110"
     ],
     "filament_density": [
-        "1.04"
+        "1.08"
     ],
     "filament_cost": [
         "20"
     ],
     "filament_flow_ratio": [
-        "0.96"
+        "0.95"
     ],
     "filament_max_volumetric_speed": [
         "8"

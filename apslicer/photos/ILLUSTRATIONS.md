@@ -1439,8 +1439,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Tronxy X5SA Pro Klipper
 - Tronxy X5SA-2E
 - Tronxy X5SA-2E Klipper
-- Tronxy X5SAX5STPro2E 400mm
-- Tronxy X5SAX5STPro2E 400mm Klipper
+- Tronxy X5SAX5STPro2ED01 Plus
+- Tronxy X5SAX5STPro2ED01 Plus Klipper
 - Tronxy X5sa V6
 - Tronxy X8
 - Tronxy XY-2
@@ -1678,3 +1678,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - tvrrug Round2 Klipper
 - uBuild-3D Mr Bot 280
 - uBuild-3D Mr Bot 280 Klipper
+
+## Plateaux d'origine
+Les modèles 3D de plateau dont le nom commence par `cura_` viennent du projet libre Cura (Ultimaker/Cura, dossier resources/meshes, licence LGPL), simplifiés pour APslicer.

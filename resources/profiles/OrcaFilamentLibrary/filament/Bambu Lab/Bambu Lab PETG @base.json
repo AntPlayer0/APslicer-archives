@@ -15,37 +15,52 @@
         "250"
     ],
     "nozzle_temperature_initial_layer": [
-        "250"
+        "240"
     ],
     "nozzle_temperature_range_low": [
-        "235"
+        "240"
     ],
     "nozzle_temperature_range_high": [
-        "265"
+        "280"
     ],
-    "filament_density": [
-        "1.25"
-    ],
-    "default_filament_colour": [
-        "#FFFFFF"
-    ],
-    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
     "hot_plate_temp": [
-        "70"
+        "80"
     ],
     "hot_plate_temp_initial_layer": [
-        "70"
+        "80"
     ],
     "textured_plate_temp": [
-        "70"
+        "80"
     ],
     "textured_plate_temp_initial_layer": [
-        "70"
+        "80"
     ],
     "eng_plate_temp": [
-        "70"
+        "80"
     ],
     "eng_plate_temp_initial_layer": [
-        "70"
-    ]
+        "80"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "filament_cost": [
+        "30"
+    ],
+    "filament_flow_ratio": [
+        "0.95"
+    ],
+    "filament_max_volumetric_speed": [
+        "16"
+    ],
+    "fan_min_speed": [
+        "10"
+    ],
+    "fan_max_speed": [
+        "40"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "description": "APslicer - réglages repris de OrcaSlicer (fabricants)."
 }

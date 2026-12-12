@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Bambu Lab TPU-85A @System",
-    "inherits": "Bambu Lab TPU-85A @base",
-    "from": "system",
-    "setting_id": "Wbi1flidl1tI8pQ2",
-    "instantiation": "true",
-    "compatible_printers": []
-}

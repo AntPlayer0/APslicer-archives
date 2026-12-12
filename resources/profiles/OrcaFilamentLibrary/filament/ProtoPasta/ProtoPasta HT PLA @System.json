@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "ProtoPasta HT PLA @System",
+    "inherits": "ProtoPasta HT PLA @base",
+    "from": "system",
+    "setting_id": "E56FAeGoAirjDn4k",
+    "instantiation": "true",
+    "compatible_printers": []
+}

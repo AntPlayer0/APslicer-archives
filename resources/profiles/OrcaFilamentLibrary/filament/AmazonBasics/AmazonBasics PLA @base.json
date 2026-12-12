@@ -12,40 +12,58 @@
         "PLA"
     ],
     "nozzle_temperature": [
-        "220"
+        "210"
     ],
     "nozzle_temperature_initial_layer": [
-        "220"
+        "215"
     ],
     "nozzle_temperature_range_low": [
-        "205"
+        "195"
     ],
     "nozzle_temperature_range_high": [
-        "235"
+        "230"
     ],
-    "filament_density": [
-        "1.25"
-    ],
-    "default_filament_colour": [
-        "#50C2EF"
-    ],
-    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
     "hot_plate_temp": [
-        "55"
+        "60"
     ],
     "hot_plate_temp_initial_layer": [
-        "55"
+        "60"
     ],
     "textured_plate_temp": [
-        "55"
+        "60"
     ],
     "textured_plate_temp_initial_layer": [
-        "55"
+        "60"
     ],
     "eng_plate_temp": [
-        "55"
+        "60"
     ],
     "eng_plate_temp_initial_layer": [
-        "55"
-    ]
+        "60"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "filament_cost": [
+        "25.4"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "15"
+    ],
+    "fan_min_speed": [
+        "100"
+    ],
+    "fan_max_speed": [
+        "100"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "default_filament_colour": [
+        "#FF8000"
+    ],
+    "description": "APslicer - réglages repris de PrusaSlicer."
 }

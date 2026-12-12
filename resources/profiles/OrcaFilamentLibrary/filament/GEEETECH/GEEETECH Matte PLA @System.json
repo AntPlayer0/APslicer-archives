@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "GEEETECH Matte PLA @System",
-    "inherits": "GEEETECH Matte PLA @base",
-    "from": "system",
-    "setting_id": "rrYw37brzsoRYxGD",
-    "instantiation": "true",
-    "compatible_printers": []
-}

@@ -1,59 +1,59 @@
 {
-	"type": "machine",
-	"name": "Prusa i3 Mk2 Klipper 0.4 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "kTn2liM6YSmHT9Wz",
-	"instantiation": "true",
-	"machine_max_speed_z": [
-		"12",
-		"12",
-		"12",
-		"12",
-		"12",
-		"12"
-	],
-	"machine_max_speed_e": [
-		"120",
-		"120",
-		"120",
-		"120",
-		"120",
-		"120"
-	],
-	"printer_model": "Prusa i3 Mk2 Klipper",
-	"printer_variant": "0.4",
-	"nozzle_diameter": [
-		"0.4"
-	],
-	"printable_area": [
-		"0x0",
-		"250x0",
-		"250x210",
-		"0x210"
-	],
-	"printable_height": "200",
-	"gcode_flavor": "klipper",
-	"machine_start_gcode": "; Démarrage Klipper (APslicer) : marche sans macro. Si tu as une macro PRINT_START, mets-la ici à la place.\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nM104 S150\nG28\n; BED_MESH_CALIBRATE ; enlève le « ; » au début pour palper le plateau à chaque impression\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z2.0 F3000\nG1 X5 Y20 Z0.3 F5000\nG1 X5 Y100 E10 F1500 ; ligne de purge\nG1 X5.4 Y100 F5000\nG1 X5.4 Y20 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
-	"machine_end_gcode": "; Fin Klipper (APslicer). Si tu as une macro PRINT_END, mets-la ici à la place.\nG91\nG1 E-2 F2700\nG1 Z10 F3000\nG90\nM104 S0\nM140 S0\nM106 S0\nM84",
-	"use_relative_e_distances": "1",
-	"printer_structure": "corexy",
-	"max_layer_height": [
-		"0.3"
-	],
-	"min_layer_height": [
-		"0.08"
-	],
-	"printer_notes": "APslicer - source : Cura + Klipper. Confiance : une seule source (slicer reconnu). G-code d origine. Variante Klipper. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"0.8",
-		"0.8",
-		"0.8"
-	],
-	"retraction_speed": [
-		"35",
-		"35",
-		"35"
-	],
-	"default_print_profile": "0.20mm Standard Rapide @APslicer"
+    "type": "machine",
+    "name": "Prusa i3 Mk2 Klipper 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "kTn2liM6YSmHT9Wz",
+    "instantiation": "true",
+    "machine_max_speed_z": [
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12"
+    ],
+    "machine_max_speed_e": [
+        "120",
+        "120",
+        "120",
+        "120",
+        "120",
+        "120"
+    ],
+    "printer_model": "Prusa i3 Mk2 Klipper",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "250x0",
+        "250x210",
+        "0x210"
+    ],
+    "printable_height": "200",
+    "gcode_flavor": "klipper",
+    "machine_start_gcode": "; Démarrage Klipper (APslicer) : marche sans macro. Si tu as une macro PRINT_START, mets-la ici à la place.\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nM104 S150\nG28\n; BED_MESH_CALIBRATE ; enlève le « ; » au début pour palper le plateau à chaque impression\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z2.0 F3000\nG1 X5 Y20 Z0.3 F5000\nG1 X5 Y100 E10 F1500 ; ligne de purge\nG1 X5.4 Y100 F5000\nG1 X5.4 Y20 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
+    "machine_end_gcode": "; Fin Klipper (APslicer). Si tu as une macro PRINT_END, mets-la ici à la place.\nG91\nG1 E-2 F2700\nG1 Z10 F3000\nG90\nM104 S0\nM140 S0\nM106 S0\nM84",
+    "use_relative_e_distances": "1",
+    "printer_structure": "corexy",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura + Klipper. Confiance : une seule source (slicer reconnu). G-code d origine. Variante Klipper. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "0.8",
+        "0.8",
+        "0.8"
+    ],
+    "retraction_speed": [
+        "35",
+        "35",
+        "35"
+    ],
+    "default_print_profile": "0.20mm Standard Rapide @APslicer"
 }

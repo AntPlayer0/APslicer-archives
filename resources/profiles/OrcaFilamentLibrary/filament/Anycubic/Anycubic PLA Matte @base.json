@@ -24,22 +24,22 @@
         "230"
     ],
     "hot_plate_temp": [
-        "65"
+        "60"
     ],
     "hot_plate_temp_initial_layer": [
-        "65"
+        "60"
     ],
     "textured_plate_temp": [
-        "65"
+        "60"
     ],
     "textured_plate_temp_initial_layer": [
-        "65"
+        "60"
     ],
     "eng_plate_temp": [
-        "65"
+        "60"
     ],
     "eng_plate_temp_initial_layer": [
-        "65"
+        "60"
     ],
     "filament_density": [
         "1.24"
@@ -48,10 +48,10 @@
         "20"
     ],
     "filament_flow_ratio": [
-        "0.98"
+        "0.96"
     ],
     "filament_max_volumetric_speed": [
-        "9"
+        "12"
     ],
     "fan_min_speed": [
         "80"

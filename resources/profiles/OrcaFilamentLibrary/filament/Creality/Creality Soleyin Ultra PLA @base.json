@@ -21,25 +21,25 @@
         "190"
     ],
     "nozzle_temperature_range_high": [
-        "240"
+        "230"
     ],
     "hot_plate_temp": [
-        "50"
+        "60"
     ],
     "hot_plate_temp_initial_layer": [
-        "50"
+        "60"
     ],
     "textured_plate_temp": [
-        "50"
+        "60"
     ],
     "textured_plate_temp_initial_layer": [
-        "50"
+        "60"
     ],
     "eng_plate_temp": [
-        "50"
+        "60"
     ],
     "eng_plate_temp_initial_layer": [
-        "50"
+        "60"
     ],
     "filament_density": [
         "1.25"
@@ -51,7 +51,7 @@
         "0.97"
     ],
     "filament_max_volumetric_speed": [
-        "16"
+        "18"
     ],
     "fan_min_speed": [
         "100"

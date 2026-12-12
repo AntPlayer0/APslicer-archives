@@ -1,9 +1,0 @@
-{
-    "type": "filament",
-    "name": "Extrudr DuraPro - ASA @System",
-    "inherits": "Extrudr DuraPro - ASA @base",
-    "from": "system",
-    "setting_id": "ASUdcNQ0g0Kd38fb",
-    "instantiation": "true",
-    "compatible_printers": []
-}

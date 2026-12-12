@@ -1,51 +1,66 @@
 {
     "type": "filament",
-    "name": "GEEETECH PLA @base",
+    "name": "ProtoPasta HT PLA @base",
     "inherits": "fdm_filament_pla",
     "from": "system",
-    "filament_id": "OFL27ybp",
+    "filament_id": "OFgyGeCi",
     "instantiation": "false",
     "filament_vendor": [
-        "GEEETECH"
+        "ProtoPasta"
     ],
     "filament_type": [
         "PLA"
     ],
     "nozzle_temperature": [
-        "205"
+        "250"
     ],
     "nozzle_temperature_initial_layer": [
-        "205"
+        "200"
     ],
     "nozzle_temperature_range_low": [
-        "190"
+        "185"
     ],
     "nozzle_temperature_range_high": [
-        "220"
+        "265"
     ],
-    "filament_density": [
-        "1.24"
-    ],
-    "default_filament_colour": [
-        "#813F92"
-    ],
-    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
     "hot_plate_temp": [
-        "60"
+        "70"
     ],
     "hot_plate_temp_initial_layer": [
         "60"
     ],
     "textured_plate_temp": [
-        "60"
+        "70"
     ],
     "textured_plate_temp_initial_layer": [
         "60"
     ],
     "eng_plate_temp": [
-        "60"
+        "70"
     ],
     "eng_plate_temp_initial_layer": [
         "60"
-    ]
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "filament_cost": [
+        "20"
+    ],
+    "filament_flow_ratio": [
+        "0.94"
+    ],
+    "fan_min_speed": [
+        "40"
+    ],
+    "fan_max_speed": [
+        "80"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "default_filament_colour": [
+        "#FF3232"
+    ],
+    "description": "APslicer - réglages repris de PrusaSlicer."
 }

@@ -1,11 +1,11 @@
 {
     "type": "machine",
-    "name": "Tronxy X5SAX5STPro2E 400mm Klipper 0.4 nozzle",
+    "name": "Tronxy X5SAX5STPro2ED01 Plus Klipper 0.4 nozzle",
     "inherits": "fdm_apslicer_common",
     "from": "system",
-    "setting_id": "eCpyl7B1rmH1fkZt",
+    "setting_id": "47L4lbKJU5mr16IF",
     "instantiation": "true",
-    "printer_model": "Tronxy X5SAX5STPro2E 400mm Klipper",
+    "printer_model": "Tronxy X5SAX5STPro2ED01 Plus Klipper",
     "printer_variant": "0.4",
     "nozzle_diameter": [
         "0.4"
