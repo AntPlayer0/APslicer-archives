@@ -6,6 +6,7 @@
 //  - une imprimante du catalogue est enlevée de ta liste (on peut la remettre avec « Ajouter ou enlever
 //    des imprimantes »), après confirmation ;
 //  - s'il ne reste plus qu'elle, APslicer ouvre la liste des imprimantes pour en choisir une autre d'abord.
+#include "GUI.hpp"
 #include "GUI_App.hpp"
 #include "MsgDialog.hpp"
 #include "Tab.hpp"
