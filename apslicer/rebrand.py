@@ -144,6 +144,12 @@ for f in glob.glob(os.path.join(ROOT, 'tools/mcp/**/*.py'), recursive=True):
     if n != t:
         open(f, 'w', encoding='utf-8').write(n); changes.append(os.path.relpath(f, ROOT))
 
+# 3k) Aide > Dépannage : les problèmes arrivent chez APslicer, pas chez OrcaSlicer
+patch('src/slic3r/GUI/TroubleshootDialog.cpp', [
+    ('"https://github.com/OrcaSlicer/OrcaSlicer/issues/new?template=bug_report.yml"',
+     '"https://github.com/AntPlayer0/APslicer/issues/new?labels=probleme"'),
+    ('url += "&version="     + encodeStr(wxString(SoftFever_VERSION));', 'url += "&version="     + encodeStr(wxString(ANTSLICER_VERSION));')], required=False)
+
 # 3j) Microsoft Store (MSIX) : identité réservée par AntPlayer, nom et logos APslicer
 MSIX_ID = ('AntPlayer.APslicer', 'CN=694C77E6-828D-4C0E-9E60-E9EDAD7EB054', 'AntPlayer')
 patch('.github/workflows/build_orca.yml', [
