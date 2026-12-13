@@ -1339,7 +1339,6 @@ void MainFrame::update_layout()
             action->SetStyle(ButtonStyle::Confirm, ButtonType::Choice);
             auto* menu    = new Button(bas, wxString::FromUTF8("\xE2\x96\xBE")); // ▾
             menu->SetStyle(ButtonStyle::Confirm, ButtonType::Choice);
-            menu->SetMinSize(wxSize(FromDIP(36), -1));
             menu->SetToolTip(_L("More options"));
             sz->AddStretchSpacer();
             sz->Add(action, 0, wxALIGN_CENTER_VERTICAL | wxTOP | wxBOTTOM, FromDIP(6));
