@@ -25,7 +25,7 @@
 	"top_surface_line_width": "90%",
 	"sparse_infill_line_width": "125%",
 	"internal_solid_infill_line_width": "125%",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"initial_layer_speed": "60",
 	"initial_layer_infill_speed": "75",
 	"outer_wall_speed": "140",

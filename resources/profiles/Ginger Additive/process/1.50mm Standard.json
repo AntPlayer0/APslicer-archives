@@ -41,7 +41,7 @@
 	"overhang_reverse_threshold": "0%",
 	"print_settings_id": "1.50mm Standard",
 	"role_based_wipe_speed": "1",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"skirt_distance": "10",
 	"sparse_infill_density": "10%",
 	"sparse_infill_line_width": "3.2",

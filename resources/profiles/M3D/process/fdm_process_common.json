@@ -3,6 +3,7 @@
 	"name": "fdm_process_common",
 	"from": "system",
 	"instantiation": "false",
+	"seam_position": "nearest",
 	"brim_type": "no_brim",
 	"enable_overhang_speed": "0",
 	"enable_prime_tower": "1",

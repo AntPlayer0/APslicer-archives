@@ -4,6 +4,7 @@
 	"from": "system",
 	"setting_id": "Fqyv4se6T1PKBpXJ",
 	"instantiation": "true",
+	"seam_position": "nearest",
 	"compatible_printers": [
 		"Snapmaker Artisan (0.2 nozzle)"
 	],

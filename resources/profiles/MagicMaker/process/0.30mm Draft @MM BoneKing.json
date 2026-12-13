@@ -43,7 +43,7 @@
 	"overhang_4_4_speed": "10",
 	"inner_wall_line_width": "0.45",
 	"raft_layers": "0",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"skirt_height": "1",
 	"minimum_sparse_infill_area": "10",
 	"internal_solid_infill_line_width": "0",

@@ -62,7 +62,7 @@
 	"reduce_infill_retraction": "1",
 	"resolution": "0.012",
 	"scarf_angle_threshold": "155",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"skirt_distance": "2",
 	"skirt_height": "1",
 	"skirt_loops": "0",

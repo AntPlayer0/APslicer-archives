@@ -54,7 +54,7 @@
 	"inner_wall_speed": "150",
 	"wall_loops": "2",
 	"raft_layers": "0",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"seam_slope_conditional": "0",
 	"seam_slope_inner_walls": "0",
 	"seam_slope_entire_loop": "0",

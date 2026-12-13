@@ -29,7 +29,7 @@
 	"outer_wall_speed": "42",
 	"prime_tower_width": "60",
 	"resolution": "0.01",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"skirt_distance": "5",
 	"skirt_height": "1",
 	"skirt_loops": "3",

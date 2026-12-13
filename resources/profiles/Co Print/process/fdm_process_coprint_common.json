@@ -45,7 +45,7 @@
 	"inner_wall_speed": "100",
 	"print_settings_id": "",
 	"raft_layers": "0",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"seam_gap": "5%",
 	"skirt_distance": "2",
 	"skirt_height": "1",

@@ -78,7 +78,7 @@
 	"support_line_width": "96%",
 	"wall_loops": "3",
 	"raft_layers": "0",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"skirt_distance": "2",
 	"skirt_height": "3",
 	"min_skirt_length": "4",

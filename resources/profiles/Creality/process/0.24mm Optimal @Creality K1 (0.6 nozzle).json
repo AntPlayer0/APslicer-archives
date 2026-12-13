@@ -57,7 +57,7 @@
 	"wall_loops": "3",
 	"print_settings_id": "",
 	"raft_layers": "0",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"seam_slope_conditional": "1",
 	"seam_slope_inner_walls": "1",
 	"seam_slope_entire_loop": "1",

@@ -151,7 +151,7 @@
 	"scarf_joint_speed": "35",
 	"scarf_overhang_threshold": "40%",
 	"seam_gap": "10%",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"seam_slope_conditional": "1",
 	"seam_slope_entire_loop": "0",
 	"seam_slope_inner_walls": "0",

@@ -3,7 +3,7 @@
 	"name": "fdm_process_common",
 	"from": "system",
 	"instantiation": "false",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"resolution": "0.012",
 	"elefant_foot_compensation": "0.2",
 	"precise_outer_wall": "1",

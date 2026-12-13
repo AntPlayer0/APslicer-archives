@@ -54,7 +54,7 @@
 	"wall_loops": "2",
 	"print_settings_id": "",
 	"raft_layers": "0",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"skirt_distance": "2",
 	"skirt_height": "2",
 	"skirt_loops": "0",

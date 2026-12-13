@@ -3,6 +3,7 @@
 	"name": "fdm_process_common",
 	"from": "system",
 	"instantiation": "false",
+	"seam_position": "nearest",
 	"bottom_shell_layers": "5",
 	"bottom_shell_thickness": "0.75",
 	"fuzzy_skin_point_distance": "0.8",

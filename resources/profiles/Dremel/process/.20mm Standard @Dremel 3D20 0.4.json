@@ -56,7 +56,7 @@
 	"sparse_infill_pattern": "crosshatch",
 	"sparse_infill_line_width": "0.45",
 	"sparse_infill_speed": "60",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"skirt_distance": "2",
 	"skirt_height": "1",
 	"support_line_width": "0.38",

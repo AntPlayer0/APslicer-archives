@@ -13,7 +13,7 @@
 	"sparse_infill_line_width": "0.45",
 	"internal_solid_infill_line_width": "0.42",
 	"support_line_width": "0.42",
-	"seam_position": "aligned",
+	"seam_position": "nearest",
 	"seam_gap": "15%",
 	"role_based_wipe_speed": "1",
 	"wipe_speed": "80%",
