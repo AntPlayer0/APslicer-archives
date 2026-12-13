@@ -40,6 +40,7 @@
     aide: "Below: your printer's page (status, temperatures, current print).", recharger: "Refresh", nav: "Open in the browser"
   };
   var ip = new URLSearchParams(location.search).get("ip") || "";
+  var locale = new URLSearchParams(location.search).get("local") || "";
   document.getElementById("titre").textContent = T.titre + (ip ? " (" + ip + ")" : "");
   document.getElementById("aide").textContent = T.aide;
   document.getElementById("recharger").textContent = T.recharger;
@@ -77,7 +78,8 @@
     });
     var rep = await fetch("http://" + ip + ":8000/call/webrtc_local", {
       method: "POST", headers: { "Content-Type": "plain/text" },
-      body: btoa(JSON.stringify({ type: "offer", sdp: pc.localDescription.sdp }))
+      // l'imprimante ne sait pas lire les adresses « xxxx.local » du navigateur : on met la vraie adresse
+      body: btoa(JSON.stringify({ type: "offer", sdp: locale ? pc.localDescription.sdp.replace(/[0-9a-f-]+\.local/g, locale) : pc.localDescription.sdp }))
     });
     var reponse = JSON.parse(atob((await rep.text()).trim()));
     await pc.setRemoteDescription({ type: "answer", sdp: reponse.sdp });

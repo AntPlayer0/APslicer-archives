@@ -75,6 +75,7 @@ LIGNE2_BOUTONS = '''        Line ligne2 = m_optgroup->create_single_option_line(
 
 
 def appliquer(patch):
+    appliquer_ip_locale(patch)
     appliquer_camera(patch)
     patch('src/slic3r/GUI/PhysicalPrinterDialog.cpp', [
         (LIGNE2, LIGNE2_BOUTONS),
@@ -92,3 +93,34 @@ def appliquer_camera(patch):
             (re.compile(r'\A(?![\s\S]*#include "APslicerCreality\.hpp")([\s\S]*?#include "' + re.escape(entete) + r'"\n)'),
              lambda m: m.group(1) + '#include "APslicerCreality.hpp"\n'),
         ])
+
+
+IP_LOCALE = '''
+// APslicer : adresse de cet ordinateur vue depuis l'imprimante (caméra WebRTC des Creality K1 / K2). Aucun paquet
+// n'est envoyé : on demande seulement au système quelle carte réseau il utiliserait pour joindre l'imprimante.
+std::string apslicer_ip_locale_vers(const std::string& ip_imprimante)
+{
+    try {
+        boost::asio::io_context      io;
+        boost::asio::ip::udp::socket s(io);
+        s.connect(boost::asio::ip::udp::endpoint(boost::asio::ip::make_address(ip_imprimante), 80));
+        const std::string ip = s.local_endpoint().address().to_string();
+        s.close();
+        return ip;
+    } catch (...) {
+        return {};
+    }
+}
+
+'''
+
+
+def appliquer_ip_locale(patch):
+    patch('src/slic3r/Utils/CrealityPrint.cpp', [
+        (re.compile(r'\A(?![\s\S]*apslicer_ip_locale_vers)([\s\S]*?\nnamespace Slic3r \{\n)'),
+         lambda m: m.group(1) + IP_LOCALE),
+    ])
+    patch('src/slic3r/Utils/CrealityPrint.hpp', [
+        (re.compile(r'\A(?![\s\S]*apslicer_ip_locale_vers)([\s\S]*?\nnamespace Slic3r \{\n)'),
+         lambda m: m.group(1) + '// APslicer : adresse de cet ordinateur vue depuis l imprimante (CrealityPrint.cpp)\nstd::string apslicer_ip_locale_vers(const std::string& ip_imprimante);\n'),
+    ])

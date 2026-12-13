@@ -13,6 +13,8 @@
 #include "libslic3r/PrintConfig.hpp"
 
 namespace Slic3r {
+// APslicer : adresse de cet ordinateur vue depuis l imprimante (CrealityPrint.cpp)
+std::string apslicer_ip_locale_vers(const std::string& ip_imprimante);
 
 class DynamicPrintConfig;
 class Http;

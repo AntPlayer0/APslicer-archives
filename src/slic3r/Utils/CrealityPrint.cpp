@@ -64,6 +64,23 @@ using tcp = boost::asio::ip::tcp;
 
 namespace Slic3r {
 
+// APslicer : adresse de cet ordinateur vue depuis l'imprimante (caméra WebRTC des Creality K1 / K2). Aucun paquet
+// n'est envoyé : on demande seulement au système quelle carte réseau il utiliserait pour joindre l'imprimante.
+std::string apslicer_ip_locale_vers(const std::string& ip_imprimante)
+{
+    try {
+        boost::asio::io_context      io;
+        boost::asio::ip::udp::socket s(io);
+        s.connect(boost::asio::ip::udp::endpoint(boost::asio::ip::make_address(ip_imprimante), 80));
+        const std::string ip = s.local_endpoint().address().to_string();
+        s.close();
+        return ip;
+    } catch (...) {
+        return {};
+    }
+}
+
+
 CrealityPrint::CrealityPrint(DynamicPrintConfig* config) : 
     m_host(config->opt_string("print_host")), 
     m_web_ui(config->opt_string("print_host_webui")),
