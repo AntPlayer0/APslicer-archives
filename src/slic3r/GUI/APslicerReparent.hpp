@@ -8,6 +8,7 @@
 // fichier sont gardés tels quels ; seul le parent change, et seulement quand l'original n'existe pas.
 #include "libslic3r/Preset.hpp"
 #include "libslic3r/PresetBundle.hpp"
+#include "libslic3r/miniz_extension.hpp"
 
 #include <boost/algorithm/string.hpp>
 #include <boost/filesystem.hpp>
@@ -100,6 +101,39 @@ inline int traduire_cles(nlohmann::json& j)
 
 // Pour chaque .json dont le parent n'existe pas : une copie dans `out_dir`, rattachée au préréglage système
 // le plus proche compatible avec l'imprimante choisie. Renvoie la liste des fichiers à importer.
+// Un ZIP qui n'est pas un paquet APslicer/Orca (sans bundle_structure.json), par exemple un export de
+// Creality Print ou de Bambu Studio : ses réglages .json sont sortis du ZIP pour être rattachés comme les autres.
+inline std::vector<std::string> deplier_zips(const std::vector<std::string>& files, const std::string& out_dir)
+{
+    std::vector<std::string> out;
+    int                      n = 0;
+    for (const std::string& f : files) {
+        if (!boost::iends_with(f, ".zip")) { out.push_back(f); continue; }
+        mz_zip_archive zip;
+        mz_zip_zero_struct(&zip);
+        if (!open_zip_reader(&zip, f)) { out.push_back(f); continue; }
+        std::vector<std::string> extraits;
+        bool                     paquet = false;
+        const mz_uint            nb     = mz_zip_reader_get_num_files(&zip);
+        for (mz_uint i = 0; i < nb && !paquet; ++i) {
+            mz_zip_archive_file_stat st;
+            if (!mz_zip_reader_file_stat(&zip, i, &st) || st.m_is_directory) continue;
+            std::string nom = st.m_filename;
+            if (boost::iends_with(nom, "bundle_structure.json")) { paquet = true; break; }
+            if (!boost::iends_with(nom, ".json")) continue;
+            nom = nom.substr(nom.find_last_of("/\\") + 1);
+            boost::system::error_code ec;
+            boost::filesystem::create_directories(out_dir, ec);
+            const std::string dest = (boost::filesystem::path(out_dir) / ("zip" + std::to_string(n++) + "_" + nom)).string();
+            if (mz_zip_reader_extract_to_file(&zip, i, dest.c_str(), 0)) extraits.push_back(dest);
+        }
+        close_zip_reader(&zip);
+        if (paquet || extraits.empty()) out.push_back(f);
+        else out.insert(out.end(), extraits.begin(), extraits.end());
+    }
+    return out;
+}
+
 inline std::vector<std::string> rattacher_parents(const std::vector<std::string>& files, const std::string& out_dir, PresetBundle& pb,
                                                   int& rattaches)
 {

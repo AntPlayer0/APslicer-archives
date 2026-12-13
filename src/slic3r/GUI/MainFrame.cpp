@@ -4366,6 +4366,7 @@ void MainFrame::load_config_file()
                                                  foreign.converted, foreign.skipped), _L("Import from another slicer"), wxOK).ShowModal();
     }
     int apslicer_rattaches = 0; // APslicer : réglages d un autre slicer dont le parent n existe pas ici
+    cfiles = apimport::deplier_zips(cfiles, (boost::filesystem::path(data_dir()) / "apslicer_import").string()); // APslicer : ZIP d un autre slicer
     cfiles = apimport::rattacher_parents(cfiles, (boost::filesystem::path(data_dir()) / "apslicer_import").string(), *wxGetApp().preset_bundle, apslicer_rattaches);
     cfiles = import_configs(cfiles, [this](std::string const & name) {
             ConfigsOverwriteConfirmDialog dlg(this, from_u8(name), false);

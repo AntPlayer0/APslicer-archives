@@ -141,3 +141,31 @@ TEST_CASE("settings from Creality Print attach to the closest APslicer preset", 
     }
     CHECK(inconnus == 0);
 }
+
+#include <miniz.h>
+#include <boost/algorithm/string/predicate.hpp>
+
+TEST_CASE("a settings ZIP from another slicer is unfolded into its JSON files", "[APslicer][Import]")
+{
+    namespace fs = boost::filesystem;
+    const fs::path dir = fs::temp_directory_path() / fs::unique_path("apslicer_zip_%%%%%%");
+    fs::create_directories(dir);
+    const std::string zip_path = (dir / "creality_export.zip").string();
+    {
+        mz_zip_archive zip;
+        mz_zip_zero_struct(&zip);
+        REQUIRE(mz_zip_writer_init_file(&zip, zip_path.c_str(), 0));
+        const std::string a = R"({"type":"process","name":"Mon reglage"})";
+        const std::string b = "not a preset";
+        REQUIRE(mz_zip_writer_add_mem(&zip, "process/Mon reglage.json", a.data(), a.size(), MZ_DEFAULT_COMPRESSION));
+        REQUIRE(mz_zip_writer_add_mem(&zip, "readme.txt", b.data(), b.size(), MZ_DEFAULT_COMPRESSION));
+        REQUIRE(mz_zip_writer_finalize_archive(&zip));
+        mz_zip_writer_end(&zip);
+    }
+    const auto out = Slic3r::GUI::apimport::deplier_zips({zip_path, "autre.ini"}, (dir / "out").string());
+    REQUIRE(out.size() == 2);
+    CHECK(boost::algorithm::iends_with(out[0], "Mon reglage.json"));
+    CHECK(fs::exists(out[0]));
+    CHECK(out[1] == "autre.ini");
+    fs::remove_all(dir);
+}

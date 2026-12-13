@@ -377,8 +377,11 @@ def appliquer(patch):
         (re.compile(r'\A(?![\s\S]*#include "APslicerReparent\.hpp")([\s\S]*?#include "MainFrame\.hpp"\n)'), r'\1#include "APslicerReparent.hpp"\n#include "format.hpp"\n'),
         (re.compile(r'\A(?![\s\S]*apimport::rattacher_parents)([\s\S]*?)(    cfiles = import_configs\(cfiles, \[this\]\(std::string const & name\) \{\n)'),
          r'\1    int apslicer_rattaches = 0; // APslicer : réglages d un autre slicer dont le parent n existe pas ici\n'
+         r'    cfiles = apimport::deplier_zips(cfiles, (boost::filesystem::path(data_dir()) / "apslicer_import").string()); // APslicer : ZIP d un autre slicer\n'
          r'    cfiles = apimport::rattacher_parents(cfiles, (boost::filesystem::path(data_dir()) / "apslicer_import").string(), *wxGetApp().preset_bundle, apslicer_rattaches);\n'
          r'\2'),
+        (re.compile(r'(?<!ZIP d un autre slicer)\n(    cfiles = apimport::rattacher_parents\(cfiles)'),
+         r'\n    cfiles = apimport::deplier_zips(cfiles, (boost::filesystem::path(data_dir()) / "apslicer_import").string()); // APslicer : ZIP d un autre slicer\n\1'),
         (re.compile(r'(    if\(cfiles\.empty\(\)\)\n        msg \+= _L\("\\nHint: Make sure you have added the corresponding printer before importing the configs\."\);\n)(?!    if \(apslicer_rattaches)'),
          r'\1    if (apslicer_rattaches > 0) // APslicer\n'
          r'        msg += "\\n" + format_wxstr(_L_PLURAL("%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept.",\n'
