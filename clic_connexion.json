@@ -1,0 +1,41 @@
+{
+  "dialogs": [
+    {
+      "buttons": [
+        {
+          "id": -3079,
+          "label": "Browse ..."
+        },
+        {
+          "enabled": false,
+          "id": -3080,
+          "label": "Test"
+        },
+        {
+          "id": -3086,
+          "label": "Browse ..."
+        },
+        {
+          "id": -3087,
+          "label": "Test"
+        },
+        {
+          "id": -3111,
+          "label": "Browse ..."
+        },
+        {
+          "id": 5100,
+          "label": "OK"
+        }
+      ],
+      "class": "Slic3r::GUI::PhysicalPrinterDialog",
+      "message": "Save Machine as\n[MyKlipper 0.4 nozzle - Copy]\nPrint Host upload\nHost Type: | [Octo/Klipper \u25be]\nWi-Fi IP address: | []\nCable (RJ45) IP address: | []\nDevice UI: | []\nAPI Key / Password: | []\nHTTPS CA File: | []\nHTTPS CA file is optional. It is only needed if you use HTTPS with a self-signed certificate.",
+      "native": false,
+      "title": "Physical Printer"
+    }
+  ],
+  "job": "j12",
+  "note": "The call is waiting on a dialog and continues after it closes; do not retry it. Answer the dialog (`widget_list`, `dialog_answer`), then `app_wait {for:\"job\", job:\"j12\"}`. Next time, give the dialog's answer as an argument where the schema has one, so the call doesn't ask.",
+  "status": "blocked_by_dialog",
+  "tool": "widget_click"
+}

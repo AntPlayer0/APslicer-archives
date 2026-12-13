@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "height": 950,
+      "kind": "main",
+      "modal": false,
+      "ref": "w486",
+      "resizable": true,
+      "state": "normal",
+      "title": "*3DBenchy - APslicer",
+      "web": false,
+      "width": 1600,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "height": 660,
+      "kind": "dialog",
+      "modal": true,
+      "ref": "w487",
+      "resizable": true,
+      "state": "normal",
+      "title": "Setup Wizard",
+      "web": true,
+      "width": 820,
+      "x": 390,
+      "y": 170
+    }
+  ],
+  "offset": 0,
+  "total": 2
+}

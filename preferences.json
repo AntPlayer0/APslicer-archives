@@ -1,0 +1,1158 @@
+{
+  "items": [
+    {
+      "key": "language",
+      "kind": "choice",
+      "label": "Language",
+      "refused": "language: changing the language restarts OrcaSlicer.",
+      "section": "Settings",
+      "tab": "general",
+      "value": "en_US"
+    },
+    {
+      "choices": [
+        {
+          "label": "Metric (mm, g)",
+          "value": "0"
+        },
+        {
+          "label": "Imperial (in, oz)",
+          "value": "1"
+        }
+      ],
+      "key": "use_inches",
+      "kind": "choice",
+      "label": "Units",
+      "section": "Settings",
+      "tab": "general",
+      "value": "0"
+    },
+    {
+      "choices": [
+        {
+          "label": "Home",
+          "value": "0"
+        },
+        {
+          "label": "Prepare",
+          "value": "1"
+        }
+      ],
+      "key": "default_page",
+      "kind": "choice",
+      "label": "Default page",
+      "section": "Settings",
+      "tab": "general",
+      "value": "0"
+    },
+    {
+      "key": "single_instance",
+      "kind": "checkbox",
+      "label": "Allow only one OrcaSlicer instance",
+      "section": "Settings",
+      "tab": "general",
+      "value": false
+    },
+    {
+      "key": "show_splash_screen",
+      "kind": "checkbox",
+      "label": "Show splash screen",
+      "section": "Settings",
+      "tab": "general",
+      "value": true
+    },
+    {
+      "key": "window_buttons_on_left",
+      "kind": "checkbox",
+      "label": "Use window buttons on left side",
+      "restart_needed": true,
+      "section": "Settings",
+      "tab": "general",
+      "value": false
+    },
+    {
+      "key": "prefer_discrete_gpu",
+      "kind": "checkbox",
+      "label": "Render on the discrete GPU",
+      "restart_needed": true,
+      "section": "Settings",
+      "tab": "general",
+      "value": false
+    },
+    {
+      "choices": [
+        {
+          "label": "Ask each time",
+          "value": "ask"
+        },
+        {
+          "label": "Keep the parts at their height",
+          "value": "keep"
+        },
+        {
+          "label": "Drop the parts on the plate",
+          "value": "drop"
+        }
+      ],
+      "key": "apslicer_split_floating",
+      "kind": "choice",
+      "label": "Split an object with floating parts",
+      "section": "Features",
+      "stored": false,
+      "tab": "general",
+      "value": "ask"
+    },
+    {
+      "key": "apslicer_show_plate_name",
+      "kind": "checkbox",
+      "label": "Show the plate name",
+      "section": "Features",
+      "stored": false,
+      "tab": "general",
+      "value": false
+    },
+    {
+      "key": "enable_multi_machine",
+      "kind": "checkbox",
+      "label": "Multi device management",
+      "restart_needed": true,
+      "section": "Features",
+      "tab": "general",
+      "value": false
+    },
+    {
+      "key": "enable_cad_feature",
+      "kind": "checkbox",
+      "label": "CAD feature (experimental)",
+      "restart_needed": true,
+      "section": "Features",
+      "tab": "general",
+      "value": false
+    },
+    {
+      "key": "mcp_enabled",
+      "kind": "checkbox",
+      "label": "MCP server",
+      "refused": "mcp_enabled: turning the MCP server off ends the connection of the agents that use it.",
+      "section": "AI features",
+      "stored": false,
+      "tab": "general",
+      "value": true
+    },
+    {
+      "key": "mcp_port",
+      "kind": "number",
+      "label": "Server port",
+      "max": 65535,
+      "min": 1024,
+      "refused": "mcp_port: changing the port moves the MCP server the agents connect to.",
+      "section": "AI features",
+      "tab": "general",
+      "value": 13619
+    },
+    {
+      "choices": [
+        {
+          "label": "Load All",
+          "value": "load_all"
+        },
+        {
+          "label": "Ask When Relevant",
+          "value": "ask_when_relevant"
+        },
+        {
+          "label": "Always Ask",
+          "value": "always_ask"
+        },
+        {
+          "label": "Load Geometry Only",
+          "value": "load_geometry_only"
+        }
+      ],
+      "key": "project_load_behaviour",
+      "kind": "choice",
+      "label": "Load behavior",
+      "section": "Project",
+      "tab": "files",
+      "value": "ask_when_relevant"
+    },
+    {
+      "key": "backup_switch",
+      "kind": "checkbox",
+      "label": "Auto backup",
+      "section": "Project",
+      "tab": "files",
+      "value": true
+    },
+    {
+      "key": "backup_interval",
+      "kind": "number",
+      "label": "Auto backup",
+      "min": 0,
+      "section": "Project",
+      "tab": "files",
+      "value": 10
+    },
+    {
+      "key": "export_sources_full_pathnames",
+      "kind": "checkbox",
+      "label": "Store full source file paths in projects",
+      "section": "Project",
+      "tab": "files",
+      "value": false
+    },
+    {
+      "key": "max_recent_count",
+      "kind": "number",
+      "label": "Maximum recent files",
+      "min": 0,
+      "section": "Recent files",
+      "tab": "files",
+      "value": 18
+    },
+    {
+      "key": "recent_models",
+      "kind": "checkbox",
+      "label": "Add STL/STEP files to recent files list",
+      "section": "Recent files",
+      "tab": "files",
+      "value": false
+    },
+    {
+      "key": "download_path",
+      "kind": "text",
+      "label": "Downloads folder",
+      "section": "Folder paths",
+      "tab": "files",
+      "value": "/home/runner"
+    },
+    {
+      "key": "import_names_cleanup_show_dialog",
+      "kind": "checkbox",
+      "label": "Ask how to handle unsupported characters in imported names",
+      "section": "File import",
+      "tab": "files",
+      "value": true
+    },
+    {
+      "key": "import_names_3mf_show_dialog",
+      "kind": "checkbox",
+      "label": "Show options when importing",
+      "section": "3MF import",
+      "tab": "files",
+      "value": true
+    },
+    {
+      "key": "import_names_3mf_keep",
+      "kind": "checkbox",
+      "label": "Keep original names",
+      "section": "3MF import",
+      "tab": "files",
+      "value": true
+    },
+    {
+      "key": "no_warn_when_modified_gcodes",
+      "kind": "checkbox",
+      "label": "Don't warn when loading 3MF with modified G-code",
+      "section": "3MF import",
+      "stored": false,
+      "tab": "files",
+      "value": false
+    },
+    {
+      "key": "enable_step_mesh_setting",
+      "kind": "checkbox",
+      "label": "Show options when importing",
+      "section": "STEP import",
+      "tab": "files",
+      "value": true
+    },
+    {
+      "key": "linear_deflection",
+      "kind": "number",
+      "label": "Linear deflection",
+      "max": 0.1,
+      "min": 0.001,
+      "section": "STEP import",
+      "tab": "files",
+      "value": 0.003
+    },
+    {
+      "key": "angle_deflection",
+      "kind": "number",
+      "label": "Angle deflection",
+      "max": 1.0,
+      "min": 0.01,
+      "section": "STEP import",
+      "tab": "files",
+      "value": 0.5
+    },
+    {
+      "key": "is_split_compound",
+      "kind": "checkbox",
+      "label": "Split into multiple objects",
+      "section": "STEP import",
+      "tab": "files",
+      "value": true
+    },
+    {
+      "key": "import_names_step_keep",
+      "kind": "checkbox",
+      "label": "Keep original names",
+      "section": "STEP import",
+      "tab": "files",
+      "value": true
+    },
+    {
+      "key": "import_names_amf_show_dialog",
+      "kind": "checkbox",
+      "label": "Show options when importing",
+      "section": "AMF import",
+      "tab": "files",
+      "value": true
+    },
+    {
+      "key": "import_names_amf_keep",
+      "kind": "checkbox",
+      "label": "Keep original names",
+      "section": "AMF import",
+      "tab": "files",
+      "value": true
+    },
+    {
+      "key": "drc_bits",
+      "kind": "number",
+      "label": "Quality level for Draco export",
+      "max": 30,
+      "min": 8,
+      "section": "DRC export",
+      "tab": "files",
+      "value": 0
+    },
+    {
+      "choices": [
+        {
+          "label": "All",
+          "value": "all"
+        },
+        {
+          "label": "Color",
+          "value": "color change"
+        },
+        {
+          "label": "None",
+          "value": "disabled"
+        }
+      ],
+      "key": "auto_calculate_flush",
+      "kind": "choice",
+      "label": "Auto flush after changing...",
+      "section": "Prepare",
+      "tab": "behaviour",
+      "value": "all"
+    },
+    {
+      "key": "auto_arrange",
+      "kind": "checkbox",
+      "label": "Auto arrange plate after cloning",
+      "section": "Prepare",
+      "tab": "behaviour",
+      "value": true
+    },
+    {
+      "key": "auto_slice_after_change",
+      "kind": "checkbox",
+      "label": "Auto slice after changes",
+      "section": "Prepare",
+      "tab": "behaviour",
+      "value": false
+    },
+    {
+      "key": "auto_slice_change_delay_seconds",
+      "kind": "number",
+      "label": "Auto slice after changes",
+      "min": 0,
+      "section": "Prepare",
+      "tab": "behaviour",
+      "value": 1
+    },
+    {
+      "key": "enable_primitive_size_dialog",
+      "kind": "checkbox",
+      "label": "Show options when adding a primitive",
+      "section": "Prepare",
+      "tab": "behaviour",
+      "value": true
+    },
+    {
+      "key": "enable_high_low_temp_mixed_printing",
+      "kind": "checkbox",
+      "label": "Remove mixed temperature restriction",
+      "refused": "enable_high_low_temp_mixed_printing: turning it on asks to confirm a warning first.",
+      "section": "Prepare",
+      "tab": "behaviour",
+      "value": false
+    },
+    {
+      "key": "remember_print_action",
+      "kind": "checkbox",
+      "label": "Remember last print action",
+      "section": "Prepare",
+      "tab": "behaviour",
+      "value": false
+    },
+    {
+      "choices": [
+        {
+          "label": "Automatic",
+          "value": "auto"
+        },
+        {
+          "label": "Last used",
+          "value": "last"
+        },
+        {
+          "label": "Summary",
+          "value": "summary"
+        },
+        {
+          "label": "Line Type",
+          "value": "feature_type"
+        },
+        {
+          "label": "Filament",
+          "value": "color_print"
+        },
+        {
+          "label": "Speed",
+          "value": "speed"
+        },
+        {
+          "label": "Actual Speed",
+          "value": "actual_speed"
+        },
+        {
+          "label": "Acceleration",
+          "value": "acceleration"
+        },
+        {
+          "label": "Jerk",
+          "value": "jerk"
+        },
+        {
+          "label": "Layer Height",
+          "value": "height"
+        },
+        {
+          "label": "Line Width",
+          "value": "width"
+        },
+        {
+          "label": "Flow",
+          "value": "volumetric_flow_rate"
+        },
+        {
+          "label": "Actual Flow",
+          "value": "actual_volumetric_flow_rate"
+        },
+        {
+          "label": "Layer Time",
+          "value": "layer_time_linear"
+        },
+        {
+          "label": "Layer Time (log)",
+          "value": "layer_time_logarithmic"
+        },
+        {
+          "label": "Fan Speed",
+          "value": "fan_speed"
+        },
+        {
+          "label": "Temperature",
+          "value": "temperature"
+        },
+        {
+          "label": "Pressure Advance",
+          "value": "pressure_advance"
+        }
+      ],
+      "key": "preview_default_view_type",
+      "kind": "choice",
+      "label": "Default view type",
+      "section": "Preview",
+      "tab": "behaviour",
+      "value": "auto"
+    },
+    {
+      "choices": [
+        {
+          "label": "Off",
+          "value": "off"
+        },
+        {
+          "label": "Solid model",
+          "value": "solid"
+        },
+        {
+          "label": "Shell only",
+          "value": "shell"
+        }
+      ],
+      "key": "preview_reduced_detail_mode",
+      "kind": "choice",
+      "label": "Simplify preview while dragging",
+      "section": "Preview",
+      "tab": "behaviour",
+      "value": "off"
+    },
+    {
+      "key": "show_preview_slow_render_hint",
+      "kind": "checkbox",
+      "label": "Warn when the preview renders slowly",
+      "section": "Preview",
+      "tab": "behaviour",
+      "value": true
+    },
+    {
+      "key": "preview_dim_previous_layers",
+      "kind": "checkbox",
+      "label": "Dim lower layers",
+      "section": "Preview",
+      "tab": "behaviour",
+      "value": false
+    },
+    {
+      "key": "preview_dim_previous_layers_brightness",
+      "kind": "number",
+      "label": "Dimmed layer brightness",
+      "max": 99,
+      "min": 0,
+      "section": "Preview",
+      "tab": "behaviour",
+      "value": 40
+    },
+    {
+      "key": "remember_printer_config",
+      "kind": "checkbox",
+      "label": "Remember printer configuration",
+      "section": "Preset",
+      "tab": "behaviour",
+      "value": true
+    },
+    {
+      "choices": [
+        {
+          "label": "All",
+          "value": "0"
+        },
+        {
+          "label": "None",
+          "value": "1"
+        },
+        {
+          "label": "By type",
+          "value": "2"
+        },
+        {
+          "label": "By vendor",
+          "value": "3"
+        }
+      ],
+      "key": "group_filament_presets",
+      "kind": "choice",
+      "label": "Group user filament presets",
+      "section": "Preset",
+      "tab": "behaviour",
+      "value": "1"
+    },
+    {
+      "key": "filaments_area_preferred_count",
+      "kind": "number",
+      "label": "Optimize filaments area height for...",
+      "max": 99,
+      "min": 8,
+      "section": "Preset",
+      "tab": "behaviour",
+      "value": 10
+    },
+    {
+      "key": "show_shared_profiles_notification",
+      "kind": "checkbox",
+      "label": "Show shared profiles notification",
+      "section": "Preset",
+      "tab": "behaviour",
+      "value": true
+    },
+    {
+      "key": "plugin_pages_visible_count",
+      "kind": "number",
+      "label": "Visible plugin pages",
+      "max": 10,
+      "min": 1,
+      "section": "Plugins",
+      "tab": "behaviour",
+      "value": 5
+    },
+    {
+      "key": "enable_speed_dial",
+      "kind": "checkbox",
+      "label": "Open the Speed Dial from the keyboard",
+      "section": "Speed dial",
+      "tab": "behaviour",
+      "value": true
+    },
+    {
+      "key": "speed_dial_recent_count",
+      "kind": "number",
+      "label": "Recent actions",
+      "max": 10,
+      "min": 0,
+      "section": "Speed dial",
+      "tab": "behaviour",
+      "value": 5
+    },
+    {
+      "choices": [
+        {
+          "label": "Default",
+          "value": "0"
+        },
+        {
+          "label": "Touchpad",
+          "value": "1"
+        }
+      ],
+      "key": "camera_navigation_style",
+      "kind": "choice",
+      "label": "Camera style",
+      "section": "Camera",
+      "tab": "control",
+      "value": "0"
+    },
+    {
+      "key": "camera_orbit_mult",
+      "kind": "number",
+      "label": "Orbit speed multiplier",
+      "max": 2.0,
+      "min": 0.05,
+      "section": "Camera",
+      "tab": "control",
+      "value": 1.0
+    },
+    {
+      "key": "zoom_to_mouse",
+      "kind": "checkbox",
+      "label": "Zoom to mouse position",
+      "section": "Camera",
+      "tab": "control",
+      "value": false
+    },
+    {
+      "key": "use_free_camera",
+      "kind": "checkbox",
+      "label": "Use free camera",
+      "section": "Camera",
+      "tab": "control",
+      "value": false
+    },
+    {
+      "key": "reverse_mouse_wheel_zoom",
+      "kind": "checkbox",
+      "label": "Reverse mouse zoom",
+      "section": "Camera",
+      "tab": "control",
+      "value": false
+    },
+    {
+      "choices": [
+        {
+          "label": "None",
+          "value": "0"
+        },
+        {
+          "label": "Pan",
+          "value": "1"
+        },
+        {
+          "label": "Rotate",
+          "value": "2"
+        }
+      ],
+      "key": "left_mouse_drag_action",
+      "kind": "choice",
+      "label": "Left Mouse Drag",
+      "section": "Camera",
+      "tab": "control",
+      "value": "2"
+    },
+    {
+      "choices": [
+        {
+          "label": "None",
+          "value": "0"
+        },
+        {
+          "label": "Pan",
+          "value": "1"
+        },
+        {
+          "label": "Rotate",
+          "value": "2"
+        }
+      ],
+      "key": "middle_mouse_drag_action",
+      "kind": "choice",
+      "label": "Middle Mouse Drag",
+      "section": "Camera",
+      "tab": "control",
+      "value": "1"
+    },
+    {
+      "choices": [
+        {
+          "label": "None",
+          "value": "0"
+        },
+        {
+          "label": "Pan",
+          "value": "1"
+        },
+        {
+          "label": "Rotate",
+          "value": "2"
+        }
+      ],
+      "key": "right_mouse_drag_action",
+      "kind": "choice",
+      "label": "Right Mouse Drag",
+      "section": "Camera",
+      "tab": "control",
+      "value": "1"
+    },
+    {
+      "key": "apslicer_accent",
+      "kind": "text",
+      "label": "Main colour",
+      "section": "Colours",
+      "stored": false,
+      "tab": "graphics",
+      "value": ""
+    },
+    {
+      "key": "apslicer_plate_color",
+      "kind": "text",
+      "label": "Plate colour",
+      "section": "Colours",
+      "stored": false,
+      "tab": "graphics",
+      "value": ""
+    },
+    {
+      "key": "apslicer_text_color",
+      "kind": "text",
+      "label": "Text colour",
+      "section": "Colours",
+      "stored": false,
+      "tab": "graphics",
+      "value": ""
+    },
+    {
+      "key": "apslicer_bg_color",
+      "kind": "text",
+      "label": "Background colour",
+      "section": "Colours",
+      "stored": false,
+      "tab": "graphics",
+      "value": ""
+    },
+    {
+      "key": "apslicer_scene_color",
+      "kind": "text",
+      "label": "Background around the plate",
+      "section": "Colours",
+      "stored": false,
+      "tab": "graphics",
+      "value": ""
+    },
+    {
+      "key": "apslicer_plate_follow_filament",
+      "kind": "checkbox",
+      "label": "Plate takes the colour of the first filament",
+      "section": "Colours",
+      "stored": false,
+      "tab": "graphics",
+      "value": false
+    },
+    {
+      "key": "opengl_phong_smooth_normals",
+      "kind": "checkbox",
+      "label": "Smooth normals",
+      "section": "General",
+      "tab": "graphics",
+      "value": false
+    },
+    {
+      "key": "preview_translucent_filaments",
+      "kind": "checkbox",
+      "label": "Translucent filaments",
+      "section": "General",
+      "tab": "graphics",
+      "value": true
+    },
+    {
+      "key": "opengl_realistic_phong",
+      "kind": "checkbox",
+      "label": "Phong shading",
+      "section": "Realistic View",
+      "tab": "graphics",
+      "value": true
+    },
+    {
+      "key": "opengl_realistic_preview",
+      "kind": "checkbox",
+      "label": "Enable in Preview",
+      "section": "Realistic View",
+      "tab": "graphics",
+      "value": false
+    },
+    {
+      "key": "opengl_phong_ssao",
+      "kind": "checkbox",
+      "label": "SSAO ambient occlusion",
+      "section": "Realistic View",
+      "tab": "graphics",
+      "value": false
+    },
+    {
+      "choices": [
+        {
+          "label": "Off",
+          "value": "off"
+        },
+        {
+          "label": "Static",
+          "value": "static"
+        },
+        {
+          "label": "Orbit",
+          "value": "orbit"
+        }
+      ],
+      "key": "opengl_realistic_shadows",
+      "kind": "choice",
+      "label": "Shadows",
+      "section": "Realistic View",
+      "tab": "graphics",
+      "value": "off"
+    },
+    {
+      "key": "opengl_realistic_gloss",
+      "kind": "checkbox",
+      "label": "Glossy toolpaths",
+      "section": "Realistic View",
+      "tab": "graphics",
+      "value": true
+    },
+    {
+      "key": "opengl_outline_persistent",
+      "kind": "checkbox",
+      "label": "Persistent",
+      "section": "Outline",
+      "tab": "graphics",
+      "value": false
+    },
+    {
+      "choices": [
+        {
+          "label": "Disabled",
+          "value": "0"
+        },
+        {
+          "label": "2x",
+          "value": "2"
+        },
+        {
+          "label": "4x",
+          "value": "4"
+        },
+        {
+          "label": "8x",
+          "value": "8"
+        },
+        {
+          "label": "16x",
+          "value": "16"
+        }
+      ],
+      "key": "opengl_antialiasing_samples",
+      "kind": "choice",
+      "label": "MSAA Multiplier",
+      "restart_needed": true,
+      "section": "Anti-aliasing",
+      "tab": "graphics",
+      "value": "4"
+    },
+    {
+      "key": "opengl_fxaa_enabled",
+      "kind": "checkbox",
+      "label": "FXAA post-processing",
+      "section": "Anti-aliasing",
+      "tab": "graphics",
+      "value": false
+    },
+    {
+      "key": "opengl_fps_cap",
+      "kind": "number",
+      "label": "FPS cap",
+      "max": 240,
+      "min": 0,
+      "section": "FPS",
+      "tab": "graphics",
+      "value": 0
+    },
+    {
+      "key": "opengl_scene_cache",
+      "kind": "checkbox",
+      "label": "Reuse the 3D scene while idle",
+      "section": "FPS",
+      "tab": "graphics",
+      "value": true
+    },
+    {
+      "key": "opengl_skip_identical_frames",
+      "kind": "checkbox",
+      "label": "Skip unchanged frames",
+      "section": "FPS",
+      "tab": "graphics",
+      "value": true
+    },
+    {
+      "key": "opengl_show_fps_overlay",
+      "kind": "checkbox",
+      "label": "Show FPS overlay",
+      "section": "FPS",
+      "tab": "graphics",
+      "value": false
+    },
+    {
+      "key": "opengl_show_render_timings",
+      "kind": "checkbox",
+      "label": "Show render timings",
+      "section": "FPS",
+      "tab": "graphics",
+      "value": false
+    },
+    {
+      "choices": [
+        {
+          "label": "Asia-Pacific",
+          "value": "Asia-Pacific"
+        },
+        {
+          "label": "China",
+          "value": "China"
+        },
+        {
+          "label": "Europe",
+          "value": "Europe"
+        },
+        {
+          "label": "North America",
+          "value": "North America"
+        },
+        {
+          "label": "Others",
+          "value": "Others"
+        }
+      ],
+      "key": "region",
+      "kind": "choice",
+      "label": "Login region",
+      "refused": "region: changing the login region signs out of the cloud account.",
+      "section": "Connection",
+      "stored": false,
+      "tab": "online",
+      "value": ""
+    },
+    {
+      "key": "stealth_mode",
+      "kind": "checkbox",
+      "label": "Stealth mode",
+      "section": "Connection",
+      "tab": "online",
+      "value": true
+    },
+    {
+      "key": "hide_login_side_panel",
+      "kind": "checkbox",
+      "label": "Hide login side panel",
+      "section": "Connection",
+      "tab": "online",
+      "value": true
+    },
+    {
+      "key": "check_stable_update_only",
+      "kind": "checkbox",
+      "label": "Check for stable updates only",
+      "section": "Update & sync",
+      "tab": "online",
+      "value": false
+    },
+    {
+      "key": "sync_user_preset",
+      "kind": "checkbox",
+      "label": "Auto sync user presets (Printer/Filament/Process)",
+      "section": "Update & sync",
+      "tab": "online",
+      "value": false
+    },
+    {
+      "choices": [
+        {
+          "label": "Filament & Color",
+          "value": "0"
+        },
+        {
+          "label": "Color only",
+          "value": "1"
+        }
+      ],
+      "key": "sync_ams_filament_mode",
+      "kind": "choice",
+      "label": "Filament sync mode",
+      "section": "Update & sync",
+      "tab": "online",
+      "value": "0"
+    },
+    {
+      "key": "sync_system_preset",
+      "kind": "checkbox",
+      "label": "Update built-in presets automatically.",
+      "section": "Update & sync",
+      "tab": "online",
+      "value": true
+    },
+    {
+      "key": "use_encrypted_token_file",
+      "kind": "checkbox",
+      "label": "Use encrypted file for token storage",
+      "restart_needed": true,
+      "section": "Update & sync",
+      "tab": "online",
+      "value": true
+    },
+    {
+      "key": "installed_networking",
+      "kind": "checkbox",
+      "label": "Enable Bambu network plug-in",
+      "refused": "installed_networking: enabling the Bambu network plug-in downloads and installs it.",
+      "section": "Bambu network plug-in",
+      "tab": "online",
+      "value": false
+    },
+    {
+      "key": "network_plugin_version",
+      "kind": "choice",
+      "label": "Network plug-in version",
+      "refused": "network_plugin_version: switching the version downloads or reloads the network plug-in.",
+      "section": "Bambu network plug-in",
+      "stored": false,
+      "tab": "online",
+      "value": ""
+    },
+    {
+      "key": "developer_mode",
+      "kind": "checkbox",
+      "label": "Developer mode",
+      "section": "Settings",
+      "tab": "developer",
+      "value": false
+    },
+    {
+      "key": "skip_ams_blacklist_check",
+      "kind": "checkbox",
+      "label": "Skip AMS blacklist check",
+      "section": "Settings",
+      "stored": false,
+      "tab": "developer",
+      "value": false
+    },
+    {
+      "key": "show_unsupported_presets",
+      "kind": "checkbox",
+      "label": "Show unsupported presets",
+      "section": "Settings",
+      "tab": "developer",
+      "value": false
+    },
+    {
+      "key": "export_statistics",
+      "kind": "checkbox",
+      "label": "Export statistics with G-code",
+      "section": "Settings",
+      "stored": false,
+      "tab": "developer",
+      "value": false
+    },
+    {
+      "key": "keep_painting",
+      "kind": "checkbox",
+      "label": "Keep painted feature after mesh change",
+      "section": "Experimental Features",
+      "stored": false,
+      "tab": "developer",
+      "value": false
+    },
+    {
+      "key": "use_printer_agents",
+      "kind": "checkbox",
+      "label": "Use printer agents instead of print hosts",
+      "section": "Experimental Features",
+      "tab": "developer",
+      "value": false
+    },
+    {
+      "key": "allow_abnormal_storage",
+      "kind": "checkbox",
+      "label": "Allow Abnormal Storage",
+      "section": "Storage",
+      "tab": "developer",
+      "value": false
+    },
+    {
+      "choices": [
+        {
+          "label": "fatal",
+          "value": "fatal"
+        },
+        {
+          "label": "error",
+          "value": "error"
+        },
+        {
+          "label": "warning",
+          "value": "warning"
+        },
+        {
+          "label": "info",
+          "value": "info"
+        },
+        {
+          "label": "debug",
+          "value": "debug"
+        },
+        {
+          "label": "trace",
+          "value": "trace"
+        }
+      ],
+      "key": "log_severity_level",
+      "kind": "choice",
+      "label": "Log Level",
+      "section": "Log Level",
+      "tab": "developer",
+      "value": "info"
+    }
+  ],
+  "total": 98
+}

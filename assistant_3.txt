@@ -1,0 +1,318 @@
+{
+  "dialogs": [
+    {
+      "buttons": [],
+      "class": "Slic3r::GUI::GuideFrame",
+      "message": "",
+      "native": false,
+      "title": "Setup Wizard",
+      "web": true
+    }
+  ],
+  "nodes": 302,
+  "omitted": 3411
+}
+[w184] dialog "Setup Wizard" (GuideFrame) @390,170 820x660
+  [w185] webview = "file:///home/runner/work/_temp/squashfs-root/resources/web/guide/21/index.html" (WebViewWebKit) [focused] @0,0 818x635
+    [d186] label "Printer Selection" @0,18 818x28
+    [d187] label "Vendors" @0,68 200x22
+    [d188] button "All brands" (div) @0,90 200x28
+    [d189] button "Custom" (div) @0,118 200x28
+    [d190] button "101Hero" (div) @0,146 200x28
+    [d191] button "3D Cloner" (div) @0,174 200x28
+    [d192] button "3D Dream" (div) @0,202 200x28
+    [d193] button "3D Factory" (div) @0,230 200x28
+    [d194] button "3D Stuffmaker" (div) @0,258 200x28
+    [d195] button "3Dator GmbH" (div) @0,286 200x28
+    [d196] button "3Deometry Innovations" (div) @0,314 200x28
+    [d197] button "3DFabXYZ" (div) @0,342 200x28
+    [d198] button "3DMaker" (div) @0,370 200x28
+    [d199] button "3DMatik" (div) @0,398 200x28
+    [d200] button "3DTech" (div) @0,426 200x28
+    [d201] button "3ntr" (div) @0,454 200x28
+    [d202] button "Abax 3D" (div) @0,482 200x28
+    [d203] button "ADIMLab" (div) @0,510 200x28
+    [d204] button "Afinia" (div) @0,538 200x28
+    [d205] button "Airwolf 3D" (div) @0,566 200x28
+    [d206] button "Alfawise" (div) @0,594 200x28
+    [d207] button "AliExpress" (div) @0,622 200x28
+    [d208] button "Anet" (div) @0,650 200x28
+    [d209] button "Anker" (div) @0,678 200x28
+    [d210] button "Anycubic" (div) @0,706 200x28
+    [d211] button "Artillery" (div) @0,734 200x28
+    [d212] button "Ateam" (div) @0,762 200x28
+    [d213] button "ATMAT" (div) @0,790 200x28
+    [d214] button "Atom" (div) @0,818 200x28
+    [d215] button "Atomform" (div) @0,846 200x28
+    [d216] button "AtomStack" (div) @0,874 200x28
+    [d217] button "Barcenas" (div) @0,902 200x28
+    [d218] button "BBL" (div) @0,930 200x28
+    [d219] button "BCN3D" (div) @0,958 200x28
+    [d220] button "BeamUp" (div) @0,986 200x28
+    [d221] button "BeeVeryCreative" (div) @0,1014 200x28
+    [d222] button "BenFab" (div) @0,1042 200x28
+    [d223] button "BFB" (div) @0,1070 200x28
+    [d224] button "BIBO" (div) @0,1098 200x28
+    [d225] button "BigRep" (div) @0,1126 200x28
+    [d226] button "BIQU" (div) @0,1154 200x28
+    [d227] button "Blocks" (div) @0,1182 200x28
+    [d228] button "Blue Eagle Labs" (div) @0,1210 200x28
+    [d229] button "BLV" (div) @0,1238 200x28
+    [d230] button "BQ" (div) @0,1266 200x28
+    [d231] button "Builder" (div) @0,1294 200x28
+    [d232] button "Caribou" (div) @0,1322 200x28
+    [d233] button "Chuanying" (div) @0,1350 200x28
+    [d234] button "Co Print" (div) @0,1378 200x28
+    [d235] button "CocoaPress" (div) @0,1406 200x28
+    [d236] button "Cocoon Create" (div) @0,1434 200x28
+    [d237] button "CoLiDo" (div) @0,1462 200x28
+    [d238] button "Comgrow" (div) @0,1490 200x28
+    [d239] button "CONSTRUCT3D" (div) @0,1518 200x28
+    [d240] button "Copymaster3D" (div) @0,1546 200x28
+    [d241] button "CraftBot" (div) @0,1574 200x28
+    [d242] button "CraftUnique" (div) @0,1602 200x28
+    [d243] button "Crazy3DPrint" (div) @0,1630 200x28
+    [d244] button "Creality" (div) @0,1658 200x28
+    [d245] button "Creasee" (div) @0,1686 200x28
+    [d246] button "CreatBot" (div) @0,1714 200x28
+    [d247] button "CTC" (div) @0,1742 200x28
+    [d248] button "Cubicon" (div) @0,1770 200x28
+    [d249] button "Dagoma" (div) @0,1798 200x28
+    [d250] button "Daycom" (div) @0,1826 200x28
+    [d251] button "Deezmaker" (div) @0,1854 200x28
+    [d252] button "Deltacomb" (div) @0,1882 200x28
+    [d253] button "DeltaMaker" (div) @0,1910 200x28
+    [d254] button "Deltaprintr" (div) @0,1938 200x28
+    [d255] button "DMS" (div) @0,1966 200x28
+    [d256] button "DraftShift Design" (div) @0,1994 200x28
+    [d257] button "Dremel" (div) @0,2022 200x28
+    [d258] button "DXU" (div) @0,2050 200x28
+    [d259] button "E2D" (div) @0,2078 200x28
+    [d260] button "E3D" (div) @0,2106 200x28
+    [d261] button "EasyArts" (div) @0,2134 200x28
+    [d262] button "EasyThreeD" (div) @0,2162 200x28
+    [d263] button "Eazao" (div) @0,2190 200x28
+    [d264] button "Elegoo" (div) @0,2218 200x28
+    [d265] button "eMotionTech" (div) @0,2246 200x28
+    [d266] button "ENTINA" (div) @0,2274 200x28
+    [d267] button "Eryone" (div) @0,2302 200x28
+    [d268] button "EXP3D" (div) @0,2330 200x28
+    [d269] button "FablabBcn" (div) @0,2358 200x28
+    [d270] button "Fabtotum" (div) @0,2386 200x28
+    [d271] button "FabX" (div) @0,2414 200x28
+    [d272] button "Farm3D" (div) @0,2442 200x28
+    [d273] button "FELIX Printers" (div) @0,2470 200x28
+    [d274] button "Flashforge" (div) @0,2498 200x28
+    [d275] button "FLSun" (div) @0,2526 200x28
+    [d276] button "FlyingBear" (div) @0,2554 200x28
+    [d277] button "Foehnsturm" (div) @0,2582 200x28
+    [d278] button "Fokoos" (div) @0,2610 200x28
+    [d279] button "Folgertech" (div) @0,2638 200x28
+    [d280] button "Formbot" (div) @0,2666 200x28
+    [d281] button "Fracktal" (div) @0,2694 200x28
+    [d282] button "Fused Form" (div) @0,2722 200x28
+    [d283] button "Fusion3Design" (div) @0,2750 200x28
+    [d284] button "gCreate" (div) @0,2778 200x28
+    [d285] button "Geeetech" (div) @0,2806 200x28
+    [d286] button "Genkei" (div) @0,2834 200x28
+    [d287] button "German RepRap" (div) @0,2862 200x28
+    [d288] button "Ginger Additive" (div) @0,2890 200x28
+    [d289] button "Goofoo" (div) @0,2918 200x28
+    [d290] button "GorillaMaker" (div) @0,2946 200x28
+    [d291] button "Gutenberg" (div) @0,2974 200x28
+    [d292] button "HardPrint" (div) @0,3002 200x28
+    [d293] button "HartSmart" (div) @0,3030 200x28
+    [d294] button "HCTECH" (div) @0,3058 200x28
+    [d295] button "Hellbot" (div) @0,3086 200x28
+    [d296] button "Hictop" (div) @0,3114 200x28
+    [d297] button "Hiprecy" (div) @0,3142 200x28
+    [d298] button "Hybrid AM Systems" (div) @0,3170 200x28
+    [d299] button "IdeaFormer" (div) @0,3198 200x28
+    [d300] button "Ideagen3D" (div) @0,3226 200x28
+    [d301] button "IMADE3D" (div) @0,3254 200x28
+    [d302] button "INAT" (div) @0,3282 200x28
+    [d303] button "InfiMech" (div) @0,3310 200x28
+    [d304] button "Infinity3D" (div) @0,3338 200x28
+    [d305] button "Infitary" (div) @0,3366 200x28
+    [d306] button "Innovo" (div) @0,3394 200x28
+    [d307] button "INTAMSYS" (div) @0,3422 200x28
+    [d308] button "iQ" (div) @0,3450 200x28
+    [d309] button "IRA3D" (div) @0,3478 200x28
+    [d310] button "JGAurora" (div) @0,3506 200x28
+    [d311] button "Johann" (div) @0,3534 200x28
+    [d312] button "JOYPLACE" (div) @0,3562 200x28
+    [d313] button "Jubilee" (div) @0,3590 200x28
+    [d314] button "JumpStart" (div) @0,3618 200x28
+    [d315] button "Kati Hal ARGE" (div) @0,3646 200x28
+    [d316] button "Kemiq" (div) @0,3674 200x28
+    [d317] button "Key3D" (div) @0,3702 200x28
+    [d318] button "Kingroon" (div) @0,3730 200x28
+    [d319] button "KLEMA" (div) @0,3758 200x28
+    [d320] button "Koonovo" (div) @0,3786 200x28
+    [d321] button "Kywoo3D" (div) @0,3814 200x28
+    [d322] button "Labists" (div) @0,3842 200x28
+    [d323] button "Layer One" (div) @0,3870 200x28
+    [d324] button "Leapfrog" (div) @0,3898 200x28
+    [d325] button "LH" (div) @0,3926 200x28
+    [d326] button "Liquid 3D" (div) @0,3954 200x28
+    [d327] button "LNL3D" (div) @0,3982 200x28
+    [d328] button "LONGER" (div) @0,4010 200x28
+    [d329] button "Lotmaxx" (div) @0,4038 200x28
+    [d330] button "Lulzbot" (div) @0,4066 200x28
+    [d331] button "M3D" (div) @0,4094 200x28
+    [d332] button "Magicfirm" (div) @0,4122 200x28
+    [d333] button "MagicMaker" (div) @0,4150 200x28
+    [d334] button "Make3D" (div) @0,4178 200x28
+    [d335] button "Makeblock" (div) @0,4206 200x28
+    [d336] button "MAKEiT" (div) @0,4234 200x28
+    [d337] button "Maker" (div) @0,4262 200x28
+    [d338] button "Maker Made" (div) @0,4290 200x28
+    [d339] button "Maker’s Tool Works" (div) @0,4318 200x28
+    [d340] button "MakerBot" (div) @0,4346 200x28
+    [d341] button "MakerFarm" (div) @0,4374 200x28
+    [d342] button "MakerGear" (div) @0,4402 200x28
+    [d343] button "MakerTech3D" (div) @0,4430 200x28
+    [d344] button "Malyan" (div) @0,4458 200x28
+    [d345] button "Mankati" (div) @0,4486 200x28
+    [d346] button "MatterHackers" (div) @0,4514 200x28
+    [d347] button "MatterHackers Pulse" (div) @0,4542 200x28
+    [d348] button "MaukCC" (div) @0,4570 200x28
+    [d349] button "MBot" (div) @0,4598 200x28
+    [d350] button "Me3D" (div) @0,4626 200x28
+    [d351] button "Mellow" (div) @0,4654 200x28
+    [d352] button "Meltingplot" (div) @0,4682 200x28
+    [d353] button "Micromake" (div) @0,4710 200x28
+    [d354] button "Mingda" (div) @0,4738 200x28
+    [d355] button "Mixware" (div) @0,4766 200x28
+    [d356] button "Modix" (div) @0,4794 200x28
+    [d357] button "Monoprice" (div) @0,4822 200x28
+    [d358] button "Mtw" (div) @0,4850 200x28
+    [d359] button "Multicomp Pro" (div) @0,4878 200x28
+    [d360] button "MZ3D" (div) @0,4906 200x28
+    [d361] button "Naxe" (div) @0,4934 200x28
+    [d362] button "Nophead" (div) @0,4962 200x28
+    [d363] button "NWA 3D" (div) @0,4990 200x28
+    [d364] button "OpenBeam" (div) @0,5018 200x28
+    [d365] button "OpenEYE" (div) @0,5046 200x28
+    [d366] button "OrcaArena" (div) @0,5074 200x28
+    [d367] button "ORD Bot" (div) @0,5102 200x28
+    [d368] button "ORD Solutions" (div) @0,5130 200x28
+    [d369] button "Organic Thinking System" (div) @0,5158 200x50
+    [d370] button "Ortur" (div) @0,5208 200x28
+    [d371] button "PapapiuLab" (div) @0,5236 200x28
+    [d372] button "PBR Research" (div) @0,5264 200x28
+    [d373] button "Peopoly" (div) @0,5292 200x28
+    [d374] button "Phrozen" (div) @0,5320 200x28
+    [d375] button "Portabee" (div) @0,5348 200x28
+    [d376] button "Positron3D" (div) @0,5376 200x28
+    [d377] button "Pragostroj" (div) @0,5404 200x28
+    [d378] button "Print4Taste" (div) @0,5432 200x28
+    [d379] button "Printcepts" (div) @0,5460 200x28
+    [d380] button "Printrbot" (div) @0,5488 200x28
+    [d381] button "PrintSpace" (div) @0,5516 200x28
+    [d382] button "Prusa" (div) @0,5544 200x28
+    [d383] button "Punchtec" (div) @0,5572 200x28
+    [d384] button "Qidi" (div) @0,5600 200x28
+    [d385] button "Raiscube" (div) @0,5628 200x28
+    [d386] button "Raise3D" (div) @0,5656 200x28
+    [d387] button "RapideLite" (div) @0,5684 200x28
+    [d388] button "Ratrig" (div) @0,5712 200x28
+    [d389] button "re:3D" (div) @0,5740 200x28
+    [d390] button "re3D" (div) @0,5768 200x28
+    [d391] button "Renkforce" (div) @0,5796 200x28
+    [d392] button "RepRapPro" (div) @0,5824 200x28
+    [d393] button "Revolution 3D Printers" (div) @0,5852 200x28
+    [d394] button "RH3D" (div) @0,5880 200x28
+    [d395] button "Rigid3D" (div) @0,5908 200x28
+    [d396] button "RigidBot" (div) @0,5936 200x28
+    [d397] button "Robo 3D" (div) @0,5964 200x28
+    [d398] button "Robokinetika" (div) @0,5992 200x28
+    [d399] button "RolohaunDesign" (div) @0,6020 200x28
+    [d400] button "SCARA" (div) @0,6048 200x28
+    [d401] button "SecKit" (div) @0,6076 200x28
+    [d402] button "SeeMeCNC" (div) @0,6104 200x28
+    [d403] button "Simax" (div) @0,6132 200x28
+    [d404] button "Sindoh" (div) @0,6160 200x28
+    [d405] button "Skriware" (div) @0,6188 200x28
+    [d406] button "SnakeOil XY" (div) @0,6216 200x28
+    [d407] button "Snapmaker" (div) @0,6244 200x28
+    [d408] button "Solidoodle" (div) @0,6272 200x28
+    [d409] button "Sovol" (div) @0,6300 200x28
+    [d410] button "Sri Vignan" (div) @0,6328 200x28
+    [d411] button "Stereotech" (div) @0,6356 200x28
+    [d412] button "Structur3d.io" (div) @0,6384 200x28
+    [d413] button "Sunlu" (div) @0,6412 200x28
+    [d414] button "Syndaver" (div) @0,6440 200x28
+    [d415] button "tank_m" (div) @0,6468 200x28
+    [d416] button "Tenlog" (div) @0,6496 200x28
+    [d417] button "Tevo" (div) @0,6524 200x28
+    [d418] button "TheCoolTool" (div) @0,6552 200x28
+    [d419] button "Tiertime" (div) @0,6580 200x28
+    [d420] button "Tinkerine" (div) @0,6608 200x28
+    [d421] button "TinyBoy" (div) @0,6636 200x28
+    [d422] button "Tizyx" (div) @0,6664 200x28
+    [d423] button "Tosingraf" (div) @0,6692 200x28
+    [d424] button "Toybox" (div) @0,6720 200x28
+    [d425] button "Tractus3D" (div) @0,6748 200x28
+    [d426] button "TriLAB" (div) @0,6776 200x28
+    [d427] button "Trimaker" (div) @0,6804 200x28
+    [d428] button "Tronxy" (div) @0,6832 200x28
+    [d429] button "Turnigy" (div) @0,6860 200x28
+    [d430] button "tvrrug" (div) @0,6888 200x28
+    [d431] button "TwoTrees" (div) @0,6916 200x28
+    [d432] button "Type A Machines" (div) @0,6944 200x28
+    [d433] button "uBuild-3D" (div) @0,6972 200x28
+    [d434] button "ULIO" (div) @0,7000 200x28
+    [d435] button "UltiMaker" (div) @0,7028 200x28
+    [d436] button "Uni 3D" (div) @0,7056 200x28
+    [d437] button "Unimatech" (div) @0,7084 200x28
+    [d438] button "Velleman" (div) @0,7112 200x28
+    [d439] button "Vertex" (div) @0,7140 200x28
+    [d440] button "Vivedino" (div) @0,7168 200x28
+    [d441] button "Volumic" (div) @0,7196 200x28
+    [d442] button "Voron" (div) @0,7224 200x28
+    [d443] button "Voxelab" (div) @0,7252 200x28
+    [d444] button "Vzbot" (div) @0,7280 200x28
+    [d445] button "Wanhao" (div) @0,7308 200x28
+    [d446] button "Wanhao France" (div) @0,7336 200x28
+    [d447] button "WASP" (div) @0,7364 200x28
+    [d448] button "WEEDO" (div) @0,7392 200x28
+    [d449] button "WEEFUN" (div) @0,7420 200x28
+    [d450] button "Weistek" (div) @0,7448 200x28
+    [d451] button "WEMAKE3D" (div) @0,7476 200x28
+    [d452] button "Winbo" (div) @0,7504 200x28
+    [d453] button "WonderMaker" (div) @0,7532 200x28
+    [d454] button "XYZprinting" (div) @0,7560 200x28
+    [d455] button "Z-Bolt" (div) @0,7588 200x28
+    [d456] button "ZAV" (div) @0,7616 200x28
+    [d457] button "Zaxe" (div) @0,7644 200x28
+    [d458] button "Zone3D" (div) @0,7672 200x28
+    [d459] button "Zonestar" (div) @0,7700 200x28
+    [d460] button "Zortrax" (div) @0,7728 200x28
+    [d461] text (input[type=text].searchTerm) @20,14 200x34
+    [d462] label "Search" @53,19 50x24
+    [d463] button (div.TabButton) @701,16 30x30
+    [d464] button (div.TabButton) @733,16 30x30
+    [d465] button (div.TabButton) [checked] @765,16 30x30
+    [d466] label "Custom Printer" @230,64 164x30
+    [d467] button "1 / 6" (div) [unchecked] @728,71 65x15
+      [d468] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,70 16x16
+    [d469] button "? Nozzle 0.4 · 0.2 · 0.6 · 0.8 Belt" (div) [unchecked] @230,103 142x177
+    [d470] button "? Nozzle 0.4 · 0.2 · 0.6 · 0.8 Klipper" (div) [checked] @379,103 142x177
+    [d471] button "? Nozzle 0.4 Marlin" (div) [unchecked] @528,103 142x177
+    [d472] button "? Nozzle 0.4 RRF" (div) [unchecked] @677,103 142x177
+    [d473] button "? Nozzle 0.4 Repetier" (div) [unchecked] @230,287 142x177
+    [d474] button "? Nozzle 0.4 · 0.2 · 0.6 · 0.8 ToolChanger" (div) [unchecked] @379,287 142x177
+    [d475] label "101Hero" @230,478 102x30
+    [d476] button "0 / 2" (div) [unchecked] @728,485 65x15
+      [d477] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,484 16x16
+    [d478] button "? Nozzle 0.4 101Hero" (div) [unchecked] @230,517 142x197
+    [d479] button "? Nozzle 0.4 101Hero Klipper" (div) [unchecked] @379,517 142x197
+    [d480] label "3D Cloner" @230,728 114x30
+    [d481] button "0 / 16" (div) [unchecked] @719,735 74x15
+      [d482] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,734 16x16
+    [d483] button "? Nozzle 0.4 3D Cloner DH" (div) [unchecked] @230,767 142x197
+    [d484] button "? Nozzle 0.4 3D Cloner DH G3" (div) [unchecked] @379,767 142x197
+    [d485] button "? Nozzle 0.4 3D Cloner DH G3 Klipper" (div) [unchecked] @528,767 142x197
+... 3411 more nodes; narrow with target, query or a larger max_nodes (max_web_nodes for web pages)
+

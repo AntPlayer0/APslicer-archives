@@ -1,0 +1,184 @@
+{
+  "nodes": 180
+}
+[w2] window "*3DBenchy - APslicer" (MainFrame) name=mainframe @0,0 1600x950
+  [-] menu "File"
+    [m3] menu_item "New Project"
+    [m4] menu_item "Open Project..."
+    [-] menu "Recent files" [disabled]
+    [m5] menu_item "Save Project"
+    [m6] menu_item "Save Project as..."
+    [m7] menu_item "Publish 3MF..."
+    [-] menu "Import"
+      [m8] menu_item "Import 3MF/STL/STEP/SVG/OBJ/AMF..."
+      [m9] menu_item "Import ZIP Archive..."
+      [m10] menu_item "Import Configs..."
+      [m11] menu_item "Restore my settings..."
+    [-] menu "Export"
+      [m12] menu_item "Back up my settings..."
+      [m13] menu_item "Export all objects as one STL..."
+      [m14] menu_item "Export all objects as STLs..."
+      [m15] menu_item "Export all objects as one DRC..."
+      [m16] menu_item "Export all objects as DRCs..."
+      [m17] menu_item "Export Generic 3MF..."
+      [m18] menu_item "Export plate sliced file..." [disabled]
+      [m19] menu_item "Export all plate sliced file..." [disabled]
+      [m20] menu_item "Export G-code..." [disabled]
+      [m21] menu_item "Export toolpaths as OBJ..." [disabled]
+      [m22] menu_item "Export Preset Bundle..."
+    [m23] menu_item "Run Script" [unchecked]
+    [m24] menu_item "Action Replay..."
+    [m25] menu_item "Quit"
+  [-] menu "Edit"
+    [m26] menu_item "Undo"
+    [m27] menu_item "Redo"
+    [m28] menu_item "Cut"
+    [m29] menu_item "Copy"
+    [m30] menu_item "Paste" [disabled]
+    [m31] menu_item "Delete Selected"
+    [m32] menu_item "Delete All"
+    [m33] menu_item "Clone Selected"
+    [m34] menu_item "Duplicate Current Plate"
+    [m35] menu_item "Select All"
+    [m36] menu_item "Deselect All"
+  [-] menu "View"
+    [m37] menu_item "Default View"
+    [m38] menu_item "Top"
+    [m39] menu_item "Bottom"
+    [m40] menu_item "Front"
+    [m41] menu_item "Rear"
+    [m42] menu_item "Left"
+    [m43] menu_item "Right"
+    [m44] menu_item "Use Perspective View" [checked]
+    [m45] menu_item "Use Orthogonal View" [unchecked]
+    [m46] menu_item "Auto Perspective" [unchecked]
+    [m47] menu_item "Show G-code Window" [checked] [disabled]
+    [m48] menu_item "Show 3D Navigator" [checked]
+    [m49] menu_item "Show Gridlines" [checked]
+    [m50] menu_item "Show IDEX/IQEX Toolhead" [checked] [disabled]
+    [m51] menu_item "Agent Activity" [unchecked]
+    [m52] menu_item "Customize Toolbar..."
+    [m53] menu_item "Reset Window Layout"
+    [m54] menu_item "Show 3Dconnexion Settings" [unchecked] [disabled]
+    [m55] menu_item "Show Labels" [unchecked]
+    [m56] menu_item "Show all collision volumes" [unchecked]
+    [m57] menu_item "Show Overhang" [unchecked]
+    [m58] menu_item "Show Selected Outline (beta)" [unchecked]
+  [-] menu "Help"
+    [m59] menu_item "Keyboard Shortcuts"
+    [m60] menu_item "Setup Wizard"
+    [m61] menu_item "My printer is modified..."
+    [m62] menu_item "Show Configuration Folder"
+    [m63] menu_item "Migrate Filament Presets"
+    [m64] menu_item "Troubleshoot Center"
+    [m65] menu_item "Open Network Test"
+    [m66] menu_item "Benchmark 3D Scene"
+    [m67] menu_item "Take Screenshot"
+    [m68] menu_item "Start Recording..."
+    [m69] menu_item "Stop Recording" [disabled]
+    [m70] menu_item "Suggest an improvement to APslicer"
+    [m71] menu_item "Ask for a missing printer"
+    [m72] menu_item "Report a problem"
+    [m73] menu_item "Show Tip of the Day"
+    [m74] menu_item "Check for Updates"
+    [m75] menu_item "About APslicer"
+  [w76] tabs (Notebook) @0,34 1600x916
+    [w77] tab [unchecked]
+    [w78] tab "Prepare" [checked]
+    [w79] tab "Preview" [unchecked]
+    [w80] tab "Device" [unchecked]
+    [w81] tab "Print settings" [unchecked]
+    [w82] tab "Filaments" [unchecked]
+    [w83] tab "Printers" [unchecked]
+    [w84] tab [unchecked]
+    [w85] tab [unchecked]
+    [w86] button "Slice plate" (SideButton) @1253,43 107x24
+    [w87] button (SideButton) @1227,43 24x24
+    [w88] button "Export G-code file" (SideButton) [disabled] @1401,43 161x24
+    [w89] button (SideButton) @1375,43 24x24
+    [w90] button (Button) @0,34 49x43
+    [w91] button (Button) @1027,34 49x43
+    [w92] button (Button) @1076,34 49x43
+    [w93] button "Prepare" (Button) @49,34 163x43
+    [w94] button "Preview" (Button) @212,34 163x43
+    [w95] button "Print settings" (Button) @538,34 163x43
+    [w96] button "Filaments" (Button) @701,34 163x43
+    [w97] button "Printers" (Button) @864,34 163x43
+    [w98] button "Device" (Button) @375,34 163x43
+    [w99] button (ScalableButton) @1103,106 16x16
+    [w100] label "Printer" (Label) @1124,105 331x18
+    [w101] button "Connection" (ScalableButton) @1541,106 16x16
+    [w102] button "My printer is modified" (ScalableButton) @1473,106 16x16
+    [w103] button "Delete this printer" (ScalableButton) @1507,106 16x16
+    [w104] button (ScalableButton) @1575,106 16x16
+    [w105] combo = "Generic Klipper Printer" (PlaterPresetComboBox) @1159,160 350x26
+    [w106] label "Variant" (Label) @1534,146 36x13
+    [w107] combo = "0.4" (ComboBox) @1519,159 66x26
+    [w108] label "-" (Label) @1524,185 56x13
+    [w109] label "Nozzle" (wxStaticText) @1117,205 39x15
+    [w110] label "0.4" (Label) @1112,225 17x15
+    [w111] combo "0.4" = "Standard" (ComboBox) @1134,221 448x23
+    [w112] button (ScalableButton) @1103,265 16x16
+    [w113] label "Filament" (Label) @1124,264 60x18
+    [w114] button "Add one filament" (ScalableButton) @1541,265 16x16
+    [w115] button "Set filaments to use" (ScalableButton) @1575,265 16x16
+    [w116] combo = "Generic PLA" (PlaterPresetComboBox) @1132,301 434x36
+    [w117] button "1" (wxBitmapButton) @1107,309 20x20
+    [w118] button "Click to edit preset" (ScalableButton) @1571,311 16x16
+    [w119] button (ScalableButton) @1103,357 16x16
+    [w120] label "Process" (Label) @1124,356 53x18
+    [w121] toggle "Process" = "Global" (SwitchButton) [unchecked] @1195,348 104x34
+    [w122] button "Compare presets" (ScalableButton) @1575,357 16x16
+    [w123] button "View all object's settings" (ScalableButton) @1541,357 16x16
+    [w124] label "Supports:" (wxStaticText) @1103,394 62x17
+    [w125] combo "Supports:" = "None" (ComboBox) @1173,390 418x26
+    [w126] label "Infill:" (wxStaticText) @1103,424 33x17
+    [w127] combo "Infill:" = "15%" (ComboBox) @1173,420 90x26
+    [w128] toggle "Infill:" (CheckBox) [checked] @1279,424 18x18
+    [w129] label "Brim" (wxStaticText) @1301,424 32x17
+    [w130] text (TextInput) @1099,456 498x26
+    [w131] list (ObjectList) [columns: Name | Printable | Editing] @1095,484 504x465
+      [r132] row "Plate 1" [plate 0]
+        [r133] row "3DBenchy.drc" [object 0, selected]
+      [r134] row "Outside" [outside the plates]
+    [w135] canvas (wxGLCanvas) name=OrcaSceneCanvas [focused] @0,77 1089x873
+      [t136] gltoolbar "Add [Ctrl+I]" name=add
+      [t137] gltoolbar "Add plate" name=addplate
+      [t138] gltoolbar "Auto orient all/selected objects [Q]" name=orient
+      [t139] gltoolbar "Arrange all objects [A]" name=arrange
+      [t140] gltoolbar "Add instance [+]" name=more
+      [t141] gltoolbar "Remove instance [-]" name=fewer [disabled]
+      [t142] gltoolbar "Split to objects" name=splitobjects [disabled]
+      [t143] gltoolbar "Split to parts" name=splitvolumes [disabled]
+      [t144] gltoolbar "Variable layer height" name=layersediting
+      [t145] gltoolbar "Delete" name=delete
+      [t146] gltoolbar "Delete all" name=deleteall
+      [t147] gltoolbar "Copy" name=copy
+      [t148] gltoolbar "Paste" name=paste [disabled]
+      [t149] gltoolbar "Clone" name=clone
+      [t150] gltoolbar "Undo" name=undo
+      [t151] gltoolbar "Redo" name=redo
+      [z152] gizmo "Move" [unchecked] [toolbar]
+      [z153] gizmo "Rotate" [unchecked] [toolbar]
+      [z154] gizmo "Scale" [unchecked] [toolbar]
+      [z155] gizmo "Flatten" [unchecked] [toolbar]
+      [z156] gizmo "Cut" [unchecked] [toolbar]
+      [z157] gizmo "MeshBoolean" [unchecked] [disabled] [toolbar]
+      [z158] gizmo "FdmSupports" [unchecked] [toolbar]
+      [z159] gizmo "Seam" [unchecked] [toolbar]
+      [z160] gizmo "Fuzzy Skin Painting" [unchecked] [toolbar]
+      [z161] gizmo "Painted Modifier" [unchecked] [toolbar]
+      [z162] gizmo "Texture Displacement" [unchecked] [toolbar]
+      [z163] gizmo "Text" [unchecked] [toolbar]
+      [z164] gizmo "Measure" [unchecked] [toolbar]
+      [z165] gizmo "Assembly" [unchecked] [disabled] [toolbar]
+      [z166] gizmo "Simplify" [unchecked] [no toolbar icon]
+      [z167] gizmo "Brim Ears" [unchecked] [toolbar]
+      [p168] plate_icon "Plate 1" name=plate [plate 0, current]
+      [p169] plate_icon "delete" [plate 0]
+      [p170] plate_icon "orient" [plate 0]
+      [p171] plate_icon "arrange" [plate 0]
+      [p172] plate_icon "lock" [unchecked] [plate 0]
+      [p173] plate_icon "settings" [plate 0]
+      [p174] plate_icon "move_to_front" [plate 0]
+

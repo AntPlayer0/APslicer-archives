@@ -1,0 +1,2 @@
+error: A modal dialog is open; answer it first (widget_list, dialog_answer)
+{"dialogs":[{"buttons":[],"class":"Slic3r::GUI::GuideFrame","message":"","native":false,"title":"Setup Wizard","web":true}]}

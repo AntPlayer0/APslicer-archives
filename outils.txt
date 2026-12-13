@@ -1,0 +1,135 @@
+tool_list            The commands the tool list does not show, each with what it does: the Design tab's (group Design, wi
+tool_describe        One command's manual, listed or not: a tool, a Design tab command, a menu item that takes no argumen
+tool_call            Call any command by name with its arguments: a tool, or one the tool list does not show, a menu item
+app_state            Snapshot of OrcaSlicer. Call it first and whenever you are unsure what the app is doing. The app: ve
+action_list          List everything the Speed Dial can run, by section and title: built-in commands (slice, export, view
+action_run           Run one action by the id `action_list` returned (`orca_command:view_front:orca`, or the name inside 
+app_wait             Block until a condition holds or `timeout_s` passes (max 50). `for: "ready"` (startup finished), "id
+app_log              The last lines of OrcaSlicer's current log file, optionally only those at or above a level. An entry
+undo                 Take back the last change of a history, as Edit > Undo does. history design is the Design tab's: the
+redo                 Put back what undo took back, until the next change, as Edit > Redo does, in the history undo takes.
+app_open_web_page    Open one of OrcaSlicer's web pages in the default web browser, as its menu item does: wiki, the Orca
+app_check_for_updates Check for a newer OrcaSlicer.
+app_show_config_folder Open the configuration folder in the file manager.
+app_benchmark_3d_scene Time the 3D views on a test model. It asks first (Start or Cancel), then replaces the project with t
+preferences_get      Read the app's preferences as the Preferences dialog shows them. With no argument, every preference 
+preferences_set      Change preferences as their controls in the Preferences dialog do: values `{key: value}`, a checkbox
+job_cancel           Stop the running operation: a slice or G-code export, as the slicing progress's cancel button does, 
+project_open         Open a project (.3mf) by absolute path, without a file dialog, replacing the current project, with t
+project_import       Add the models of files (STL, 3MF, STEP, OBJ, AMF, SVG...) to the current project by absolute path, 
+project_new          Start a new, empty project. Called with no arguments, it asks as New Project does, about the unsaved
+project_save         Save the project. Called with no arguments, it saves as Save Project does: to the project's file (re
+project_export       Write the project to a file without a dialog. gcode: the plate's G-code (slice first; it is written 
+project_get_settings Read the project's own settings for its plates: the plate type (`curr_bed_type`), the prime tower po
+project_set_settings Change the project's own settings as their controls write them: `curr_bed_type`, as the plate type s
+object_list          The project as the Objects panel lists it. `plates`: each `{index, name, objects}`, with the objects
+object_select        Select objects, instances or parts in the 3D view (the assemble view while it is shown, else Prepare
+object_transform     Change one instance's placement, or one part's with part. translate is in mm, position where it goes
+object_add_primitive Add a primitive shape (cube, cylinder, sphere, cone, disc or torus) as a new object, as Add Primitiv
+object_add_handy_model Add one of the test models OrcaSlicer ships to the current plate, as Add Handy models does; `orca_cu
+object_add_text      Add a text: a part on the selected object, or a new object when nothing is selected. It is created i
+object_add_svg       Add an SVG as a new object, or as a part of the selected object. With a path, uses that file without
+object_delete        Delete objects, instances or parts, as Delete does: those named (objects, instances, parts), what st
+object_rename        Rename an object, or a part of it (object and part), or with neither the object or part selected in 
+object_set_instances Give an object this many instances (count), as Set Number of Instances does, or one more or one fewe
+object_separate_instances Make each instance of an object a separate object (object), or some instances of one object one new 
+object_split         Split an object into separate objects, or into parts of it, as Split > To Objects and To Parts do: t
+object_assemble      Assemble two or more objects into one object of parts named Assembly, as Assemble does: those named,
+object_order         Order the objects of a plate (the current one, or plate), or with all of every plate, by name, filam
+object_drop          Drop objects or parts onto the bed, as Drop does: those named, each instance and each part that does
+object_mirror        Mirror objects or parts along an axis, as Mirror > Along X Axis, Y Axis and Z Axis do: those named, 
+object_center        Centre objects on their plate, as Center does: those named, each plate's as one group on the plate i
+object_scale_to_fit  Scale objects as one to fit the current plate's print volume and move them into it, as Scale to buil
+object_auto_orient   Turn objects to the orientation that prints best, as Auto-Orient does: those named and those that st
+object_set_printable Mark objects, or some of their instances, printable or not, as the object list's Printable cell does
+object_set_auto_drop Turn Auto Drop on or off for objects, as the 3D view's Auto Drop does: those named, else the objects
+object_fix           Repair objects' meshes, as Fix Model does: those named (objects whole, or parts), the objects on a p
+object_clone         Make copies of objects as new objects, as the Clone dialog does: those named, else what is selected 
+object_reload_from_disk Load parts again from the files they were loaded from, as Reload from disk does: every part of the o
+object_arrange       Arrange the objects of every unlocked plate as the toolbar's Arrange does, or of one plate (plates: 
+object_paint         Open a painting gizmo on an object's instance, the first unless instance is given: type supports ope
+object_measure       Open the Measure gizmo on objects, else on the selection as it is (a part selected is measured as a 
+object_simplify      Open the Simplify gizmo on a part: the part named, else the only part of the object named (an object
+object_cut           Cut an object's instance, the first unless instance is given, along a plane, as the Cut gizmo's Perf
+object_lay_on_face   Lay an object's instance, the first unless instance is given, on one of its faces, as a click on tha
+object_set_brim_ears Set an object's brim ears from positions on the bed, as the Brim Ears gizmo places them, through the
+object_set_height_ranges Replace an object's height range modifiers (Height Range Modifier in the object list): Z ranges in m
+object_set_variable_layer_height Run the Variable layer height panel's Adaptive, Smooth or Reset on an object, without opening the pa
+part_add             Add a part, negative part, modifier, support blocker or enforcer, or precise seam to an object, as i
+part_change_type     Change what parts are, as Change Type does: those named, else the part rows selected in the object l
+part_replace         Replace a part's mesh with the mesh of a model file, as Replace 3D file does: the part named (object
+part_boolean         Open the Mesh Boolean gizmo on an object of two parts or more, its first instance. The operation (Un
+calibration_generate_test Generate a Calibration menu test as its dialog's OK does: a new project named after the test, with t
+plate_get_settings   Read a plate's own settings, as the Plate Settings dialog sets them: `curr_bed_type`, `print_sequenc
+plate_set_settings   Change a plate's own settings, which it selects and writes as the Plate Settings dialog's OK does: `
+plate_list           Plates with name, locked, current, objects (how many are on it; `object_list` lists them), and the s
+plate_add            Add a plate after the others and make it current, as Add Plate does. One undo step. Reply: plate (th
+plate_delete         Delete a plate (plate, else the current one), as Delete Plate does. The objects on it stay in the pr
+plate_duplicate      Add a plate with a copy of each object on the plate (plate, else the current one), placed on it as o
+plate_rename         Name a plate (plate, else the current one), as its name icon does: a plate other than the current on
+plate_lock           Lock or unlock a plate (plate, else the current one), as its lock icon does: locked true locks it an
+plate_select         Make a plate the current one, as a click on it does: plate; without it, the current plate stays curr
+plate_slice          Slice the current plate, all plates, or one plate by index, the way the toolbar's Slice button does,
+plate_set_custom_gcode Add or remove pauses, custom G-code, custom templates and filament changes at the start of a layer, 
+plate_slice_stats    What the Preview shows for a sliced plate. summary: `plate_slice`'s, plus prepare and travel time an
+preset_list          Printer, process or filament presets, each with its name, alias (the name its selector shows, when a
+preset_select        Select a printer, process or filament preset by the name its selector shows (or its internal name), 
+preset_save          Save the printer, process or filament preset being edited, with its unsaved changes, as a preset cal
+preset_delete        Delete a user preset or one inside the project, its file and its cloud copy, as the tab's Delete doe
+settings_list        All the settings of a type in one reply, each item with its `value` as OrcaSlicer writes it, and wit
+settings_list_pages  The pages of a type's settings tab and the groups on each, pages and groups in alphabetical order, e
+settings_get         Read the settings named: each item has its `value`, as OrcaSlicer writes it, and `meta`: `label`, `d
+settings_set         Change settings as typing them into their settings tab would: a type's preset (target global, the de
+preset_import        Import presets from a preset .json, a .zip of them, an .orca_printer, .orca_filament or .orca_bundle
+preset_export        Export presets as a bundle or ZIP archives through the Export Preset Bundle dialog: click the label 
+preset_sync          Synchronize user presets with the cloud account. Refused while no account is signed in.
+preset_migrate_filaments Migrate legacy user filament presets.
+settings_set_mode    Switch the settings view to Simple, Advanced or Expert mode, which decides which settings the settin
+filament_list        Read the filament list as the sidebar shows it. filaments has a row per slot in config order, the ph
+filament_add         Add a filament slot, as the + button above the filament list does. It takes the next colour and the 
+filament_delete      Delete a filament slot, as its Delete menu item does, the objects on it taking the first filament; w
+filament_add_mixed   Add a mixed filament: a slot that prints its physical filaments in turn, layer by layer, in the rati
+filament_edit_mixed  Change a mixed filament (`filament_list`'s mixed rows) as the Edit Mixed Filament dialog's OK does: 
+filament_set_colour  Set a physical filament slot's colour, as its colour button's picker does: colour is #RRGGBB. Where 
+filament_set_flushing Change the flushing the filament list's Flushing volumes and Purge mode buttons set, as their dialog
+filament_sync_ams    Synchronize the filament list from the connected printer's AMS. With mode, as the sync dialog's Sync
+filament_install     Install system filaments, for good, as ticking them in the System Filaments dialog and pressing Conf
+filament_uninstall   Uninstall system filaments, for good, as unticking them in the System Filaments dialog and pressing 
+printer_list_models  Every printer model OrcaSlicer ships or has installed, of every vendor, as the Printer Selection dia
+printer_install      Install printer models, for good, as ticking them in the Printer Selection dialog and pressing Confi
+printer_uninstall    Uninstall printer models, for good, as unticking them in the Printer Selection dialog and pressing C
+print_start          Open the dialog the Print button's Print plate opens for the selected printer, for the current plate
+printer_send         Open the dialog the Print button's Send opens for the selected printer, for the current plate or the
+printer_test_host    Ask the selected printer's print host whether it answers, as the Test button of the printer's connec
+printer_status       Read what the Device tab shows of the printer it is connected to, without sending it anything. Reply
+print_pause          Pause the print running on the printer the Device tab is connected to, as the tab's Pause button doe
+print_resume         Resume the paused print on the printer the Device tab is connected to, as the tab's Resume button do
+print_stop           Stop the print on the printer the Device tab is connected to, as the tab's Stop button does, but wit
+plugin_list          The plugins, as the Plugins window lists them: each with its key (which the other plugin commands ta
+plugin_install_local Install a plugin from a .py or .whl file by absolute path, as the Plugins dialog's Install local plu
+plugin_enable        Turn a plugin, or with capability one of its capabilities, on or off, as the Plugins window's switch
+plugin_reload        Load a plugin again after its files changed, as its row's Reload does: it is unloaded and loaded, an
+plugin_uninstall     Remove a plugin for good, without asking, as its row's Delete does once confirmed: it is unloaded wh
+plugin_refresh       Reload the plugins, as Refresh Plugins does: the installed plugins are rescanned and the plugin hub'
+view_set             Set up what the window shows, for screenshots and GUI work: the main tab, the 3D view and its camera
+window_open          Open one of OrcaSlicer's windows or dialogs for a person, as its menu item does: preferences, the Pr
+window_list          List OrcaSlicer's open windows: the main window, then the windows that don't block the app (Plugins,
+window_set           Size, move, maximize, minimize or raise a window: the main window (default), the topmost modal dialo
+window_screenshot    Capture what OrcaSlicer shows and return it as an image, downscaled to `max_dim` on the long edge (d
+replay_run           Replay a list of tool calls in order and report each step: `{"orca_replay_version": "0.2.0", name, v
+replay_export        Turn the calls this session made into a replay that `replay_run` runs: mutating calls, `app_wait`, `
+script_run           Run Python code inside OrcaSlicer as its main program (__name__ == "__main__") against `orca.host`, 
+script_list_api      List `orca`, the Python API of `script_run` scripts and plugins, in the running build, one module or
+script_describe_api  Read one entry of `orca`, the Python API of `script_run` scripts and plugins, by its dotted name as 
+recording_start      Record a video of OrcaSlicer until `recording_stop`: MJPEG frames with their real timestamps in a Ma
+recording_stop       Stop the running recording. Call it with `silent: true` for the report: it waits for the file and re
+recording_encode     Encode a recording into an H.265 (or H.264) MP4 with the system ffmpeg (ORCA_FFMPEG, else ffmpeg on 
+widget_list          Describe what is on screen as an indented tree, one element per line with a ref for `widget_click`, 
+widget_click         Click a GUI element as a person would. A plain left click activates menu items, buttons, checkboxes,
+widget_set_value     Set a widget's value and send the events a person's edit would. Widgets: text fields (submit, the de
+keyboard_press       Send a key chord ("Ctrl+S", "Escape", "Return", "Delete", "Shift+Tab", "Left", "F5") and/or type tex
+mouse_gesture        Make a mouse gesture on a 3D canvas as a person would: move, down, up, click, drag or wheel. It star
+gizmo_pick_file      Do what a file picker inside the open gizmo does, with a path instead of its dialog: `svg_change` lo
+dialog_answer        Press a button of the topmost modal dialog: yes, no, ok, cancel, close, apply, a button's label, or 
+dialog_auto_answer   Answer modal dialogs automatically when their title or message matches a rule's regex (case-insensit
+webview_run_javascript Evaluate JavaScript in one of OrcaSlicer's web views (Home, the device page, dialogs, plugin windows

@@ -1,0 +1,15 @@
+{
+  "port": 13619,
+  "token": "d9e9ce8ce110b4749746f354055d193848febcf446a691b5f4e6a986f87cf4bd",
+  "pid": 4741,
+  "datadir": "/home/runner/work/_temp/datadir7",
+  "display_server": "xvfb",
+  "display_server_pid": 4733,
+  "display_env": {
+    "DISPLAY": ":90",
+    "GDK_BACKEND": "x11",
+    "WAYLAND_DISPLAY": null
+  },
+  "display": ":90",
+  "url": "http://127.0.0.1:13619/mcp"
+}

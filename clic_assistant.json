@@ -1,0 +1,16 @@
+{
+  "dialogs": [
+    {
+      "buttons": [],
+      "class": "Slic3r::GUI::GuideFrame",
+      "message": "",
+      "native": false,
+      "title": "Setup Wizard",
+      "web": true
+    }
+  ],
+  "job": "j16",
+  "note": "The call is waiting on a dialog and continues after it closes; do not retry it. Answer the dialog (`widget_list`, `dialog_answer`), then `app_wait {for:\"job\", job:\"j16\"}`. Next time, give the dialog's answer as an argument where the schema has one, so the call doesn't ask.",
+  "status": "blocked_by_dialog",
+  "tool": "widget_click"
+}
