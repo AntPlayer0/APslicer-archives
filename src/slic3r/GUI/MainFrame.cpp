@@ -1,4 +1,5 @@
 #include "MainFrame.hpp"
+#include "APslicerCreality.hpp"
 #include "APslicerReparent.hpp"
 #include "format.hpp"
 #include "APslicerMods.hpp"
@@ -5016,6 +5017,7 @@ void MainFrame::refresh_printer_url()
         }
     }
     wxString url = from_u8(PrintHost::get_print_host_webui(&cfg));
+    url = apslicer_url_appareil(cfg, url); // APslicer : caméra Creality
     wxString apikey;
     const auto host_type = cfg.option<ConfigOptionEnum<PrintHostType>>("host_type")->value;
     if (cfg.has("printhost_apikey") && host_type != htSimplyPrint)

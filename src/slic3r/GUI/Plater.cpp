@@ -1,4 +1,5 @@
 #include "Plater.hpp"
+#include "APslicerCreality.hpp"
 #include "APslicerSupprimer.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "LazyPage.hpp"
@@ -3890,6 +3891,7 @@ void Sidebar::update_all_preset_comboboxes(bool update_filament_combos)
         auto print_btn_type = cfg.opt_bool("use_3mf") ? MainFrame::PrintSelectType::eExportSlicedFile
                                                       : MainFrame::PrintSelectType::eExportGcode;
         wxString url = from_u8(PrintHost::get_print_host_webui(&cfg));
+        url = apslicer_url_appareil(cfg, url); // APslicer : caméra Creality
         wxString apikey;
         if(url.empty())
             url = file_url_from_path(boost::filesystem::path(resources_dir()) / "web/orca/missing_connection.html");
@@ -14625,6 +14627,7 @@ void Plater::priv::on_tab_selection_changing(wxBookCtrlEvent& e)
         } else if (new_name == TAB_ID_MONITOR && wxGetApp().preset_bundle != nullptr) {
             auto     cfg = wxGetApp().preset_bundle->printers.get_edited_preset().config;
             wxString url = from_u8(PrintHost::get_print_host_webui(&cfg));
+            url = apslicer_url_appareil(cfg, url); // APslicer : caméra Creality
             if (PrinterWebView* view = PrinterWebView::if_built(); view != nullptr && url.empty()) {
                 // It's missing_connection page, reload so that we can replay the gif image
                 view->reload();

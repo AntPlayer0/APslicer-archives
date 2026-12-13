@@ -75,6 +75,7 @@ LIGNE2_BOUTONS = '''        Line ligne2 = m_optgroup->create_single_option_line(
 
 
 def appliquer(patch):
+    appliquer_camera(patch)
     patch('src/slic3r/GUI/PhysicalPrinterDialog.cpp', [
         (LIGNE2, LIGNE2_BOUTONS),
         ('            else\n                show_error(this, host->get_test_failed_msg(msg));\n\n            update();',
@@ -82,3 +83,12 @@ def appliquer(patch):
          '                                     _L("Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."));\n\n            update();'),
     ])
 
+def appliquer_camera(patch):
+    # onglet Appareil des Creality : caméra + page de l'imprimante (APslicerCreality.hpp)
+    for fichier, entete in (('src/slic3r/GUI/Plater.cpp', 'Plater.hpp'), ('src/slic3r/GUI/MainFrame.cpp', 'MainFrame.hpp')):
+        patch(fichier, [
+            (re.compile(r'(\n[ \t]*)(wxString url = from_u8\(PrintHost::get_print_host_webui\(&cfg\)\);)(?!\n[ \t]*url = apslicer_url_appareil)'),
+             r'\1\2\1url = apslicer_url_appareil(cfg, url); // APslicer : caméra Creality'),
+            (re.compile(r'\A(?![\s\S]*#include "APslicerCreality\.hpp")([\s\S]*?#include "' + re.escape(entete) + r'"\n)'),
+             lambda m: m.group(1) + '#include "APslicerCreality.hpp"\n'),
+        ])

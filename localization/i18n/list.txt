@@ -443,6 +443,7 @@ src/slic3r/GUI/Widgets/WebViewHostDialog.cpp
 src/slic3r/GUI/APslicerImport.hpp
 src/slic3r/GUI/APslicerModels.hpp
 src/slic3r/GUI/APslicerSupprimer.hpp
+src/slic3r/GUI/APslicerCreality.hpp
 src/slic3r/Utils/APslicerNetwork.hpp
 src/slic3r/GUI/APslicerQuick.hpp
 src/slic3r/GUI/APslicerMods.hpp
