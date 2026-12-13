@@ -24,8 +24,10 @@ jobs:
           gh run download "${{ inputs.run_id }}" -R "$GITHUB_REPOSITORY" -p 'OrcaSlicer_Windows_MSIX_*_x64' -D paquet
           f=$(find paquet -name '*.msix' | head -1)
           [ -n "$f" ] || { echo "::error::Pas de MSIX dans cette construction"; exit 1; }
-          unzip -p "$f" AppxManifest.xml | grep -o '<Identity[^>]*>'
-          V=$(unzip -p "$f" AppxManifest.xml | grep -o 'Version="[0-9.]*"' | head -1 | cut -d'"' -f2)
+          ident=$(unzip -p "$f" AppxManifest.xml | tr '\n' ' ' | grep -o '<Identity[^>]*>' || true)
+          echo "$ident"
+          V=$(echo "$ident" | grep -o 'Version="[0-9.]*"' | cut -d'"' -f2)
+          [ -n "$V" ] || { echo "::error::Version du MSIX introuvable"; exit 1; }
           cp "$f" "APslicer_${V}_x64.msix"
           echo "FICHIER=APslicer_${V}_x64.msix" >> "$GITHUB_ENV"
       - name: Brouillon « store-paquet »
