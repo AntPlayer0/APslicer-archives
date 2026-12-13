@@ -1,0 +1,21 @@
+# APslicer : cache les anciennes versions 1.x (elles redeviennent des brouillons, visibles seulement par le
+# propriétaire du dépôt ; rien n'est supprimé). Le code de la 1.x reste dans la branche apslicer-1-archive.
+name: APslicer - cacher les anciennes versions
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cacher:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Anciennes versions en brouillon
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '.[] | select(.draft == false) | select(.tag_name | startswith("v1.")) | .id' | while read -r id; do
+            gh api -X PATCH "repos/${{ github.repository }}/releases/$id" -F draft=true --jq '"caché : " + .name'
+          done
