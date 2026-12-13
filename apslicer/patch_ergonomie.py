@@ -262,7 +262,7 @@ def appliquer_scene(patch):
     ])
 
 
-BARRE_BAS = '''        m_main_sizer->Add(m_tabpanel, 1, wxEXPAND | wxTOP, 0);
+BARRE_BAS = r'''        m_main_sizer->Add(m_tabpanel, 1, wxEXPAND | wxTOP, 0);
         { // APslicer : barre du bas. Dans Préparer : « Découper » (avec son menu) ; dans Aperçu : « Imprimer » (avec
           // son menu : exporter le G-code, envoyer…). Ce sont les mêmes boutons que ceux du haut, placés sous la vue.
             auto* bas     = new wxPanel(this);
