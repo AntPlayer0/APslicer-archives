@@ -354,6 +354,9 @@ def appliquer_identite(patch):
     patch('src/slic3r/GUI/GUI_App.cpp', [
         ('    version_display = SoftFever_VERSION;\n', '    version_display = ANTSLICER_VERSION; // APslicer\n'),
     ])
+    patch('src/slic3r/GUI/TroubleshootDialog.cpp', [
+        ('new Label(this, wxString(SoftFever_VERSION), wxALIGN_CENTRE_HORIZONTAL);', 'new Label(this, wxString(ANTSLICER_VERSION), wxALIGN_CENTRE_HORIZONTAL); // APslicer'),
+    ])
     # pas de liens vers le wiki d'Orca sur les noms des réglages (le nom reste, sans lien ni soulignement)
     patch('src/slic3r/GUI/OG_CustomCtrl.cpp', [
         ('    bool suppress_hyperlinks = false;\n', '    bool suppress_hyperlinks = true; // APslicer : pas de lien vers le wiki d Orca\n'),

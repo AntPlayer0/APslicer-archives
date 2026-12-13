@@ -13,18 +13,15 @@
 
 ## Pourquoi APslicer ?
 
-- **Plus de 2 500 modèles d'imprimantes**, des plus anciennes aux plus récentes, avec des réglages vérifiés. Chaque version est testée en découpant un modèle sur chaque imprimante.
+- **Plus de 2 500 modèles d'imprimantes**, des plus anciennes aux plus récentes, avec des réglages vérifiés.
 - **Plus de 5 000 profils de filaments**, utilisables avec toutes les imprimantes.
-- **Assistant de démarrage clair** : la marque à gauche, ton imprimante en image, tes filaments, puis « Ton imprimante est-elle modifiée ? » (extrudeur, micrologiciel, capteur, buse).
-- **Ton imprimante reste la tienne** : un fichier 3MF fait pour une autre imprimante (Bambu Lab, Prusa…) n'apporte que les pièces, tes réglages ne changent pas.
-- **Onglet Modèles** : Printables, Thingiverse, Cults3D, Creality Cloud… Un clic sur « Télécharger » pose le modèle directement sur ton plateau (les ZIP sont déballés).
-- **Caméra des Creality K1 / K2** en direct dans l'onglet Appareil, et la page de ton imprimante (Klipper, OctoPrint, Creality…) juste à côté.
-- **Connexion Wi-Fi et câble (RJ45)** : deux adresses, APslicer prend celle qui répond.
-- **Barre d'outils complète** : les outils d'OrcaSlicer, Bambu Studio, Creality Print et PrusaSlicer réunis (supprimer, copier, coller, cloner, annuler…).
-- **Réglages rangés comme dans PrusaSlicer** (Couches et périmètres, Remplissage, Jupe et bordure, Supports…), avec une recherche toujours visible.
-- **Tes couleurs** : couleur principale, texte, fond, plateau et fond autour du plateau, appliqués tout de suite partout.
-- **Mises à jour automatiques** : nouvelles imprimantes, nouveaux réglages et nouvelles versions arrivent tout seuls.
-- **100 % gratuit**, sans publicité, sans abonnement, sans compte obligatoire, sans cloud.
+- **Les vraies images et les vrais plateaux** des imprimantes, quand une source libre existe (la source est écrite en petit sur chaque image).
+- **Mises à jour automatiques** : nouvelles imprimantes, nouveaux réglages et nouvelles versions arrivent tout seuls. La mise à jour s'installe en un clic.
+- **Sauvegarde de tes réglages** en un fichier (Fichier > Exporter > Sauvegarder mes réglages), proposée avant chaque mise à jour.
+- **Ta couleur** : couleur principale, couleur du plateau, mode clair ou sombre, dans Paramètres > Apparence.
+- **Réglages lisibles** : un menu Simple / Avancé / Expert et les catégories de réglages dans un menu déroulant.
+- **Moins de fenêtres qui s'ouvrent toutes seules** : tes réponses peuvent être retenues dans les Paramètres.
+- **100 % gratuit**, sans publicité, sans abonnement, sans compte obligatoire.
 
 ## Installer
 
@@ -42,7 +39,7 @@ Ouvre une demande avec le formulaire [« Imprimante manquante »](https://github
 
 ## In English
 
-APslicer is a free, open-source slicer for FDM 3D printers with ready-made, checked profiles for more than 2,500 printer models and 5,000 filaments, a clear setup wizard, a built-in model browser that drops downloads straight onto the plate, live camera for Creality K1/K2 printers, Wi-Fi and wired connection, a combined toolbar from the main slicers, custom colours and automatic updates. Download it from the [releases page](https://github.com/AntPlayer0/APslicer/releases/latest).
+APslicer is a free, open-source slicer for FDM 3D printers with ready-made, checked profiles for more than 2,500 printer models and 5,000 filaments, original printer pictures and beds where a free source exists, automatic updates and one-click installation of new versions. Download it from the [releases page](https://github.com/AntPlayer0/APslicer/releases/latest).
 
 ## Sources et licence
 

@@ -1,19 +1,39 @@
-## APslicer 2 — version de test
+## APslicer 3.0.0
 
-APslicer est un logiciel gratuit qui transforme tes modèles 3D (STL, 3MF, OBJ…) en fichier d'impression (G-code). Il est basé sur OrcaSlicer.
+APslicer est un logiciel gratuit et libre qui transforme tes modèles 3D (STL, 3MF, OBJ, STEP…) en fichier d'impression (G-code), pour toutes les imprimantes 3D FDM. Il est basé sur OrcaSlicer.
 
-**Nouveau dans APslicer 2 :**
-- **Interface façon PrusaSlicer** : plateau en grand, panneau à droite avec réglages rapides (Supports, Remplissage, Bordure) et liste des objets ; outils en haut du plateau.
-- **Onglets « Réglages d'impression », « Filaments » et « Imprimantes »** en haut, en page entière, catégories à gauche. Plus de fenêtre par-dessus.
-- **Couleurs au choix** : couleur principale, couleur du texte et couleur du fond (Paramètres > Apparence).
-- **Onglet Modèles** : Printables, Thingiverse, Cults et MakerWorld ; le modèle téléchargé s'ouvre tout seul sur le plateau.
-- **Import de tes profils PrusaSlicer et Cura**.
-- **Wi-Fi + câble** : mets deux adresses séparées par « ; », l'autre prend le relais si la première ne répond pas.
-- **Aide > Faire évoluer APslicer** : propose une idée ou demande une imprimante manquante sur GitHub.
-- **Imprimantes** : 10 modèles en plus, ligne de purge pour 101 profils qui n'en avaient pas, lignes de purge qui sortaient du plateau corrigées, tailles de plateau vérifiées. Chaque profil est testé par une vraie découpe (2 315 sur 2 315 réussies).
+### Nouveau dans la 3.0.0
 
-**Version de test** : il reste du travail (outils et réglages des autres slicers, menus clic droit, photos réelles, version Mac). Signale les bugs dans Aide > Signaler un problème.
+**Démarrage et imprimantes**
+- **Assistant de démarrage refait** : les marques dans une liste à gauche, ton imprimante en image, tes filaments, puis « Ton imprimante est-elle modifiée ? » (extrudeur, micrologiciel, capteur de nivellement, diamètre de buse), avec Retour et Suivant. La fenêtre s'agrandit et la page suit.
+- **Plus de 2 500 imprimantes et 5 000 filaments**, testés : chaque version découpe un modèle sur chaque imprimante (2 314 sur 2 314 réussies).
+- **Couture « la plus proche »** pour toutes les marques, pour une couture plus discrète.
+- **Supprimer une imprimante en un clic** : corbeille à côté de l'imprimante, ou « Supprimer cette imprimante » dans sa liste.
+- **Ton imprimante reste la tienne** : un 3MF fait pour une autre imprimante (Bambu Lab, Prusa…) n'apporte que les pièces ; tes réglages ne changent pas.
+- **Import de réglages** : PrusaSlicer, Cura, Creality Print et Bambu Studio (fichiers et ZIP), rattachés au réglage le plus proche.
+
+**Préparer et découper**
+- **Barre d'outils complète** : les outils d'OrcaSlicer, Bambu Studio, Creality Print et PrusaSlicer réunis (supprimer, tout supprimer, copier, coller, cloner, annuler, rétablir…).
+- **Réglages rangés comme dans PrusaSlicer** : Couches et périmètres, Remplissage, Jupe et bordure, Supports, Vitesse, Multi-matériaux, Avancé, Options de sortie.
+- **Recherche des réglages toujours visible**.
+- Le numéro du plateau prend **la couleur du filament**.
+
+**Modèles**
+- **Onglet Modèles** : Printables, Thingiverse, Cults3D, Creality Cloud. « Télécharger » pose le modèle directement sur ton plateau, autant de fois que tu veux ; les ZIP sont déballés ; les boutons « Ouvrir dans PrusaSlicer / Bambu Studio / Creality Print » ouvrent le modèle dans APslicer.
+
+**Imprimante connectée**
+- **Caméra en direct des Creality K1 / K2** dans l'onglet Appareil, avec les contrôles de l'imprimante à côté.
+- **Wi-Fi et câble (RJ45)** : deux adresses, chacune avec « Parcourir » et « Tester » ; APslicer utilise celle qui répond.
+- Tutoriel de connexion en images.
+
+**Apparence et confort**
+- **Tes couleurs** : couleur principale, texte, fond, plateau et fond autour du plateau ; appliquées tout de suite, partout (cases à cocher, icônes, page d'accueil). Le texte reste lisible tout seul sur un fond sombre.
+- **Toutes les fenêtres se redimensionnent**. Bouton **Appliquer** dans les Paramètres.
+- **Aucun cloud, aucun compte** : APslicer fonctionne hors ligne. Plus de liens vers des sites extérieurs dans les réglages.
+- Plusieurs plantages corrigés.
 
 ### Quel fichier télécharger ?
-- Windows : `APslicer_Windows_..._x64_portable.zip` (sans installation) ou `..._x64.zip` (à installer).
-- Linux : `APslicer_Linux_ubuntu_2404_....zip`.
+- **Windows** : `APslicer_3.0.0_Windows_x64_portable.zip` (sans installation : décompresse puis lance `APslicer.exe`) ou `APslicer_3.0.0_Windows_x64.zip` (à installer).
+- **Linux** : le fichier `Linux` (AppImage).
+
+Signale un bug ou une imprimante manquante dans Aide > Faire évoluer APslicer.
