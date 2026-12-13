@@ -153,7 +153,10 @@ patch('.github/workflows/build_orca.yml', [
 patch('scripts/msix/build_msix.ps1', [
     ('[string]$IdentityName = "OrcaSlicer.OrcaSlicer"', f'[string]$IdentityName = "{MSIX_ID[0]}"'),
     ('[string]$PublisherDisplayName = "OrcaSlicer"', f'[string]$PublisherDisplayName = "{MSIX_ID[2]}"'),
-    ("'orca-msix-staging'", "'apslicer-msix-staging'")])
+    ("'orca-msix-staging'", "'apslicer-msix-staging'"),
+    # version du paquet Store = version APslicer (sinon le Store verrait 2.6.0 et les mises à jour ne monteraient pas)
+    ("$versionContent -notmatch 'set\\(SoftFever_VERSION \"(\\d+)\\.(\\d+)\\.(\\d+)'",
+     "$versionContent -notmatch 'set\\(ANTSLICER_VERSION \"(\\d+)\\.(\\d+)\\.(\\d+)'")])
 patch('scripts/msix/AppxManifest.xml', [
     ('<DisplayName>OrcaSlicer</DisplayName>', '<DisplayName>APslicer</DisplayName>'),
     ('DisplayName="OrcaSlicer"', 'DisplayName="APslicer"'),
