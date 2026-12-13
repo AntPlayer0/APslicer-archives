@@ -7,6 +7,9 @@
 import re
 
 FR = {
+    "Add or remove printers": "Ajouter ou enlever des imprimantes",
+    "This is your only printer. Add the new one first, then you can delete this one.": "C'est ta seule imprimante. Ajoute d'abord la nouvelle, ensuite tu pourras supprimer celle-ci.",
+    "Delete the printer \"%1%\" from your list?\nYou can add it back at any time with \"Add or remove printers\".": "Supprimer l'imprimante « %1% » de ta liste ?\nTu pourras la remettre quand tu veux avec « Ajouter ou enlever des imprimantes ».",
     "APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors.": "APslicer est basé sur %1%, un slicer libre et gratuit. Merci à ses auteurs et contributeurs.",
     "Delete this printer": "Supprimer cette imprimante",
     "In the Prepare tab, click the Wi-Fi icon next to your printer.": "Dans l'onglet Préparer, clique sur l'icône Wi-Fi à côté de ton imprimante.",
@@ -21,6 +24,7 @@ def appliquer(patch):
     appliquer_preferences(patch)
     appliquer_suppression(patch)
     appliquer_apropos(patch)
+    appliquer_suppression_liste(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -161,13 +165,7 @@ def appliquer_suppression(patch):
          '        // APslicer : supprimer l\'imprimante choisie\n'
          '        auto* apsl_suppr = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_delete");\n'
          '        apsl_suppr->SetToolTip(_L("Delete this printer"));\n'
-         '        apsl_suppr->Bind(wxEVT_BUTTON, [](wxCommandEvent&) {\n'
-         '            const Preset& pr = wxGetApp().preset_bundle->printers.get_selected_preset();\n'
-         '            if (!pr.is_system && !pr.is_default) {\n'
-         '                if (Tab* tab = wxGetApp().get_tab(Preset::TYPE_PRINTER)) tab->delete_preset();\n'
-         '            } else\n'
-         '                wxGetApp().run_wizard(RunReason::RR_USER, StartPage::SP_PRINTERS);\n'
-         '        });\n\n'
+         '        apsl_suppr->Bind(wxEVT_BUTTON, [](wxCommandEvent&) { wxGetApp().CallAfter([] { apslicer_supprimer_imprimante(); }); });\n\n'
          '        // ORCA use sync button on titlebar\n        p->m_printer_bbl_sync = new ScalableButton'),
         ('        h_sizer_title->Add(apsl_mods, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer\n',
          '        h_sizer_title->Add(apsl_mods, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer\n'
@@ -180,4 +178,39 @@ def appliquer_apropos(patch):
     patch('src/slic3r/GUI/AboutDialog.cpp', [
         (re.compile(r'\A(?![\s\S]*APslicer : origine)([\s\S]*?)(    text_list\.push_back\(_L\("Open-source slicing stands)'),
          lambda m: m.group(1) + '    // APslicer : origine\n    text_list.push_back(format_wxstr(_L("APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."), "OrcaSlicer"));\n' + m.group(2)),
+    ])
+
+
+def appliquer_suppression_liste(patch):
+    # la corbeille et la ligne de la liste font la même chose (APslicerSupprimer.hpp)
+    patch('src/slic3r/GUI/Plater.cpp', [
+        ("""        apsl_suppr->Bind(wxEVT_BUTTON, [](wxCommandEvent&) {
+            const Preset& pr = wxGetApp().preset_bundle->printers.get_selected_preset();
+            if (!pr.is_system && !pr.is_default) {
+                if (Tab* tab = wxGetApp().get_tab(Preset::TYPE_PRINTER)) tab->delete_preset();
+            } else
+                wxGetApp().run_wizard(RunReason::RR_USER, StartPage::SP_PRINTERS);
+        });
+""", """        apsl_suppr->Bind(wxEVT_BUTTON, [](wxCommandEvent&) { wxGetApp().CallAfter([] { apslicer_supprimer_imprimante(); }); });
+"""),
+        (re.compile(r'\A(?![\s\S]*#include "APslicerSupprimer\.hpp")([\s\S]*?#include "Plater\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerSupprimer.hpp"\n'),
+    ])
+    patch('src/slic3r/GUI/PresetComboBoxes.hpp', [
+        (re.compile(r'(        LABEL_ITEM_WIZARD_ADD_PRINTERS,\n)(?!        LABEL_ITEM_APSLICER_DELETE_PRINTER)'),
+         r'\1        LABEL_ITEM_APSLICER_DELETE_PRINTER, // APslicer\n'),
+    ])
+    patch('src/slic3r/GUI/PresetComboBoxes.cpp', [
+        ('            set_label_marker(Append(separator(L("Select/Remove printers (system presets)")), *bmp), LABEL_ITEM_WIZARD_PRINTERS);\n'
+         '            set_label_marker(Append(separator(L("Create printer")), *bmp), LABEL_ITEM_WIZARD_ADD_PRINTERS);\n',
+         '            set_label_marker(Append(separator(L("Add or remove printers")), *bmp), LABEL_ITEM_WIZARD_PRINTERS); // APslicer\n'
+         '            set_label_marker(Append(separator(L("Create printer")), *bmp), LABEL_ITEM_WIZARD_ADD_PRINTERS);\n'
+         '            set_label_marker(Append(separator(L("Delete this printer")), *bmp), LABEL_ITEM_APSLICER_DELETE_PRINTER); // APslicer\n'),
+        ('        if (marker == LABEL_ITEM_MARKER || marker == LABEL_ITEM_DISABLED)\n            return;\n        //if (marker == LABEL_ITEM_WIZARD_PRINTERS)\n',
+         '        if (marker == LABEL_ITEM_MARKER || marker == LABEL_ITEM_DISABLED)\n            return;\n'
+         '        if (marker == LABEL_ITEM_APSLICER_DELETE_PRINTER) { // APslicer\n'
+         '            wxTheApp->CallAfter([]() { apslicer_supprimer_imprimante(); });\n            return;\n        }\n'
+         '        //if (marker == LABEL_ITEM_WIZARD_PRINTERS)\n'),
+        (re.compile(r'\A(?![\s\S]*#include "APslicerSupprimer\.hpp")([\s\S]*?#include "PresetComboBoxes\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerSupprimer.hpp"\n'),
     ])

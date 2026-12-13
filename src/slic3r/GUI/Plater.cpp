@@ -1,4 +1,5 @@
 #include "Plater.hpp"
+#include "APslicerSupprimer.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "LazyPage.hpp"
 #include "../Utils/NetworkAgent.hpp"
@@ -2891,13 +2892,7 @@ Sidebar::Sidebar(Plater *parent)
         // APslicer : supprimer l'imprimante choisie
         auto* apsl_suppr = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_delete");
         apsl_suppr->SetToolTip(_L("Delete this printer"));
-        apsl_suppr->Bind(wxEVT_BUTTON, [](wxCommandEvent&) {
-            const Preset& pr = wxGetApp().preset_bundle->printers.get_selected_preset();
-            if (!pr.is_system && !pr.is_default) {
-                if (Tab* tab = wxGetApp().get_tab(Preset::TYPE_PRINTER)) tab->delete_preset();
-            } else
-                wxGetApp().run_wizard(RunReason::RR_USER, StartPage::SP_PRINTERS);
-        });
+        apsl_suppr->Bind(wxEVT_BUTTON, [](wxCommandEvent&) { wxGetApp().CallAfter([] { apslicer_supprimer_imprimante(); }); });
 
         // ORCA use sync button on titlebar
         p->m_printer_bbl_sync = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "printer_sync_not");

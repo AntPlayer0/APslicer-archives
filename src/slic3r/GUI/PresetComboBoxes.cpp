@@ -1,4 +1,5 @@
 #include "PresetComboBoxes.hpp"
+#include "APslicerSupprimer.hpp"
 
 #include <climits>
 #include <boost/log/trivial.hpp>
@@ -1087,6 +1088,10 @@ void PlaterPresetComboBox::OnSelect(wxCommandEvent &evt)
         evt.StopPropagation();
         if (marker == LABEL_ITEM_MARKER || marker == LABEL_ITEM_DISABLED)
             return;
+        if (marker == LABEL_ITEM_APSLICER_DELETE_PRINTER) { // APslicer
+            wxTheApp->CallAfter([]() { apslicer_supprimer_imprimante(); });
+            return;
+        }
         //if (marker == LABEL_ITEM_WIZARD_PRINTERS)
         //    show_add_menu();
         //else {
@@ -1602,8 +1607,9 @@ void PlaterPresetComboBox::update()
         else if (m_type == Preset::TYPE_SLA_MATERIAL)
             set_label_marker(Append(separator(L("Add/Remove materials")), *bmp), LABEL_ITEM_WIZARD_MATERIALS);
         else {
-            set_label_marker(Append(separator(L("Select/Remove printers (system presets)")), *bmp), LABEL_ITEM_WIZARD_PRINTERS);
+            set_label_marker(Append(separator(L("Add or remove printers")), *bmp), LABEL_ITEM_WIZARD_PRINTERS); // APslicer
             set_label_marker(Append(separator(L("Create printer")), *bmp), LABEL_ITEM_WIZARD_ADD_PRINTERS);
+            set_label_marker(Append(separator(L("Delete this printer")), *bmp), LABEL_ITEM_APSLICER_DELETE_PRINTER); // APslicer
         }
     }
 

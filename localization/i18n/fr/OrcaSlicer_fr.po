@@ -38629,6 +38629,22 @@ msgstr "Supprimer cette imprimante"
 msgid "APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."
 msgstr "APslicer est basé sur %1%, un slicer libre et gratuit. Merci à ses auteurs et contributeurs."
 
+# AI Translated
+msgid "Add or remove printers"
+msgstr "Ajouter ou enlever des imprimantes"
+
+# AI Translated
+msgid "This is your only printer. Add the new one first, then you can delete this one."
+msgstr "C'est ta seule imprimante. Ajoute d'abord la nouvelle, ensuite tu pourras supprimer celle-ci."
+
+# AI Translated
+msgid ""
+"Delete the printer \"%1%\" from your list?\n"
+"You can add it back at any time with \"Add or remove printers\"."
+msgstr ""
+"Supprimer l'imprimante « %1% » de ta liste ?\n"
+"Tu pourras la remettre quand tu veux avec « Ajouter ou enlever des imprimantes »."
+
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"
 
