@@ -9578,6 +9578,8 @@ void GUI_App::open_preferences(PreferencesTab tab, const std::string& highlight_
         } else {
             Bed3D::DEFAULT_MODEL_COLOR = plateau_origine; Bed3D::DEFAULT_MODEL_COLOR_DARK = plateau_origine_sombre; PartPlate::SELECT_COLOR = selection_origine;
         }
+        ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"));
+        // APslicer : texte et fond tout de suite
         init_label_colours();
         recreate_GUI(_L("Applying the colours"));
     }

@@ -1,4 +1,5 @@
 #include "WebViewDialog.hpp"
+#include "APslicerTheme.hpp"
 
 #include "CloudProvider.hpp"
 #include "I18N.hpp"
@@ -1018,6 +1019,19 @@ void WebViewPanel::OnDocumentLoaded(wxWebViewEvent& evt)
     if (m_cloud_browser && m_cloud_browser->IsShown())
         RunScript("SetCloudMode(true)");
     UpdateState();
+
+    // APslicer : la page d'accueil prend la couleur de fond et de texte choisies dans les Paramètres
+    if (const auto& u = ::aptheme::user_colours(); u.has_bg || u.has_text) {
+        const wxString bg = u.has_bg ? u.bg.GetAsString(wxC2S_HTML_SYNTAX) : wxString(), tx = u.has_text ? u.text.GetAsString(wxC2S_HTML_SYNTAX) : wxString();
+        RunScript(wxString::Format(
+            "(function(){var bg='%s',tx='%s';function f(){var s=document.getElementById('apsl-couleurs');"
+            "if(!s){s=document.createElement('style');s.id='apsl-couleurs';document.head.appendChild(s);}"
+            "s.textContent='html,body{'+(bg?'background:'+bg+' !important;':'')+(tx?'color:'+tx+' !important;':'')+'}';"
+            "document.querySelectorAll('body *').forEach(function(e){var c=getComputedStyle(e);"
+            "if(bg&&(c.backgroundColor==='rgb(255, 255, 255)'||c.backgroundColor==='rgb(45, 45, 49)'))e.style.backgroundColor=bg;"
+            "if(tx&&(c.color==='rgb(0, 0, 0)'||c.color==='rgb(51, 51, 51)'||c.color==='rgb(54, 54, 54)'||c.color==='rgb(38, 46, 48)'||c.color==='rgb(239, 239, 240)'))e.style.color=tx;});}"
+            "f();setTimeout(f,800);setTimeout(f,2500);})()", bg, tx));
+    }
     SendCloudProvidersInfo();
 }
 

@@ -18,6 +18,14 @@ namespace aptheme {
 // Couleur par défaut d'APslicer.
 inline const char* default_hex() { return "#E8590C"; }
 
+// Augmente à chaque changement de couleurs : les caches d'icônes (BitmapCache) se vident alors d'eux-mêmes,
+// pour que les cases à cocher, interrupteurs et icônes prennent la nouvelle couleur sans redémarrer.
+inline int& generation()
+{
+    static int g = 0;
+    return g;
+}
+
 struct Palette
 {
     int         r = 232, g = 89, b = 12;
@@ -59,6 +67,7 @@ inline void set_accent(const std::string& hex)
     Slic3r::apslicer_accent_rgb()[0] = p.r / 255.f;
     Slic3r::apslicer_accent_rgb()[1] = p.g / 255.f;
     Slic3r::apslicer_accent_rgb()[2] = p.b / 255.f;
+    ++generation();
 }
 
 inline const char* shade(int i)
@@ -101,6 +110,14 @@ inline void set_user_colours(const std::string& text, const std::string& bg)
     u.has_bg   = ok(bg);
     if (u.has_text) u.text = wxColour(text);
     if (u.has_bg) u.bg = wxColour(bg);
+    // Fond choisi sans couleur de texte : le texte se règle tout seul pour rester lisible (clair sur fond sombre,
+    // foncé sur fond clair).
+    if (u.has_bg && !u.has_text) {
+        const double lum = 0.299 * u.bg.Red() + 0.587 * u.bg.Green() + 0.114 * u.bg.Blue();
+        u.has_text = true;
+        u.text     = lum < 128. ? wxColour(0xE5, 0xE5, 0xE5) : wxColour(0x26, 0x2E, 0x30);
+    }
+    ++generation();
 }
 
 // Remplace une teinte de texte ou de fond d'origine (déjà passée en mode sombre si besoin) par celle de l'utilisateur.

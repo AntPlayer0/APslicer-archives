@@ -14,6 +14,8 @@
 #include <imgui/imgui.h>
 
 #include "libslic3r/Color.hpp"
+#include "APslicerTheme.hpp"
+#include <vector>
 struct NSVGimage;
 
 namespace Slic3r { namespace GUI {
@@ -26,7 +28,17 @@ public:
 	void 			clear();
 	double			scale() { return m_scale; }
 
-	wxBitmap* 		find(const std::string &name) 		{ auto it = m_map.find(name); return (it == m_map.end()) ? nullptr : it->second; }
+	// APslicer : couleurs changées depuis la mise en cache -> on repart d'un cache vide. Les anciennes images
+	// ne sont pas détruites (une fenêtre peut encore les montrer) ; elles restent jusqu'à la fermeture.
+	void			rafraichir()
+	{
+		if (m_generation == ::aptheme::generation()) return;
+		m_generation = ::aptheme::generation();
+		static std::vector<wxBitmap*> anciennes;
+		for (auto& p : m_map) anciennes.push_back(p.second);
+		m_map.clear();
+	}
+	wxBitmap* 		find(const std::string &name) 		{ rafraichir(); auto it = m_map.find(name); return (it == m_map.end()) ? nullptr : it->second; }
 	const wxBitmap* find(const std::string &name) const { return const_cast<BitmapCache*>(this)->find(name); }
 
 	wxBitmap*       insert(const std::string &name, size_t width, size_t height);
@@ -63,6 +75,7 @@ public:
 
 private:
     std::map<std::string, wxBitmap*>	m_map;
+    int     m_generation = ::aptheme::generation(); // APslicer
     double	m_gs	= 0.2;	// value, used for image.ConvertToGreyscale(m_gs, m_gs, m_gs)
 	double	m_scale = 1.0;	// value, used for correct scaling of SVG icons on Retina display
 };

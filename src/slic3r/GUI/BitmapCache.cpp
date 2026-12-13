@@ -82,6 +82,7 @@ static wxBitmap wxImage_to_wxBitmap_with_alpha(wxImage &&image, float scale = 1.
 wxBitmap* BitmapCache::insert(const std::string &bitmap_key, size_t width, size_t height)
 {
     wxBitmap *bitmap = nullptr;
+    rafraichir(); // APslicer
     auto      it     = m_map.find(bitmap_key);
     if (it == m_map.end()) {
         bitmap = new wxBitmap(width, height
@@ -113,6 +114,7 @@ wxBitmap* BitmapCache::insert(const std::string &bitmap_key, size_t width, size_
 wxBitmap* BitmapCache::insert(const std::string &bitmap_key, const wxBitmap &bmp)
 {
     wxBitmap *bitmap = nullptr;
+    rafraichir(); // APslicer
     auto      it     = m_map.find(bitmap_key);
     if (it == m_map.end()) {
         bitmap = new wxBitmap(bmp);
@@ -256,6 +258,7 @@ wxBitmap* BitmapCache::load_png(const std::string &bitmap_name, unsigned width, 
                                            "-w" + std::to_string(width))
                                          + (grayscale ? "-gs" : "");
 
+    rafraichir(); // APslicer
     auto it = m_map.find(bitmap_key);
     if (it != m_map.end())
         return it->second;
@@ -335,6 +338,7 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
                                          + (grayscale ? "-gs" : "")
                                          + new_color;
 
+    rafraichir(); // APslicer
     auto it = m_map.find(bitmap_key);
     if (it != m_map.end())
         return it->second;

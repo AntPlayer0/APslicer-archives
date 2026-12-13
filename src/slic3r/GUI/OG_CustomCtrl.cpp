@@ -392,7 +392,7 @@ void OG_CustomCtrl::OnMotion(wxMouseEvent& event)
     CtrlLine* focusedLine = nullptr;
     // BBS
 
-    bool suppress_hyperlinks = false;
+    bool suppress_hyperlinks = true; // APslicer : pas de lien vers le wiki d Orca
 
     for (CtrlLine& line : ctrl_lines) {
         // A line that is not drawn or draws no toggle must drop its hover flag: its box is not
@@ -869,7 +869,7 @@ void OG_CustomCtrl::CtrlLine::render(wxDC& dc, wxCoord h_pos, wxCoord v_pos)
     Field* field = og_line.get_options().empty() ? nullptr :
                    ctrl->opt_group->get_field(og_line.get_options().front().opt_id);
 
-    bool suppress_hyperlinks = false;
+    bool suppress_hyperlinks = true; // APslicer : pas de lien vers le wiki d Orca
     if (draw_just_act_buttons) {
         // A full-width row (a G-code block) has no label column, so its toggle opens the row and
         // the editor keeps its own band below.
@@ -1287,7 +1287,7 @@ wxCoord OG_CustomCtrl::CtrlLine::draw_edit_bmp(wxDC &dc, wxPoint pos, const wxBi
 
 bool OG_CustomCtrl::CtrlLine::launch_browser() const
 {
-    if (!is_focused || og_line.label_path.empty())
+    if (true || !is_focused || og_line.label_path.empty()) // APslicer : pas de lien
         return false;
 
     return OptionsGroup::launch_browser(og_line.label_path);

@@ -29,7 +29,8 @@ def appliquer(patch):
     appliquer_apropos(patch)
     appliquer_suppression_liste(patch)
     appliquer_scene(patch)
-    appliquer_barre_bas(patch)
+    appliquer_couleurs_partout(patch)
+    appliquer_identite(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -317,4 +318,44 @@ def appliquer_barre_bas(patch):
     patch('src/slic3r/GUI/MainFrame.cpp', [
         (re.compile(r'        m_main_sizer->Add\(m_tabpanel, 1, wxEXPAND \| wxTOP, 0\);\n(?!        \{ // APslicer : barre du bas)'),
          lambda m: BARRE_BAS),
+    ])
+
+
+def appliquer_couleurs_partout(patch):
+    # couleurs de texte et de fond appliquées tout de suite partout (pas seulement au prochain lancement)
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'(?<!APslicer : texte et fond tout de suite\n)(        init_label_colours\(\);\n        recreate_GUI\(_L\("Applying the colours"\)\);)'),
+         lambda m: '        ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"));\n'
+                   '        // APslicer : texte et fond tout de suite\n' + m.group(1)),
+    ])
+
+
+ACCUEIL_JS = r'''
+    // APslicer : la page d'accueil prend la couleur de fond et de texte choisies dans les Paramètres
+    if (const auto& u = ::aptheme::user_colours(); u.has_bg || u.has_text) {
+        const wxString bg = u.has_bg ? u.bg.GetAsString(wxC2S_HTML_SYNTAX) : wxString(), tx = u.has_text ? u.text.GetAsString(wxC2S_HTML_SYNTAX) : wxString();
+        RunScript(wxString::Format(
+            "(function(){var bg='%s',tx='%s';function f(){var s=document.getElementById('apsl-couleurs');"
+            "if(!s){s=document.createElement('style');s.id='apsl-couleurs';document.head.appendChild(s);}"
+            "s.textContent='html,body{'+(bg?'background:'+bg+' !important;':'')+(tx?'color:'+tx+' !important;':'')+'}';"
+            "document.querySelectorAll('body *').forEach(function(e){var c=getComputedStyle(e);"
+            "if(bg&&(c.backgroundColor==='rgb(255, 255, 255)'||c.backgroundColor==='rgb(45, 45, 49)'))e.style.backgroundColor=bg;"
+            "if(tx&&(c.color==='rgb(0, 0, 0)'||c.color==='rgb(51, 51, 51)'||c.color==='rgb(54, 54, 54)'||c.color==='rgb(38, 46, 48)'||c.color==='rgb(239, 239, 240)'))e.style.color=tx;});}"
+            "f();setTimeout(f,800);setTimeout(f,2500);})()", bg, tx));
+    }
+'''
+
+
+def appliquer_identite(patch):
+    # pas de liens vers le wiki d'Orca sur les noms des réglages (le nom reste, sans lien ni soulignement)
+    patch('src/slic3r/GUI/OG_CustomCtrl.cpp', [
+        ('    bool suppress_hyperlinks = false;\n', '    bool suppress_hyperlinks = true; // APslicer : pas de lien vers le wiki d Orca\n'),
+        (re.compile(r'    if \(!is_focused \|\| og_line\.label_path\.empty\(\)\)'),
+         '    if (true || !is_focused || og_line.label_path.empty()) // APslicer : pas de lien'),
+    ])
+    patch('src/slic3r/GUI/WebViewDialog.cpp', [
+        (re.compile(r'(        RunScript\("SetCloudMode\(true\)"\);\n    UpdateState\(\);\n)(?!\n    // APslicer : la page d.accueil)'),
+         lambda m: m.group(1) + ACCUEIL_JS),
+        (re.compile(r'\A(?![\s\S]*#include "APslicerTheme\.hpp")([\s\S]*?#include "WebViewDialog\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerTheme.hpp"\n'),
     ])
