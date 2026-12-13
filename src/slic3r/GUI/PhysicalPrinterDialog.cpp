@@ -401,10 +401,10 @@ void PhysicalPrinterDialog::build_printhost_settings(ConfigOptionsGroup* m_optgr
         def.set_default_value(new ConfigOptionString(""));
         Line ligne2 = m_optgroup->create_single_option_line(Option(def, "apslicer_host2"));
         // APslicer : mêmes boutons que pour l'adresse Wi-Fi, appliqués à l'adresse câble
-        ligne2.append_widget([this, create_sizer_with_btn](wxWindow* parent) {
+        ligne2.append_widget([this, m_optgroup, create_sizer_with_btn](wxWindow* parent) {
             Button* parcourir = nullptr;
             auto*   sizer     = create_sizer_with_btn(parent, &parcourir, "printer_host_browser", _L("Browse") + " " + dots);
-            parcourir->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) {
+            parcourir->Bind(wxEVT_BUTTON, [this, m_optgroup](wxCommandEvent&) {
                 wxString trouve;
                 if (m_config->opt_enum<PrintHostType>("host_type") == htCrealityPrint) {
                     CrealityDiscoveryDialog dialog(this);
