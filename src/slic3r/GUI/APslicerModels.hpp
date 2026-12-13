@@ -8,7 +8,7 @@
 //     Téléchargements : APslicer le repère tant que l'onglet est ouvert et l'importe ;
 //  3) les boutons « Ouvrir dans PrusaSlicer / OrcaSlicer / Bambu Studio / Cura… » des sites ouvrent le modèle dans APslicer ;
 //  4) un ZIP (Thingiverse, Cults3D…) est ouvert comme tel : APslicer propose les pièces qu'il contient ;
-//  5) MakerWorld refuse l'affichage intégré : il s'ouvre dans le navigateur de l'ordinateur et ce qu'on y
+//  5) MakerWorld n'est plus proposé (il plante dans une fenêtre intégrée) ; un lien vers lui s'ouvre dans le navigateur et ce qu'on y
 //     télécharge arrive quand même sur le plateau (le dossier Téléchargements est surveillé 30 minutes) ;
 //  6) sous Windows, APslicer prend la main sur les téléchargements de la page (WebView2) : le fichier ne passe
 //     plus par le dossier Téléchargements, il est enregistré par APslicer puis posé sur le plateau, avec la
@@ -126,7 +126,6 @@ private:
             {"Thingiverse", "https://www.thingiverse.com/"},
             {"Cults3D", "https://cults3d.com/fr/mod%C3%A8les-3d/gratuit"},
             {"Creality Cloud", "https://www.crealitycloud.com/models"},
-            {"MakerWorld", "https://makerworld.com/fr"}, // s'ouvre dans le navigateur
         };
         return s;
     }
@@ -207,9 +206,11 @@ private:
         return pieces;
     }
 
-    void import_file(const std::string& path)
+    // depuis_dossier : fichier repéré dans le dossier Téléchargements (importé une seule fois) ; sinon, un
+    // téléchargement demandé : importé à chaque fois, même s'il porte le même nom qu'avant.
+    void import_file(const std::string& path, bool depuis_dossier = false)
     {
-        if (!m_imported.insert(path).second) return;
+        if (depuis_dossier && !m_imported.insert(path).second) return;
         std::vector<std::string> pieces;
         if (boost::iends_with(path, ".zip")) pieces = deballer_zip(path);
         else if (est_piece(path)) pieces.push_back(path);
@@ -364,7 +365,7 @@ private:
             const auto taille = boost::filesystem::file_size(p, ec);
             if (ec || taille == 0) continue;
             if (m_tailles[p.string()] != taille) { m_tailles[p.string()] = taille; continue; }
-            import_file(p.string());
+            import_file(p.string(), true);
         }
     }
 

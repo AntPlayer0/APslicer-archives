@@ -18,8 +18,9 @@ html
 body
 {
 	height:100%;
-	max-height: 660px;
-	max-width: 820px;
+	/* APslicer : la page suit la taille de la fenêtre (agrandie ou plein écran) */
+	max-height: none;
+	max-width: none;
 	padding: 0;
 	border: 0;
 	margin: 0;	

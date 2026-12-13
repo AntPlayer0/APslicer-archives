@@ -130,6 +130,7 @@ static void add_page_strings(wxWebView *webView)
         {"aps_conn_step2", _u8L("Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers.")},
         {"aps_conn_step2_help", _u8L("The IP address is shown on the printer's screen, in its network or Wi-Fi settings.")},
         {"aps_conn_step3", _u8L("Click OK: this Device tab then shows your printer.")},
+        {"aps_conn_delay", _u8L("A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh.")},
     };
     webView->AddUserScript(wxString::FromUTF8(WebViewHostDialog::localized_strings_script(strings)));
     // Stamps data-orca-theme before first paint; the view is in g_webviews, so a theme change reloads it.

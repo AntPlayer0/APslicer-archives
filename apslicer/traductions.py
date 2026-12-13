@@ -122,6 +122,8 @@ try:
     AJOUTS_FR.update(_FR6)
     from patch_ergonomie import FR as _FR7
     AJOUTS_FR.update(_FR7)
+    from patch_connexion import FR as _FR8
+    AJOUTS_FR.update(_FR8)
 except ImportError:
     pass
 

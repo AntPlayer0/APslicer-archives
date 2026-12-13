@@ -1329,6 +1329,53 @@ void MainFrame::update_layout()
             m_tabpanel->InsertPage(prepare_pos + 4, "apslicer_printer", m_param_dialog->panel(), _L("Printers"), "tab_auxiliary_active");
         }
         m_main_sizer->Add(m_tabpanel, 1, wxEXPAND | wxTOP, 0);
+        { // APslicer : barre du bas. Dans Préparer : « Découper » (avec son menu) ; dans Aperçu : « Imprimer » (avec
+          // son menu : exporter le G-code, envoyer…). Ce sont les mêmes boutons que ceux du haut, placés sous la vue.
+            auto* bas     = new wxPanel(this);
+            bas->SetBackgroundColour(StateColor::darkModeColorFor(wxColour("#F4F4F4")));
+            auto* sz      = new wxBoxSizer(wxHORIZONTAL);
+            auto* action  = new Button(bas, _L("Slice plate"));
+            action->SetStyle(ButtonStyle::Confirm, ButtonType::Choice);
+            auto* menu    = new Button(bas, "", "drop_down", 0, 16);
+            menu->SetStyle(ButtonStyle::Confirm, ButtonType::Icon);
+            menu->SetToolTip(_L("More options"));
+            sz->AddStretchSpacer();
+            sz->Add(action, 0, wxALIGN_CENTER_VERTICAL | wxTOP | wxBOTTOM, FromDIP(6));
+            sz->Add(menu, 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(4));
+            sz->AddSpacer(FromDIP(12));
+            bas->SetSizer(sz);
+            m_main_sizer->Add(bas, 0, wxEXPAND);
+            auto dans_apercu = [this]() { return m_tabpanel->GetSelectedPageName() == TAB_ID_PREVIEW; };
+            auto montrer = [this, bas]() {
+                const wxString page = m_tabpanel->GetSelectedPageName();
+                const bool     voir = page == TAB_ID_PREPARE || page == TAB_ID_PREVIEW;
+                if (bas->IsShown() != voir) { bas->Show(voir); Layout(); }
+            };
+            action->Bind(wxEVT_BUTTON, [this, dans_apercu](wxCommandEvent&) {
+                wxWindow* cible = dans_apercu() ? static_cast<wxWindow*>(m_print_btn) : static_cast<wxWindow*>(m_slice_btn);
+                if (cible == nullptr || !cible->IsEnabled()) return;
+                wxCommandEvent clic(wxEVT_BUTTON, cible->GetId());
+                clic.SetEventObject(cible);
+                cible->GetEventHandler()->ProcessEvent(clic);
+            });
+            menu->Bind(wxEVT_BUTTON, [this, dans_apercu](wxCommandEvent&) {
+                wxWindow* cible = dans_apercu() ? static_cast<wxWindow*>(m_print_option_btn) : static_cast<wxWindow*>(m_slice_option_btn);
+                if (cible == nullptr || !cible->IsEnabled()) return;
+                wxCommandEvent clic(wxEVT_BUTTON, cible->GetId());
+                clic.SetEventObject(cible);
+                cible->GetEventHandler()->ProcessEvent(clic);
+            });
+            // même texte et même état que le bouton du haut
+            bas->Bind(wxEVT_UPDATE_UI, [this, action, menu, dans_apercu, montrer](wxUpdateUIEvent&) {
+                montrer();
+                wxWindow* haut = dans_apercu() ? static_cast<wxWindow*>(m_print_btn) : static_cast<wxWindow*>(m_slice_btn);
+                if (haut == nullptr) return;
+                if (action->GetLabel() != haut->GetLabel()) { action->SetLabel(haut->GetLabel()); action->GetParent()->Layout(); }
+                if (action->IsEnabled() != haut->IsEnabled()) { action->Enable(haut->IsEnabled()); menu->Enable(haut->IsEnabled()); }
+            });
+            m_tabpanel->Bind(wxEVT_NOTEBOOK_PAGE_CHANGED, [montrer](wxBookCtrlEvent& e) { e.Skip(); montrer(); });
+            bas->Show(false);
+        }
 
         m_tabpanel->Bind(wxCUSTOMEVT_NOTEBOOK_SEL_CHANGED, [this](wxCommandEvent& evt)
         {

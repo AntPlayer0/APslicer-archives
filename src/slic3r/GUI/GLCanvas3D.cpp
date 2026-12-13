@@ -9966,6 +9966,17 @@ void GLCanvas3D::_render_background()
     glsafe(::glDisable(GL_DEPTH_TEST));
 
     ColorRGBA background_color = m_is_dark ? DEFAULT_BG_LIGHT_COLOR_DARK : DEFAULT_BG_LIGHT_COLOR;
+    // APslicer : fond autour du plateau choisi dans les Paramètres, sinon la couleur de fond adoucie
+    if (const AppConfig* ac = wxGetApp().app_config; ac != nullptr) {
+        const std::string scene = ac->get("apslicer_scene_color"), fond = ac->get("apslicer_bg_color");
+        const wxColour    c(wxString::FromUTF8(!scene.empty() ? scene : fond));
+        if (c.IsOk() && (!scene.empty() || !fond.empty())) {
+            ColorRGBA choisi(c.Red() / 255.f, c.Green() / 255.f, c.Blue() / 255.f, 1.f);
+            if (scene.empty()) // fond de l interface : mélangé au gris pour garder le contraste avec le plateau
+                for (int i = 0; i < 3; ++i) choisi[i] = 0.6f * choisi[i] + 0.4f * background_color[i];
+            background_color = choisi;
+        }
+    }
     ColorRGBA error_background_color = m_is_dark ? ERROR_BG_LIGHT_COLOR_DARK : ERROR_BG_LIGHT_COLOR;
     const ColorRGBA bottom_color = use_error_color ? error_background_color : background_color;
 

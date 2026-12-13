@@ -38645,6 +38645,30 @@ msgstr ""
 "Supprimer l'imprimante « %1% » de ta liste ?\n"
 "Tu pourras la remettre quand tu veux avec « Ajouter ou enlever des imprimantes »."
 
+# AI Translated
+msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
+msgstr "Astuce : une imprimante qui vient de s'allumer peut mettre jusqu'à une minute à répondre. Attends un peu et teste encore. L'ordinateur et l'imprimante doivent être sur le même réseau (même box ou routeur) ; l'un peut être en câble et l'autre en Wi-Fi."
+
+# AI Translated
+msgid "Enter the cable (RJ45) IP address first."
+msgstr "Entre d'abord l'adresse IP câble (RJ45)."
+
+# AI Translated
+msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
+msgstr "Une imprimante qui vient de s'allumer peut mettre jusqu'à une minute à répondre : attends un peu, puis clique sur Actualiser."
+
+# AI Translated
+msgid "Background around the plate"
+msgstr "Fond autour du plateau"
+
+# AI Translated
+msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
+msgstr "Couleur de la vue 3D autour du plateau. Laisse vide pour suivre la couleur de fond."
+
+# AI Translated
+msgid "More options"
+msgstr "Plus d'options"
+
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"
 

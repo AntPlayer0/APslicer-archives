@@ -7,6 +7,9 @@
 import re
 
 FR = {
+    "More options": "Plus d'options",
+    "Background around the plate": "Fond autour du plateau",
+    "Colour of the 3D view around the plate. Leave empty to follow the background colour.": "Couleur de la vue 3D autour du plateau. Laisse vide pour suivre la couleur de fond.",
     "Add or remove printers": "Ajouter ou enlever des imprimantes",
     "This is your only printer. Add the new one first, then you can delete this one.": "C'est ta seule imprimante. Ajoute d'abord la nouvelle, ensuite tu pourras supprimer celle-ci.",
     "Delete the printer \"%1%\" from your list?\nYou can add it back at any time with \"Add or remove printers\".": "Supprimer l'imprimante « %1% » de ta liste ?\nTu pourras la remettre quand tu veux avec « Ajouter ou enlever des imprimantes ».",
@@ -25,6 +28,8 @@ def appliquer(patch):
     appliquer_suppression(patch)
     appliquer_apropos(patch)
     appliquer_suppression_liste(patch)
+    appliquer_scene(patch)
+    appliquer_barre_bas(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -163,7 +168,7 @@ def appliquer_suppression(patch):
     patch('src/slic3r/GUI/Plater.cpp', [
         ('        // ORCA use sync button on titlebar\n        p->m_printer_bbl_sync = new ScalableButton',
          '        // APslicer : supprimer l\'imprimante choisie\n'
-         '        auto* apsl_suppr = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_delete");\n'
+         '        auto* apsl_suppr = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_trash");\n'
          '        apsl_suppr->SetToolTip(_L("Delete this printer"));\n'
          '        apsl_suppr->Bind(wxEVT_BUTTON, [](wxCommandEvent&) { wxGetApp().CallAfter([] { apslicer_supprimer_imprimante(); }); });\n\n'
          '        // ORCA use sync button on titlebar\n        p->m_printer_bbl_sync = new ScalableButton'),
@@ -213,4 +218,103 @@ def appliquer_suppression_liste(patch):
          '        //if (marker == LABEL_ITEM_WIZARD_PRINTERS)\n'),
         (re.compile(r'\A(?![\s\S]*#include "APslicerSupprimer\.hpp")([\s\S]*?#include "PresetComboBoxes\.hpp"\n)'),
          lambda m: m.group(1) + '#include "APslicerSupprimer.hpp"\n'),
+    ])
+
+
+def appliquer_scene(patch):
+    # Couleurs : « Fond autour du plateau » (la zone grise de la vue 3D). Sans choix, elle suit la couleur de fond
+    # de l'interface, adoucie vers le gris pour que le plateau et les pièces restent bien visibles.
+    patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+        (re.compile(r'(    bg_colour\.own_row = true;\n)(?!    // APslicer : fond de la vue 3D)'),
+         r'\1    // APslicer : fond de la vue 3D\n'
+         r'    Preference& scene_colour = t.text("apslicer_scene_color", L("Background around the plate"),\n'
+         r'        {L("Colour of the 3D view around the plate. Leave empty to follow the background colour.")});\n'
+         r'    scene_colour.own_row = true;\n'),
+    ])
+    patch('src/slic3r/GUI/Preferences.cpp', [
+        ('p.key == "apslicer_plate_color" || p.key == "apslicer_accent") {',
+         'p.key == "apslicer_plate_color" || p.key == "apslicer_accent" || p.key == "apslicer_scene_color") {'),
+    ])
+    patch('src/slic3r/GUI/APslicerColours.hpp', [
+        (re.compile(r'\A(?![\s\S]*apslicer_scene_color)([\s\S]*?)(    if \(key == "apslicer_plate_color"\)\n)'),
+         r'\1    if (key == "apslicer_scene_color") // APslicer : fond autour du plateau\n'
+         r'        return {{"#E6E8EB", _L("Light grey")}, {"#D9DDE3", _L("Grey")}, {"#DCE6F2", _L("Blue")}, {"#4A4F57", _L("Dark grey")}, {"#2A2D33", _L("Black")}};\n'
+         r'\2'),
+    ])
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        ('const std::vector<std::string> apsl_cles = {"apslicer_accent", "apslicer_plate_color", "apslicer_text_color", "apslicer_bg_color"};',
+         'const std::vector<std::string> apsl_cles = {"apslicer_accent", "apslicer_plate_color", "apslicer_text_color", "apslicer_bg_color", "apslicer_scene_color"};'),
+    ])
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        (re.compile(r'(    ColorRGBA background_color = m_is_dark \? DEFAULT_BG_LIGHT_COLOR_DARK : DEFAULT_BG_LIGHT_COLOR;\n)(?!    // APslicer : fond)'),
+         lambda m: m.group(1) +
+         '    // APslicer : fond autour du plateau choisi dans les Paramètres, sinon la couleur de fond adoucie\n'
+         '    if (const AppConfig* ac = wxGetApp().app_config; ac != nullptr) {\n'
+         '        const std::string scene = ac->get("apslicer_scene_color"), fond = ac->get("apslicer_bg_color");\n'
+         '        const wxColour    c(wxString::FromUTF8(!scene.empty() ? scene : fond));\n'
+         '        if (c.IsOk() && (!scene.empty() || !fond.empty())) {\n'
+         '            ColorRGBA choisi(c.Red() / 255.f, c.Green() / 255.f, c.Blue() / 255.f, 1.f);\n'
+         '            if (scene.empty()) // fond de l interface : mélangé au gris pour garder le contraste avec le plateau\n'
+         '                for (int i = 0; i < 3; ++i) choisi[i] = 0.6f * choisi[i] + 0.4f * background_color[i];\n'
+         '            background_color = choisi;\n'
+         '        }\n'
+         '    }\n'),
+    ])
+
+
+BARRE_BAS = '''        m_main_sizer->Add(m_tabpanel, 1, wxEXPAND | wxTOP, 0);
+        { // APslicer : barre du bas. Dans Préparer : « Découper » (avec son menu) ; dans Aperçu : « Imprimer » (avec
+          // son menu : exporter le G-code, envoyer…). Ce sont les mêmes boutons que ceux du haut, placés sous la vue.
+            auto* bas     = new wxPanel(this);
+            bas->SetBackgroundColour(StateColor::darkModeColorFor(wxColour("#F4F4F4")));
+            auto* sz      = new wxBoxSizer(wxHORIZONTAL);
+            auto* action  = new Button(bas, _L("Slice plate"));
+            action->SetStyle(ButtonStyle::Confirm, ButtonType::Choice);
+            auto* menu    = new Button(bas, "", "drop_down", 0, 16);
+            menu->SetStyle(ButtonStyle::Confirm, ButtonType::Icon);
+            menu->SetToolTip(_L("More options"));
+            sz->AddStretchSpacer();
+            sz->Add(action, 0, wxALIGN_CENTER_VERTICAL | wxTOP | wxBOTTOM, FromDIP(6));
+            sz->Add(menu, 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(4));
+            sz->AddSpacer(FromDIP(12));
+            bas->SetSizer(sz);
+            m_main_sizer->Add(bas, 0, wxEXPAND);
+            auto dans_apercu = [this]() { return m_tabpanel->GetSelectedPageName() == TAB_ID_PREVIEW; };
+            auto montrer = [this, bas]() {
+                const wxString page = m_tabpanel->GetSelectedPageName();
+                const bool     voir = page == TAB_ID_PREPARE || page == TAB_ID_PREVIEW;
+                if (bas->IsShown() != voir) { bas->Show(voir); Layout(); }
+            };
+            action->Bind(wxEVT_BUTTON, [this, dans_apercu](wxCommandEvent&) {
+                wxWindow* cible = dans_apercu() ? static_cast<wxWindow*>(m_print_btn) : static_cast<wxWindow*>(m_slice_btn);
+                if (cible == nullptr || !cible->IsEnabled()) return;
+                wxCommandEvent clic(wxEVT_BUTTON, cible->GetId());
+                clic.SetEventObject(cible);
+                cible->GetEventHandler()->ProcessEvent(clic);
+            });
+            menu->Bind(wxEVT_BUTTON, [this, dans_apercu](wxCommandEvent&) {
+                wxWindow* cible = dans_apercu() ? static_cast<wxWindow*>(m_print_option_btn) : static_cast<wxWindow*>(m_slice_option_btn);
+                if (cible == nullptr || !cible->IsEnabled()) return;
+                wxCommandEvent clic(wxEVT_BUTTON, cible->GetId());
+                clic.SetEventObject(cible);
+                cible->GetEventHandler()->ProcessEvent(clic);
+            });
+            // même texte et même état que le bouton du haut
+            bas->Bind(wxEVT_UPDATE_UI, [this, action, menu, dans_apercu, montrer](wxUpdateUIEvent&) {
+                montrer();
+                wxWindow* haut = dans_apercu() ? static_cast<wxWindow*>(m_print_btn) : static_cast<wxWindow*>(m_slice_btn);
+                if (haut == nullptr) return;
+                if (action->GetLabel() != haut->GetLabel()) { action->SetLabel(haut->GetLabel()); action->GetParent()->Layout(); }
+                if (action->IsEnabled() != haut->IsEnabled()) { action->Enable(haut->IsEnabled()); menu->Enable(haut->IsEnabled()); }
+            });
+            m_tabpanel->Bind(wxEVT_NOTEBOOK_PAGE_CHANGED, [montrer](wxBookCtrlEvent& e) { e.Skip(); montrer(); });
+            bas->Show(false);
+        }
+'''
+
+
+def appliquer_barre_bas(patch):
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'        m_main_sizer->Add\(m_tabpanel, 1, wxEXPAND \| wxTOP, 0\);\n(?!        \{ // APslicer : barre du bas)'),
+         lambda m: BARRE_BAS),
     ])

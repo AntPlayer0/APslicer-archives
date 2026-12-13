@@ -454,6 +454,10 @@ std::vector<Preference> build_table()
     Preference& bg_colour = t.text("apslicer_bg_color", L("Background colour"),
         {L("Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour.")});
     bg_colour.own_row = true;
+    // APslicer : fond de la vue 3D
+    Preference& scene_colour = t.text("apslicer_scene_color", L("Background around the plate"),
+        {L("Colour of the 3D view around the plate. Leave empty to follow the background colour.")});
+    scene_colour.own_row = true;
     t.checkbox("apslicer_plate_follow_filament", L("Plate takes the colour of the first filament"),
                {L("The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers.")});
 

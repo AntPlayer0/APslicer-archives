@@ -9500,7 +9500,7 @@ void GUI_App::open_preferences(PreferencesTab tab, const std::string& highlight_
         // or sometimes the application crashes into wxDialogBase() destructor
         // so we put it into an inner scope
         // APslicer couleurs : on retient les couleurs avant, pour les appliquer tout de suite si elles changent
-        const std::vector<std::string> apsl_cles = {"apslicer_accent", "apslicer_plate_color", "apslicer_text_color", "apslicer_bg_color"};
+        const std::vector<std::string> apsl_cles = {"apslicer_accent", "apslicer_plate_color", "apslicer_text_color", "apslicer_bg_color", "apslicer_scene_color"};
         std::vector<std::string> apsl_avant;
         for (const std::string& k : apsl_cles) apsl_avant.push_back(app_config->get(k));
         PreferencesDialog dlg(mainframe);

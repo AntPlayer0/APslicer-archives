@@ -303,7 +303,8 @@ void PhysicalPrinterDialog::build_printhost_settings(ConfigOptionsGroup* m_optgr
             if (result)
                 show_info(this, host->get_test_ok_msg(), _L("Success!"));
             else
-                show_error(this, host->get_test_failed_msg(msg));
+                show_error(this, host->get_test_failed_msg(msg) + "\n\n" + // APslicer : astuce
+                                     _L("Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."));
 
             update();
             });
@@ -339,7 +340,8 @@ void PhysicalPrinterDialog::build_printhost_settings(ConfigOptionsGroup* m_optgr
             if (result)
                 show_info(this, host->get_test_ok_msg(), _L("Success!"));
             else
-                show_error(this, host->get_test_failed_msg(msg));
+                show_error(this, host->get_test_failed_msg(msg) + "\n\n" + // APslicer : astuce
+                                     _L("Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."));
 
             update();
             });
@@ -397,7 +399,62 @@ void PhysicalPrinterDialog::build_printhost_settings(ConfigOptionsGroup* m_optgr
         def.label   = L("Cable (RJ45) IP address");
         def.tooltip = L("Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering.");
         def.set_default_value(new ConfigOptionString(""));
-        m_optgroup->append_single_option_line(Option(def, "apslicer_host2"));
+        Line ligne2 = m_optgroup->create_single_option_line(Option(def, "apslicer_host2"));
+        // APslicer : mêmes boutons que pour l'adresse Wi-Fi, appliqués à l'adresse câble
+        ligne2.append_widget([this, create_sizer_with_btn](wxWindow* parent) {
+            Button* parcourir = nullptr;
+            auto*   sizer     = create_sizer_with_btn(parent, &parcourir, "printer_host_browser", _L("Browse") + " " + dots);
+            parcourir->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) {
+                wxString trouve;
+                if (m_config->opt_enum<PrintHostType>("host_type") == htCrealityPrint) {
+                    CrealityDiscoveryDialog dialog(this);
+                    if (dialog.ShowModal() == wxID_OK && !dialog.selected_ip().empty())
+                        trouve = wxString::FromUTF8("http://" + dialog.selected_ip());
+                } else {
+                    BonjourDialog dialog(this, Preset::printer_technology(*m_config));
+                    if (dialog.show_and_lookup()) trouve = dialog.get_selected();
+                }
+                if (!trouve.IsEmpty()) {
+                    m_optgroup->set_value("apslicer_host2", trouve, true);
+                    if (Field* f = m_optgroup->get_field("apslicer_host2")) f->field_changed();
+                }
+            });
+            return sizer;
+        });
+        ligne2.append_widget([this, create_sizer_with_btn](wxWindow* parent) {
+            Button* tester = nullptr;
+            auto*   sizer  = create_sizer_with_btn(parent, &tester, "printer_host_test", _L("Test"));
+            tester->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) {
+                const std::string h   = m_config->opt_string("print_host");
+                const size_t      pos = h.find(";");
+                std::string       cable = pos == std::string::npos ? std::string() : h.substr(pos + 1);
+                boost::trim(cable);
+                if (cable.empty()) {
+                    show_error(this, _L("Enter the cable (RJ45) IP address first."));
+                    return;
+                }
+                DynamicPrintConfig copie = *m_config;
+                copie.opt_string("print_host") = cable;
+                std::unique_ptr<PrintHost> host(PrintHost::get_print_host(&copie));
+                if (!host) {
+                    show_error(this, _L("Could not get a valid Printer Host reference"));
+                    return;
+                }
+                wxString msg;
+                bool     ok;
+                {
+                    wxBusyCursor wait;
+                    ok = host->test(msg);
+                }
+                if (ok)
+                    show_info(this, host->get_test_ok_msg(), _L("Success!"));
+                else
+                    show_error(this, host->get_test_failed_msg(msg) + "\n\n" +
+                                         _L("Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."));
+            });
+            return sizer;
+        });
+        m_optgroup->append_line(ligne2);
     }
 
     option = m_optgroup->get_option("print_host_webui");

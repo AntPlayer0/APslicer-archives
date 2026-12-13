@@ -507,6 +507,9 @@ patch_ergonomie.appliquer(patch)
 # 5f) projets 3MF d'une autre imprimante (apslicer/patch_projets.py)
 import patch_projets
 patch_projets.appliquer(patch)
+# 5g) fenêtre de connexion (apslicer/patch_connexion.py)
+import patch_connexion
+patch_connexion.appliquer(patch)
 
 # 4l) page GitHub : le README est celui d'APslicer
 shutil.copy(os.path.join(ROOT, 'apslicer/README_PUBLIC.md'), os.path.join(ROOT, 'README.md'))

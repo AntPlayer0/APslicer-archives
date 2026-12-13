@@ -2272,7 +2272,7 @@ wxBoxSizer* PreferencesDialog::create_own_row(wxFlexGridSizer* g_sizer, const Op
         return create_item_mcp_port(label, tooltip);
     if (p.key == "backup_switch")
         return create_item_backup(label, tooltip);
-    if (p.key == "apslicer_text_color" || p.key == "apslicer_bg_color" || p.key == "apslicer_plate_color" || p.key == "apslicer_accent") {
+    if (p.key == "apslicer_text_color" || p.key == "apslicer_bg_color" || p.key == "apslicer_plate_color" || p.key == "apslicer_accent" || p.key == "apslicer_scene_color") {
         // APslicer couleurs : le nom sur une ligne, les pastilles en dessous (tout reste visible, même fenêtre étroite)
         auto* col = new wxBoxSizer(wxVERTICAL);
         col->Add(create_item_label(label, tooltip), 0, wxEXPAND);

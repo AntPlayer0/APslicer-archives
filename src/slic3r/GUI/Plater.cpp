@@ -2890,7 +2890,7 @@ Sidebar::Sidebar(Plater *parent)
         });
 
         // APslicer : supprimer l'imprimante choisie
-        auto* apsl_suppr = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_delete");
+        auto* apsl_suppr = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_trash");
         apsl_suppr->SetToolTip(_L("Delete this printer"));
         apsl_suppr->Bind(wxEVT_BUTTON, [](wxCommandEvent&) { wxGetApp().CallAfter([] { apslicer_supprimer_imprimante(); }); });
 

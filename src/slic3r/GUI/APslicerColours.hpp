@@ -31,6 +31,8 @@ inline std::vector<std::pair<std::string, wxString>> apslicer_palette(const std:
         return {{"#FFFFFF", _L("White")}, {"#FAF7F2", _L("Cream")}, {"#F1F3F5", _L("Light grey")}, {"#2B2B2B", _L("Dark grey")}, {"#121212", _L("Black")}};
     if (key == "apslicer_text_color")
         return {{"#1E1E1E", _L("Black")}, {"#3A3A3A", _L("Dark grey")}, {"#E5E5E5", _L("Light grey")}, {"#FFFFFF", _L("White")}};
+    if (key == "apslicer_scene_color") // APslicer : fond autour du plateau
+        return {{"#E6E8EB", _L("Light grey")}, {"#D9DDE3", _L("Grey")}, {"#DCE6F2", _L("Blue")}, {"#4A4F57", _L("Dark grey")}, {"#2A2D33", _L("Black")}};
     if (key == "apslicer_plate_color")
         return {{"#3A3A3A", _L("Grey")}, {"#1E1E1E", _L("Black")}, {"#C8C8C8", _L("Light grey")}, {"#2B3A55", _L("Blue")}, {"#3B2F2F", _L("Brown")}};
     return {{::aptheme::accent_cstr(), _L("Orange")}, {"#7C3AED", _L("Purple")}, {"#2563EB", _L("Blue")}, {"#16A34A", _L("Green")},

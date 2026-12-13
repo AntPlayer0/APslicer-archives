@@ -526,14 +526,15 @@ def appliquer(patch):
         ('void ParamsPanel::clear_page()\n{\n    if (m_page_sizer)\n        m_page_sizer->Clear(true);\n}\n',
          'void ParamsPanel::clear_page()\n{\n'
          '    // APslicer : les onglets qui dessinent ici perdent leurs fenêtres avec la zone : ils les oublient d abord\n'
+         '    // Appel imbriqué (un onglet qui s oublie appelle à nouveau cette fonction) : rien à détruire ici, l appel\n'
+         '    // extérieur vide la zone une fois que tous les onglets ont oublié leurs fenêtres.\n'
          '    static bool en_cours = false;\n'
-         '    if (!en_cours) {\n'
-         '        en_cours = true;\n'
-         '        for (wxPanel* w : {m_tab_print, m_tab_print_plate, m_tab_print_object, m_tab_print_part, m_tab_print_layer, m_tab_filament, m_tab_printer})\n'
-         '            if (Tab* t = dynamic_cast<Tab*>(w); t != nullptr && t->page_view() == m_page_view)\n'
-         '                t->clear_pages();\n'
-         '        en_cours = false;\n'
-         '    }\n'
+         '    if (en_cours) return;\n'
+         '    en_cours = true;\n'
+         '    for (wxPanel* w : {m_tab_print, m_tab_print_plate, m_tab_print_object, m_tab_print_part, m_tab_print_layer, m_tab_filament, m_tab_printer})\n'
+         '        if (Tab* t = dynamic_cast<Tab*>(w); t != nullptr && t->page_view() == m_page_view)\n'
+         '            t->clear_pages();\n'
+         '    en_cours = false;\n'
          '    if (m_page_sizer)\n        m_page_sizer->Clear(true);\n}\n'),
     ])
 
