@@ -1,0 +1,38 @@
+name: APslicer - paquet Microsoft Store
+
+# Range le paquet MSIX d'une construction dans un brouillon de version « store-paquet »
+# (invisible du public), pour l'envoyer ensuite au Microsoft Store.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Numéro de la construction qui contient le MSIX"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  paquet:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Récupérer le MSIX
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "${{ inputs.run_id }}" -R "$GITHUB_REPOSITORY" -p 'OrcaSlicer_Windows_MSIX_*_x64' -D paquet
+          f=$(find paquet -name '*.msix' | head -1)
+          [ -n "$f" ] || { echo "::error::Pas de MSIX dans cette construction"; exit 1; }
+          unzip -p "$f" AppxManifest.xml | grep -o '<Identity[^>]*>'
+          V=$(unzip -p "$f" AppxManifest.xml | grep -o 'Version="[0-9.]*"' | head -1 | cut -d'"' -f2)
+          cp "$f" "APslicer_${V}_x64.msix"
+          echo "FICHIER=APslicer_${V}_x64.msix" >> "$GITHUB_ENV"
+      - name: Brouillon « store-paquet »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view store-paquet -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create store-paquet -R "$GITHUB_REPOSITORY" --draft --title "Paquet Microsoft Store (privé)" --notes "Paquet MSIX envoyé au Microsoft Store. Brouillon invisible du public."
+          fi
+          gh release upload store-paquet -R "$GITHUB_REPOSITORY" "$FICHIER" --clobber
