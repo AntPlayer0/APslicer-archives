@@ -227,6 +227,7 @@ protected:
 	ScalableButton*			m_btn_search {nullptr};
     StaticBox *				m_search_item {nullptr};
     TextInput *				m_search_input {nullptr};
+    bool                    m_search_open {false}; // APslicer : la liste de recherche est ouverte
 
 	// Cached bitmaps.
 	// A "flag" icon to be displayned next to the preset name in the Tab's combo box.

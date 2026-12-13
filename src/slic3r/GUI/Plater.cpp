@@ -2888,6 +2888,17 @@ Sidebar::Sidebar(Plater *parent)
             dlg.ShowModal();
         });
 
+        // APslicer : supprimer l'imprimante choisie
+        auto* apsl_suppr = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_delete");
+        apsl_suppr->SetToolTip(_L("Delete this printer"));
+        apsl_suppr->Bind(wxEVT_BUTTON, [](wxCommandEvent&) {
+            const Preset& pr = wxGetApp().preset_bundle->printers.get_selected_preset();
+            if (!pr.is_system && !pr.is_default) {
+                if (Tab* tab = wxGetApp().get_tab(Preset::TYPE_PRINTER)) tab->delete_preset();
+            } else
+                wxGetApp().run_wizard(RunReason::RR_USER, StartPage::SP_PRINTERS);
+        });
+
         // ORCA use sync button on titlebar
         p->m_printer_bbl_sync = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "printer_sync_not");
         p->m_printer_bbl_sync->SetToolTip(_L("Synchronize nozzle information and the number of AMS"));
@@ -2909,6 +2920,7 @@ Sidebar::Sidebar(Plater *parent)
         h_sizer_title->Add(p->m_text_printer_settings, 1, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing()));
         //h_sizer_title->AddStretchSpacer();
         h_sizer_title->Add(apsl_mods, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
+        h_sizer_title->Add(apsl_suppr, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(p->m_printer_connect , 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
         h_sizer_title->Add(p->m_printer_bbl_sync, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
         h_sizer_title->Add(p->m_printer_setting, 0, wxALIGN_CENTER);
@@ -19606,10 +19618,52 @@ void ProjectDropDialog::on_dpi_changed(const wxRect& suggested_rect)
 
 LoadType determine_load_type(std::string filename, std::string override_setting);
 
+// APslicer : imprimante pour laquelle un 3MF a été fait (vide si inconnue)
+static std::string ap_imprimante_du_3mf(const fs::path& file)
+{
+    mz_zip_archive archive;
+    mz_zip_zero_struct(&archive);
+    if (!open_zip_reader(&archive, file.string())) return {};
+    std::string modele;
+    auto lire = [&archive](const char* nom) -> std::string {
+        size_t taille = 0;
+        void*  p      = mz_zip_reader_extract_file_to_heap(&archive, nom, &taille, 0);
+        if (p == nullptr) return {};
+        std::string s(static_cast<const char*>(p), taille);
+        mz_free(p);
+        return s;
+    };
+    try {
+        const std::string json_txt = lire("Metadata/project_settings.config");
+        if (!json_txt.empty()) {
+            const auto j = nlohmann::json::parse(json_txt, nullptr, false);
+            if (j.is_object() && j.contains("printer_model") && j["printer_model"].is_string())
+                modele = j["printer_model"].get<std::string>();
+        }
+        if (modele.empty()) {
+            std::istringstream ini(lire("Metadata/Slic3r_PE.config"));
+            for (std::string ligne; std::getline(ini, ligne);)
+                if (boost::algorithm::starts_with(ligne, "; printer_model = ")) { modele = ligne.substr(18); break; }
+        }
+    } catch (...) {}
+    close_zip_reader(&archive);
+    boost::algorithm::trim(modele);
+    return modele;
+}
+
 static LoadType choose_3mf_load_type(Plater& plater, const fs::path& file)
 {
     if (is_geometry_only_3mf(file.string()))
         return LoadType::LoadGeometry;
+    // APslicer : un projet fait pour une autre imprimante ne remplace pas la tienne
+    if (const std::string autre = ap_imprimante_du_3mf(file); !autre.empty() && wxGetApp().preset_bundle != nullptr) {
+        const std::string mienne = wxGetApp().preset_bundle->printers.get_edited_preset().config.opt_string("printer_model");
+        if (!mienne.empty() && !boost::algorithm::iequals(autre, mienne)) {
+            plater.get_notification_manager()->push_notification(
+                format(_u8L("This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."), autre));
+            return LoadType::LoadGeometry;
+        }
+    }
     const std::string filename = encode_path(file.filename().string().c_str());
     const bool ask_when_relevant = wxGetApp().app_config->get(SETTING_PROJECT_LOAD_BEHAVIOUR) == OPTION_PROJECT_LOAD_BEHAVIOUR_ASK_WHEN_RELEVANT;
     return determine_load_type(filename, !plater.model().objects.empty() && ask_when_relevant ? OPTION_PROJECT_LOAD_BEHAVIOUR_ALWAYS_ASK : "");

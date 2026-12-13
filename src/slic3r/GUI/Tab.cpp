@@ -595,8 +595,9 @@ void Tab::create_preset_tab()
 
     m_search_input->Bind(wxCUSTOMEVT_EXIT_SEARCH, [this](wxCommandEvent &) {
          Freeze();
-        m_btn_search->Show(); // APslicer : rien d autre n a été caché
-        m_search_item->Hide();
+        // APslicer : la case de recherche reste affichée, on la vide
+        m_search_open = false;
+        m_search_input->GetTextCtrl()->ChangeValue(wxEmptyString);
 
         m_search_item->Refresh();
         m_search_item->Update();
@@ -612,7 +613,15 @@ void Tab::create_preset_tab()
     m_search_item->Layout();
     search_sizer->Fit(m_search_item);
 
-    m_search_item->Hide();
+    m_btn_search->Hide(); // APslicer : la case de recherche est toujours affichée, la loupe ne sert plus
+    {
+        auto ouvrir = [this]() {
+            if (m_search_open || wxGetApp().plater() == nullptr || !m_search_item->IsShownOnScreen()) return;
+            m_search_open = true;
+            wxGetApp().plater()->search(false, m_type, m_top_panel->GetParent(), m_search_input, m_search_item);
+        };
+        m_search_input->GetTextCtrl()->Bind(wxEVT_LEFT_DOWN, [this, ouvrir](wxMouseEvent& e) { e.Skip(); CallAfter(ouvrir); });
+    }
     //m_btn_search->SetId(wxID_FIND_PROCESS);
 
     m_btn_search->Bind(
@@ -620,14 +629,12 @@ void Tab::create_preset_tab()
         [this](wxCommandEvent &) {
          Freeze();
          // APslicer : le préréglage et ses boutons restent à leur place ; la recherche prend la place de la loupe
-         m_btn_search->Hide();
-         m_search_item->Show();
+         m_search_input->SetFocus(); // APslicer : la case ouvre la liste elle-même
 
          this->GetParent()->Refresh();
          this->GetParent()->Update();
          this->GetParent()->Layout();
 
-         wxGetApp().plater()->search(false, m_type, m_top_panel->GetParent(), m_search_input, m_btn_search);
          Thaw();
 
         });
@@ -648,7 +655,7 @@ void Tab::create_preset_tab()
     // BBS: model config
     if (m_presets_choice) {
         m_presets_choice->Reparent(m_top_panel);
-        m_top_sizer->Add(m_presets_choice, 1, wxLEFT | wxALIGN_CENTER_VERTICAL, FromDIP(SidebarProps::ElementSpacing()));
+        m_top_sizer->Add(m_presets_choice, 3, wxLEFT | wxALIGN_CENTER_VERTICAL, FromDIP(SidebarProps::ElementSpacing())); // APslicer : plus large que la recherche
     } else {
         m_top_sizer->AddSpacer(FromDIP(SidebarProps::ElementSpacing()));
         m_top_sizer->AddStretchSpacer(1);
@@ -661,7 +668,7 @@ void Tab::create_preset_tab()
     m_top_sizer->Add(m_btn_save_preset  , 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(SidebarProps::IconSpacing()));
     m_top_sizer->Add(m_btn_delete_preset, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(SidebarProps::IconSpacing()));
     m_top_sizer->Add(m_btn_search       , 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(SidebarProps::WideSpacing()));
-    m_top_sizer->Add(m_search_item      , 1, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(SidebarProps::ContentMargin()));
+    m_top_sizer->Add(m_search_item      , 2, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin())); // APslicer : toujours affichée
 
     if (dynamic_cast<TabPrint*>(this) == nullptr) {
         m_mode_icon = new ScalableButton(m_top_panel, wxID_ANY, "advanced"); // ORCA

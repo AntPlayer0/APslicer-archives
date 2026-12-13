@@ -501,6 +501,12 @@ patch_categories.appliquer(patch)
 # 5d) outils de la barre au-dessus du plateau (apslicer/patch_outils.py)
 import patch_outils
 patch_outils.appliquer(patch)
+# 5e) fenêtres redimensionnables, recherche toujours affichée (apslicer/patch_ergonomie.py)
+import patch_ergonomie
+patch_ergonomie.appliquer(patch)
+# 5f) projets 3MF d'une autre imprimante (apslicer/patch_projets.py)
+import patch_projets
+patch_projets.appliquer(patch)
 
 # 4l) page GitHub : le README est celui d'APslicer
 shutil.copy(os.path.join(ROOT, 'apslicer/README_PUBLIC.md'), os.path.join(ROOT, 'README.md'))

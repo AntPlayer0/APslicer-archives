@@ -38601,6 +38601,34 @@ msgstr "Options de sortie"
 msgid "Delete all"
 msgstr "Tout supprimer"
 
+# AI Translated
+msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
+msgstr "Ce projet a été fait pour une autre imprimante (%1%) : seules les pièces ont été chargées, ton imprimante et tes réglages sont gardés."
+
+# AI Translated
+msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
+msgstr "Dans l'onglet Préparer, clique sur l'icône Wi-Fi à côté de ton imprimante."
+
+# AI Translated
+msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
+msgstr "Entre l'adresse IP de l'imprimante : Wi-Fi, câble (RJ45), ou les deux. APslicer utilise celle qui répond."
+
+# AI Translated
+msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
+msgstr "L'adresse IP s'affiche sur l'écran de l'imprimante, dans ses réglages réseau ou Wi-Fi."
+
+# AI Translated
+msgid "Click OK: this Device tab then shows your printer."
+msgstr "Clique sur OK : cet onglet Appareil affiche alors ton imprimante."
+
+# AI Translated
+msgid "Delete this printer"
+msgstr "Supprimer cette imprimante"
+
+# AI Translated
+msgid "APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."
+msgstr "APslicer est basé sur %1%, un slicer libre et gratuit. Merci à ses auteurs et contributeurs."
+
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"
 

@@ -125,6 +125,11 @@ static void add_page_strings(wxWebView *webView)
     const nlohmann::json strings = {
         {"printer_connection", _u8L("Printer Connection")},
         {"printer_connection_setup", _u8L("Please set up your printer connection to view the device.")},
+        // APslicer : tutoriel de connexion
+        {"aps_conn_step1", _u8L("In the Prepare tab, click the Wi-Fi icon next to your printer.")},
+        {"aps_conn_step2", _u8L("Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers.")},
+        {"aps_conn_step2_help", _u8L("The IP address is shown on the printer's screen, in its network or Wi-Fi settings.")},
+        {"aps_conn_step3", _u8L("Click OK: this Device tab then shows your printer.")},
     };
     webView->AddUserScript(wxString::FromUTF8(WebViewHostDialog::localized_strings_script(strings)));
     // Stamps data-orca-theme before first paint; the view is in g_webviews, so a theme change reloads it.

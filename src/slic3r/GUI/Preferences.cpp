@@ -1,4 +1,5 @@
 #include "Preferences.hpp"
+#include "Widgets/DialogButtons.hpp"
 #include "APslicerColours.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "ToolbarCustomizeDialog.hpp"
@@ -1940,6 +1941,11 @@ void PreferencesDialog::create()
 
     m_sizer_body->Add(m_pref_tabs, 0, wxEXPAND | wxBOTTOM | wxTOP, FromDIP(5));
     m_sizer_body->Add(m_parent, 1, wxEXPAND);
+    { // APslicer : bouton Appliquer
+        auto* boutons = new DialogButtons(this, {"Apply"});
+        boutons->GetAPPLY()->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { EndModal(wxID_OK); });
+        m_sizer_body->Add(boutons, 0, wxEXPAND);
+    }
 
     SetSizer(m_sizer_body);
     Layout();

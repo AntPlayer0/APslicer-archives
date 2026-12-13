@@ -141,7 +141,9 @@ template<class P> class DPIAware : public P, public wxInspector::wxInspectable
 public:
     DPIAware(wxWindow *parent, wxWindowID id, const wxString &title, const wxPoint &pos=wxDefaultPosition,
         const wxSize &size=wxDefaultSize, long style=wxDEFAULT_FRAME_STYLE, const wxString &name=wxFrameNameStr)
-        : P(parent, id, title, pos, size, style, name)
+        : P(parent, id, title, pos, size,
+            // APslicer : toute fenêtre à barre de titre se redimensionne et s'agrandit
+            (style & wxCAPTION) ? (style | wxRESIZE_BORDER | wxMAXIMIZE_BOX | wxSYSTEM_MENU) : style, name)
     {
         int dpi = get_dpi_for_window(this);
         m_scale_factor = (float)dpi / (float)DPI_DEFAULT;

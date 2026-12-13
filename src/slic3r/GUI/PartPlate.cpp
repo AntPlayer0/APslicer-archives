@@ -153,6 +153,45 @@ std::array<unsigned char, 4>  PlateTextureForeground = {0x0, 0xae, 0x42, 0xff};
 namespace Slic3r {
 namespace GUI {
 
+// APslicer : le numéro du plateau (« 01 ») prend la couleur du premier filament ; un filament très sombre
+// est éclairci pour rester lisible sur le plateau.
+static std::string ap_couleur_numero_texte()
+{
+    if (wxGetApp().preset_bundle != nullptr)
+        if (auto* c = wxGetApp().preset_bundle->project_config.option<ConfigOptionStrings>("filament_colour"); c != nullptr && !c->values.empty())
+            return c->values.front();
+    return std::string();
+}
+
+static wxColour ap_couleur_numero(const std::string& texte)
+{
+    wxColour c(from_u8(texte));
+    if (!c.IsOk()) return ::aptheme::accent();
+    if (0.299 * c.Red() + 0.587 * c.Green() + 0.114 * c.Blue() < 70.)
+        c = c.ChangeLightness(170);
+    return c;
+}
+
+static std::string g_ap_numero_couleur;
+
+static void ap_generer_numeros(GLTexture* textures)
+{
+    g_ap_numero_couleur = ap_couleur_numero_texte();
+    const wxColour couleur = ap_couleur_numero(g_ap_numero_couleur);
+    auto l = Label::sysFont(int(wxGetApp().em_unit() * PARTPLATE_ICON_SIZE), true);
+    for (int i = 0; i < MAX_PLATE_COUNT; i++) {
+        textures[i].reset();
+        const std::string texte = i < 9 ? std::string("0") + std::to_string(i + 1) : std::to_string(i + 1);
+        textures[i].generate_from_text_string(texte, l, *wxBLACK, couleur);
+    }
+}
+
+static void ap_numeros_a_jour(GLTexture* textures)
+{
+    if (ap_couleur_numero_texte() != g_ap_numero_couleur)
+        ap_generer_numeros(textures);
+}
+
 class Bed3D;
 
 ColorRGBA PartPlate::SELECT_COLOR		= { 0.2666f, 0.2784f, 0.2784f, 1.0f }; //{ 0.4196f, 0.4235f, 0.4235f, 1.0f };
@@ -2703,6 +2742,7 @@ void PartPlate::render_icons(bool bottom, bool only_name, int hover_id)
             }
 
             if (m_plate_index >= 0 && m_plate_index < MAX_PLATE_COUNT) {
+                ap_numeros_a_jour(m_partplate_list->m_idx_textures); // APslicer : suit la couleur du filament
                 render_icon_texture(m_plate_idx_icon, m_partplate_list->m_idx_textures[m_plate_index]);
             }
         }
@@ -2739,6 +2779,7 @@ void PartPlate::render_only_numbers(bool bottom)
         glsafe(::glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA));
 
         if (m_plate_index >=0 && m_plate_index < MAX_PLATE_COUNT) {
+            ap_numeros_a_jour(m_partplate_list->m_idx_textures); // APslicer : suit la couleur du filament
             render_icon_texture(m_plate_idx_icon, m_partplate_list->m_idx_textures[m_plate_index]);
         }
 
@@ -6281,7 +6322,8 @@ void PartPlateList::generate_icon_textures()
 			else
 				file_name = std::to_string(i+1);
 
-			wxColour foreground = ::aptheme::accent(); // APslicer couleur
+			wxColour foreground = ap_couleur_numero(ap_couleur_numero_texte()); // APslicer : couleur du premier filament
+			g_ap_numero_couleur = ap_couleur_numero_texte();
 			if (!m_idx_textures[i].generate_from_text_string(file_name, *font, *wxBLACK, foreground)) {
 				BOOST_LOG_TRIVIAL(error) << __FUNCTION__ << boost::format(":load file %1% failed") % file_name;
 			}

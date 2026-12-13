@@ -177,6 +177,7 @@ public:
     ScrolledWindow * m_scrolledWindow{nullptr};
 
     OptionsSearcher *searcher{nullptr};
+    bool             m_mort{false}; // APslicer : déjà fermée
 
     void OnInputText(wxCommandEvent &event);
     void OnLeftUpInTextCtrl(wxEvent &event);

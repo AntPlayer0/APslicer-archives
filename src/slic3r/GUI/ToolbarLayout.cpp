@@ -63,7 +63,7 @@ const std::vector<std::string>& stock_main_toolbar_ids()
 {
     static const std::vector<std::string> ids{"add", "addplate", "orient", "arrange", TOOLBAR_SEPARATOR_ID,
                                               "more", "fewer", "splitobjects", "splitvolumes", "layersediting",
-                                              "delete", "deleteall", "copy", "paste"}; // APslicer : outils de PrusaSlicer
+                                              "delete", "deleteall", "copy", "paste", "clone", "undo", "redo"}; // APslicer : outils de PrusaSlicer
     return ids;
 }
 

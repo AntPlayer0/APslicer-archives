@@ -118,6 +118,10 @@ try:
     AJOUTS_FR.update(_FR4)
     from patch_outils import FR as _FR5
     AJOUTS_FR.update(_FR5)
+    from patch_projets import FR as _FR6
+    AJOUTS_FR.update(_FR6)
+    from patch_ergonomie import FR as _FR7
+    AJOUTS_FR.update(_FR7)
 except ImportError:
     pass
 

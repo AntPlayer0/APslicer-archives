@@ -533,7 +533,8 @@ SearchDialog::SearchDialog(OptionsSearcher *searcher, Preset::Type type, wxWindo
         Die();
         // The focused field hides with the popup. Give the focus back to the search button once the exit event
         // has shown it again, so a second Esc reaches the dialog.
-        CallAfter([this] { m_search_item_tag->SetFocus(); });
+        // APslicer : la case de recherche reste affichée, le focus va au panneau
+        if (wxWindow* panneau = m_event_tag) panneau->SetFocus();
     });
 
     // scroll window
@@ -639,9 +640,15 @@ void SearchDialog::Dismiss()
 
 void SearchDialog::Die() 
 {
+    if (m_mort) return; // APslicer : une seule fermeture
+    m_mort = true;
     PopupWindow::Dismiss();
+    // APslicer : la case de recherche appartient à l'onglet et reste affichée ; on la détache de cette liste
+    search_line->Unbind(wxEVT_TEXT, &SearchDialog::OnInputText, this);
+    search_line->Unbind(wxEVT_LEFT_UP, &SearchDialog::OnLeftUpInTextCtrl, this);
     wxCommandEvent event(wxCUSTOMEVT_EXIT_SEARCH);
     wxPostEvent(search_line, event);
+    CallAfter([this]() { Destroy(); });
 }
 
 void SearchDialog::OnInputText(wxCommandEvent &)

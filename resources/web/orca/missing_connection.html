@@ -13,10 +13,24 @@
 <script type="text/javascript" src="../homepage/js/home.js"></script>
 </head>
 <body onLoad="OnInit()">
-    <div class="container">
+    <div class="container" style="max-width:720px;margin:0 auto;">
         <h1 data-i18n="printer_connection">Printer Connection</h1>
         <p data-i18n="printer_connection_setup">Please set up your printer connection to view the device.</p>
-        <img src="setup_connection.gif" alt="Printer connection setup demonstration" style="max-width: 100%; height: auto; display: block;"/>
+        <!-- APslicer : tutoriel en 3 étapes, avec des captures d'APslicer -->
+        <ol style="text-align:left;line-height:1.5;padding-left:1.2em;">
+            <li style="margin:14px 0;">
+                <b data-i18n="aps_conn_step1">In the Prepare tab, click the Wi-Fi icon next to your printer.</b>
+                <img src="etape1_wifi.png" alt="" style="max-width:100%;display:block;margin-top:8px;border:1px solid #ccc;border-radius:6px;"/>
+            </li>
+            <li style="margin:14px 0;">
+                <b data-i18n="aps_conn_step2">Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers.</b>
+                <div data-i18n="aps_conn_step2_help" style="color:#666;margin-top:4px;">The IP address is shown on the printer's screen, in its network or Wi-Fi settings.</div>
+                <img src="etape2_adresses.png" alt="" style="max-width:100%;display:block;margin-top:8px;border:1px solid #ccc;border-radius:6px;"/>
+            </li>
+            <li style="margin:14px 0;">
+                <b data-i18n="aps_conn_step3">Click OK: this Device tab then shows your printer.</b>
+            </li>
+        </ol>
     </div>
 </body>
 </html>
