@@ -1,33 +1,40 @@
 name: "🖨️ Il manque mon imprimante / Missing printer"
 description: "Signale une imprimante 3D absente d'APslicer. / Report a 3D printer missing from APslicer."
-title: "[Imprimante manquante] "
+title: "[Imprimante manquante / Missing printer] "
 labels: ["imprimante manquante"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! Ton imprimante sera ajoutée à une prochaine mise à jour. Écris en français ou en anglais.
+        *Thanks! Your printer will be added in an upcoming update. You can write in French or English.*
   - type: input
     id: marque
     attributes:
-      label: Marque
+      label: "Marque / Brand"
       placeholder: "ex. Creality"
     validations:
       required: true
   - type: input
     id: modele
     attributes:
-      label: Modèle
+      label: "Modèle / Model"
       placeholder: "ex. CR-X Pro"
     validations:
       required: true
   - type: input
     id: volume
     attributes:
-      label: Volume d'impression (X × Y × Z en mm), si tu le connais
+      label: "Volume d'impression, si tu le connais / Build volume, if you know it"
+      description: "X × Y × Z en mm / in mm"
       placeholder: "ex. 300 × 300 × 400"
   - type: dropdown
     id: firmware
     attributes:
-      label: Firmware
-      options: ["Je ne sais pas", "Marlin", "Klipper", "RepRapFirmware (Duet)", "Autre"]
+      label: "Firmware (logiciel de l'imprimante) / Printer firmware"
+      options: ["Je ne sais pas / I don't know", "Marlin", "Klipper", "RepRapFirmware (Duet)", "Autre / Other"]
   - type: input
     id: lien
     attributes:
-      label: Lien vers la page du fabricant (facultatif)
+      label: "Lien vers la page du fabricant (facultatif) / Manufacturer page link (optional)"
+      placeholder: "https://…"
