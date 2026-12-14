@@ -15,12 +15,19 @@
 //     connexion du site (fichiers réservés aux membres compris). Un ZIP est déballé : seules les pièces
 //     (STL, 3MF, OBJ, STEP…) arrivent sur le plateau. Les liens « ouvrir dans un autre logiciel » ne lancent
 //     jamais PrusaSlicer, Bambu Studio ou Creality Print, même s'ils sont installés.
+//  7) après un téléchargement demandé dans l'onglet, une petite fenêtre propose (comme un navigateur) :
+//     « Ouvrir dans APslicer », « Enregistrer sur mon PC » ou « Les deux ». Le choix peut être retenu ; il se
+//     change dans la liste « Après un téléchargement » en haut de l'onglet (réglage apslicer_telechargement).
 #include "GUI.hpp"
 #include "GUI_App.hpp"
 #include "MainFrame.hpp"
 #include "Plater.hpp"
 #include "I18N.hpp"
+#include "GUI_Utils.hpp"
+#include "Widgets/Button.hpp"
 #include "Widgets/ComboBox.hpp"
+#include "Widgets/Label.hpp"
+#include "Widgets/LabeledCheckBox.hpp"
 #include "Widgets/WebView.hpp"
 #include "libslic3r/Utils.hpp"
 #include "slic3r/Utils/Http.hpp"
@@ -30,7 +37,9 @@
 #include <boost/filesystem.hpp>
 #include <boost/nowide/fstream.hpp>
 
+#include <wx/filedlg.h>
 #include <wx/panel.h>
+#include <wx/stattext.h>
 #include <wx/sizer.h>
 #include <wx/stdpaths.h>
 #include <wx/timer.h>
@@ -53,6 +62,59 @@
 
 namespace Slic3r::GUI {
 
+// Fenêtre « Modèle téléchargé » : ouvrir dans APslicer, enregistrer sur le PC, ou les deux
+class ApslicerChoixTelechargement : public DPIDialog
+{
+public:
+    enum Choix { Annuler = 0, Ouvrir, Enregistrer, LesDeux };
+
+    ApslicerChoixTelechargement(wxWindow* parent, const wxString& nom)
+        : DPIDialog(parent ? parent : static_cast<wxWindow*>(wxGetApp().mainframe), wxID_ANY, _L("Model downloaded"),
+                    wxDefaultPosition, wxDefaultSize, wxCAPTION | wxCLOSE_BOX)
+    {
+        SetBackgroundColour(*wxWHITE);
+        SetFont(Label::Body_14);
+        auto* sizer = new wxBoxSizer(wxVERTICAL);
+        auto* texte = new wxStaticText(this, wxID_ANY, format_wxstr(_L("\"%1%\" is ready. What do you want to do?"), nom));
+        texte->Wrap(FromDIP(420));
+        sizer->Add(texte, 0, wxALL, FromDIP(16));
+
+        auto* boutons = new wxBoxSizer(wxHORIZONTAL);
+        auto ajouter = [&](const wxString& t, Choix c, bool principal) {
+            auto* b = new Button(this, t);
+            b->SetStyle(principal ? ButtonStyle::Confirm : ButtonStyle::Regular, ButtonType::Choice);
+            b->Bind(wxEVT_BUTTON, [this, c](wxCommandEvent&) { m_choix = c; EndModal(wxID_OK); });
+            boutons->Add(b, 0, wxRIGHT, FromDIP(8));
+            if (principal) b->SetFocus();
+        };
+        ajouter(_L("Open in APslicer"), Ouvrir, true);
+        ajouter(_L("Save on my PC"), Enregistrer, false);
+        ajouter(_L("Both"), LesDeux, false);
+        sizer->Add(boutons, 0, wxLEFT | wxRIGHT, FromDIP(16));
+
+        m_retenir = new LabeledCheckBox(this, _L("Remember my choice (can be changed at the top of the Models tab)"));
+        sizer->Add(m_retenir, 0, wxALL, FromDIP(16));
+
+        SetSizerAndFit(sizer);
+        CenterOnParent();
+        wxGetApp().UpdateDlgDarkUI(this);
+    }
+
+    Choix choix() const { return m_choix; }
+    bool  retenir() const { return m_retenir && m_retenir->GetValue(); }
+
+protected:
+    void on_dpi_changed(const wxRect&) override
+    {
+        GetSizer()->SetSizeHints(this);
+        Refresh();
+    }
+
+private:
+    Choix            m_choix   = Annuler;
+    LabeledCheckBox* m_retenir = nullptr;
+};
+
 class ModelsPanel : public wxPanel
 {
 public:
@@ -65,6 +127,16 @@ public:
         for (const auto& s : sites()) m_sites->Append(s.first);
         m_sites->SetSelection(0);
         bar->Add(m_sites, 0, wxALIGN_CENTER_VERTICAL | wxALL, FromDIP(6));
+        bar->AddStretchSpacer(1);
+        bar->Add(new wxStaticText(this, wxID_ANY, _L("After a download:")), 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(6));
+        m_mode = new ::ComboBox(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(FromDIP(220), -1), 0, nullptr, wxCB_READONLY);
+        m_mode->Append(_L("Ask me"));
+        m_mode->Append(_L("Open in APslicer"));
+        m_mode->Append(_L("Save on my PC"));
+        m_mode->Append(_L("Both"));
+        m_mode->SetSelection(mode_index(wxGetApp().app_config->get("apslicer_telechargement")));
+        m_mode->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent&) { enregistrer_mode(m_mode->GetSelection()); });
+        bar->Add(m_mode, 0, wxALIGN_CENTER_VERTICAL | wxALL, FromDIP(6));
         sizer->Add(bar, 0, wxEXPAND);
         m_web = WebView::CreateWebView(this, sites().front().second);
         if (m_web) sizer->Add(m_web, 1, wxEXPAND);
@@ -119,6 +191,51 @@ public:
     }
 
 private:
+    static const char* mode_cle(int i)
+    {
+        static const char* cles[] = {"demander", "ouvrir", "enregistrer", "les_deux"};
+        return (i >= 0 && i < 4) ? cles[i] : cles[0];
+    }
+    static int mode_index(const std::string& v)
+    {
+        for (int i = 0; i < 4; ++i)
+            if (v == mode_cle(i)) return i;
+        return 0;
+    }
+    void enregistrer_mode(int i)
+    {
+        wxGetApp().app_config->set("apslicer_telechargement", mode_cle(i));
+        wxGetApp().app_config->save();
+        if (m_mode && m_mode->GetSelection() != i) m_mode->SetSelection(i);
+    }
+
+    // Un fichier téléchargé depuis l'onglet est arrivé : on l'ouvre, on l'enregistre, ou on demande
+    void arrivee(const std::string& path)
+    {
+        int mode = mode_index(wxGetApp().app_config->get("apslicer_telechargement"));
+        if (mode == 0) {
+            ApslicerChoixTelechargement dlg(this, from_u8(boost::filesystem::path(path).filename().string()));
+            if (dlg.ShowModal() != wxID_OK || dlg.choix() == ApslicerChoixTelechargement::Annuler) return;
+            mode = int(dlg.choix());
+            if (dlg.retenir()) enregistrer_mode(mode);
+        }
+        if (mode == 2 || mode == 3) {
+            const wxString nom = from_u8(boost::filesystem::path(path).filename().string());
+            wxFileDialog fd(this, _L("Save the model"), wxStandardPaths::Get().GetUserDir(wxStandardPaths::Dir_Downloads), nom,
+                            wxString::Format("*%s", from_u8(boost::filesystem::path(path).extension().string())),
+                            wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
+            if (fd.ShowModal() != wxID_OK) { if (mode == 2) return; }
+            else {
+                boost::system::error_code ec;
+                boost::filesystem::copy_file(path, into_path(fd.GetPath()), boost::filesystem::copy_options::overwrite_existing, ec);
+                // repéré comme déjà importé, pour que la surveillance du dossier Téléchargements ne l'ouvre pas une 2e fois
+                m_imported.insert(into_path(fd.GetPath()).string());
+                if (ec) show_error(this, format_wxstr(_L("Could not save the file: %1%"), from_u8(ec.message())));
+            }
+        }
+        if (mode == 1 || mode == 3) import_file(path);
+    }
+
     static const std::vector<std::pair<wxString, wxString>>& sites()
     {
         static const std::vector<std::pair<wxString, wxString>> s{
@@ -272,7 +389,7 @@ private:
                                         COREWEBVIEW2_DOWNLOAD_STATE etat;
                                         if (o != nullptr && SUCCEEDED(o->get_State(&etat)) &&
                                             etat == COREWEBVIEW2_DOWNLOAD_STATE_COMPLETED && *alive)
-                                            wxGetApp().CallAfter([this, alive, chemin]() { if (*alive) import_file(chemin); });
+                                            wxGetApp().CallAfter([this, alive, chemin]() { if (*alive) arrivee(chemin); });
                                         return S_OK;
                                     }).Get(),
                                 &jeton2);
@@ -341,7 +458,7 @@ private:
                     boost::nowide::ofstream f(path, std::ios::binary);
                     f.write(body.data(), std::streamsize(body.size()));
                 }
-                wxGetApp().CallAfter([this, alive, path]() { if (*alive) import_file(path); });
+                wxGetApp().CallAfter([this, alive, path]() { if (*alive) arrivee(path); });
             })
             .on_error([this, alive, url](std::string, std::string, unsigned) {
                 // le site demande d'être connecté : la page le télécharge elle-même (voir brancher_telechargements)
@@ -370,6 +487,7 @@ private:
     }
 
     ::ComboBox*                        m_sites = nullptr;
+    ::ComboBox*                        m_mode  = nullptr;
     wxWebView*                         m_web   = nullptr;
     wxTimer                            m_timer;
     std::time_t                        m_since = 0;

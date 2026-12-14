@@ -7,6 +7,16 @@
 import re
 
 FR = {
+    "Model downloaded": "Modèle téléchargé",
+    "\"%1%\" is ready. What do you want to do?": "« %1% » est prêt. Que veux-tu faire ?",
+    "Open in APslicer": "Ouvrir dans APslicer",
+    "Save on my PC": "Enregistrer sur mon PC",
+    "Both": "Les deux",
+    "Remember my choice (can be changed at the top of the Models tab)": "Retenir mon choix (modifiable en haut de l'onglet Modèles)",
+    "After a download:": "Après un téléchargement :",
+    "Ask me": "Me demander",
+    "Save the model": "Enregistrer le modèle",
+    "Could not save the file: %1%": "Impossible d'enregistrer le fichier : %1%",
     "More options": "Plus d'options",
     "Background around the plate": "Fond autour du plateau",
     "Colour of the 3D view around the plate. Leave empty to follow the background colour.": "Couleur de la vue 3D autour du plateau. Laisse vide pour suivre la couleur de fond.",

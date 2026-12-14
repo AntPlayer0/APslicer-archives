@@ -2,6 +2,8 @@
 
 **Nouveau : « Mes imprimantes »** — si tu as plusieurs imprimantes reliées au réseau, l'onglet **Appareil** les montre toutes en cartes (avec l'aperçu caméra des imprimantes Klipper / OctoPrint). Un clic ouvre les contrôles et la caméra de l'imprimante choisie ; **« ← Toutes mes imprimantes »** ramène au panneau. L'imprimante du plateau ne change pas.
 
+**Nouveau : téléchargements de l'onglet Modèles** — après un téléchargement (Printables, Thingiverse, Cults3D, Creality Cloud), une petite fenêtre propose **« Ouvrir dans APslicer »**, **« Enregistrer sur mon PC »** ou **« Les deux »**. Coche « Retenir mon choix » pour ne plus la voir ; le choix se change en haut de l'onglet Modèles (« Après un téléchargement »).
+
 ---
 
 ## APslicer 3.0.0

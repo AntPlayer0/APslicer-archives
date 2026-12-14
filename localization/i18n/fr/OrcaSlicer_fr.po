@@ -38669,6 +38669,42 @@ msgstr "Couleur de la vue 3D autour du plateau. Laisse vide pour suivre la coule
 msgid "More options"
 msgstr "Plus d'options"
 
+# AI Translated
+msgid "Model downloaded"
+msgstr "Modèle téléchargé"
+
+# AI Translated
+msgid "\"%1%\" is ready. What do you want to do?"
+msgstr "« %1% » est prêt. Que veux-tu faire ?"
+
+# AI Translated
+msgid "Open in APslicer"
+msgstr "Ouvrir dans APslicer"
+
+# AI Translated
+msgid "Save on my PC"
+msgstr "Enregistrer sur mon PC"
+
+# AI Translated
+msgid "Remember my choice (can be changed at the top of the Models tab)"
+msgstr "Retenir mon choix (modifiable en haut de l'onglet Modèles)"
+
+# AI Translated
+msgid "After a download:"
+msgstr "Après un téléchargement :"
+
+# AI Translated
+msgid "Ask me"
+msgstr "Me demander"
+
+# AI Translated
+msgid "Save the model"
+msgstr "Enregistrer le modèle"
+
+# AI Translated
+msgid "Could not save the file: %1%"
+msgstr "Impossible d'enregistrer le fichier : %1%"
+
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"
 
