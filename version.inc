@@ -7,7 +7,7 @@ set(SLIC3R_APP_KEY "APslicer")
 if(NOT DEFINED BBL_INTERNAL_TESTING)
 set(BBL_INTERNAL_TESTING "0")
 endif()
-set(ANTSLICER_VERSION "3.0.0")
+set(ANTSLICER_VERSION "3.1.0")
 set(SoftFever_VERSION "2.6.0-dev")
 string(REGEX MATCH "^([0-9]+)\\.([0-9]+)\\.([0-9]+)"
        SoftFever_VERSION_MATCH ${SoftFever_VERSION})

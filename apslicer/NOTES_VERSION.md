@@ -1,3 +1,9 @@
+## APslicer 3.1.0 (version de test)
+
+**Nouveau : « Mes imprimantes »** — si tu as plusieurs imprimantes reliées au réseau, l'onglet **Appareil** les montre toutes en cartes (avec l'aperçu caméra des imprimantes Klipper / OctoPrint). Un clic ouvre les contrôles et la caméra de l'imprimante choisie ; **« ← Toutes mes imprimantes »** ramène au panneau. L'imprimante du plateau ne change pas.
+
+---
+
 ## APslicer 3.0.0
 
 APslicer est un logiciel gratuit et libre qui transforme tes modèles 3D (STL, 3MF, OBJ, STEP…) en fichier d'impression (G-code), pour toutes les imprimantes 3D FDM. Il est basé sur OrcaSlicer.

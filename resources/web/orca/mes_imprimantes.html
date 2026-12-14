@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>APslicer</title>
+<style>
+  /* APslicer : « Mes imprimantes ». Toutes les imprimantes qui ont une adresse réseau, en cartes.
+     Un clic ouvre les contrôles et la caméra de l'imprimante ; « Retour » ramène ici.
+     La liste vient d'APslicer (après le # de l'adresse). L'imprimante du plateau n'est pas changée. */
+  html, body { margin: 0; height: 100%; font-family: system-ui, "Segoe UI", sans-serif; background: #1e1e1e; color: #eee; }
+  body { display: flex; flex-direction: column; }
+  #barre { display: flex; gap: 10px; align-items: center; padding: 8px 10px; background: #2a2a2a; min-height: 34px; }
+  #barre b { font-size: 15px; }
+  button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 7px 14px; cursor: pointer; font-size: 14px; }
+  button:hover { background: #4a4a4a; }
+  #grille { flex: 1; overflow: auto; padding: 16px; display: grid; gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-content: start; }
+  .carte { background: #2a2a2a; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; }
+  .carte:hover { border-color: #E8590C; }
+  .carte.actuelle { border-color: #555; }
+  .image { height: 160px; background: #111; display: flex; align-items: center; justify-content: center; color: #777; font-size: 42px; }
+  .image img { width: 100%; height: 100%; object-fit: cover; }
+  .texte { padding: 10px 12px; }
+  .nom { font-weight: 600; font-size: 15px; word-break: break-word; }
+  .info { color: #aaa; font-size: 12px; margin-top: 4px; word-break: break-all; }
+  .etiquette { display: inline-block; background: #E8590C; color: #fff; border-radius: 4px; font-size: 11px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+  #vue { flex: 1; border: 0; background: #1e1e1e; display: none; min-height: 0; }
+</style>
+</head>
+<body>
+  <div id="barre">
+    <button id="retour" style="display:none"></button>
+    <b id="titre"></b>
+  </div>
+  <div id="grille"></div>
+  <iframe id="vue" allow="camera; microphone; autoplay; fullscreen"></iframe>
+<script>
+  var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
+  var T = fr ? { titre: "Mes imprimantes", retour: "← Toutes mes imprimantes", actuelle: "sur le plateau" }
+             : { titre: "My printers", retour: "← All my printers", actuelle: "on the plate" };
+  var liste = [];
+  try { liste = JSON.parse(decodeURIComponent(location.hash.slice(1))).imprimantes || []; } catch (e) {}
+  if (!Array.isArray(liste)) liste = [liste];
+
+  var grille = document.getElementById("grille"), vue = document.getElementById("vue");
+  var retour = document.getElementById("retour"), titre = document.getElementById("titre");
+  retour.textContent = T.retour;
+
+  function adresse(u) { try { var x = new URL(u); return x.searchParams.get("ip") || x.host; } catch (e) { return ""; } }
+
+  function panneau() {
+    vue.src = "about:blank";           // ferme la caméra de l'imprimante quittée
+    vue.style.display = "none";
+    grille.style.display = "";
+    retour.style.display = "none";
+    titre.textContent = T.titre;
+  }
+
+  function ouvrir(i) {
+    grille.style.display = "none";
+    vue.style.display = "block";
+    vue.src = i.url;
+    retour.style.display = "";
+    titre.textContent = i.nom;
+  }
+
+  liste.forEach(function (i) {
+    var c = document.createElement("div");
+    c.className = "carte" + (i.actuelle === "1" ? " actuelle" : "");
+    var im = document.createElement("div");
+    im.className = "image";
+    im.textContent = "🖨";
+    if (i.apercu) {
+      var img = document.createElement("img");
+      img.onload = function () { im.textContent = ""; im.appendChild(img); };
+      img.onerror = function () { img.dataset.ko = "1"; };
+      img.dataset.src = i.apercu;
+      img.src = i.apercu + "&t=" + Date.now();
+    }
+    var t = document.createElement("div");
+    t.className = "texte";
+    var n = document.createElement("div");
+    n.className = "nom";
+    n.textContent = i.nom;
+    if (i.actuelle === "1") { var e = document.createElement("span"); e.className = "etiquette"; e.textContent = T.actuelle; n.appendChild(e); }
+    var a = document.createElement("div");
+    a.className = "info";
+    a.textContent = adresse(i.url);
+    t.appendChild(n); t.appendChild(a);
+    c.appendChild(im); c.appendChild(t);
+    c.onclick = function () { ouvrir(i); };
+    grille.appendChild(c);
+  });
+
+  // aperçus des caméras rafraîchis toutes les 5 s, seulement quand le panneau est affiché
+  setInterval(function () {
+    if (grille.style.display === "none") return;
+    grille.querySelectorAll("img").forEach(function (img) {
+      if (img.dataset.ko !== "1") img.src = img.dataset.src + "&t=" + Date.now();
+    });
+  }, 5000);
+
+  retour.onclick = panneau;
+  panneau();
+</script>
+</body>
+</html>
