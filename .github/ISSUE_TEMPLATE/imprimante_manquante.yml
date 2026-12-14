@@ -1,5 +1,5 @@
-name: "Il manque mon imprimante"
-description: "Signale une imprimante 3D absente d'APslicer"
+name: "🖨️ Il manque mon imprimante / Missing printer"
+description: "Signale une imprimante 3D absente d'APslicer. / Report a 3D printer missing from APslicer."
 title: "[Imprimante manquante] "
 labels: ["imprimante manquante"]
 body:

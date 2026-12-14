@@ -23,6 +23,14 @@
 - **Moins de fenêtres qui s'ouvrent toutes seules** : tes réponses peuvent être retenues dans les Paramètres.
 - **100 % gratuit**, sans publicité, sans abonnement, sans compte obligatoire.
 
+## Aperçu
+
+| Préparer une impression | Plus de 2 500 imprimantes |
+|---|---|
+| ![Préparer une impression](apslicer/store/1_preparer.png) | ![Imprimantes](apslicer/store/2_imprimantes.png) |
+| **Plus de 5 000 filaments** | **Réglages rangés clairement** |
+| ![Filaments](apslicer/store/3_filaments.png) | ![Réglages](apslicer/store/4_reglages.png) |
+
 ## Installer
 
 | Système | Comment |
@@ -31,7 +39,7 @@
 | **Linux** | Télécharge le fichier `.AppImage`, clic droit > Propriétés > « Autoriser l'exécution », puis double-clic. |
 | **Mac** | Bientôt. |
 
-Une version Microsoft Store arrive bientôt.
+Une version **Microsoft Store** (mises à jour automatiques par Windows) arrive bientôt.
 
 ## Il manque ton imprimante ?
 
@@ -41,7 +49,12 @@ Ouvre une demande avec le formulaire [« Imprimante manquante »](https://github
 
 APslicer is a free, open-source slicer for FDM 3D printers with ready-made, checked profiles for more than 2,500 printer models and 5,000 filaments, original printer pictures and beds where a free source exists, automatic updates and one-click installation of new versions. Download it from the [releases page](https://github.com/AntPlayer0/APslicer/releases/latest).
 
+## Sécurité, contribution / Security, contributing
+
+- Un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (français et anglais).
+- Envie d'aider ? Voir [CONTRIBUTING.md](CONTRIBUTING.md) (français et anglais).
+
 ## Sources et licence
 
-- APslicer est basé sur [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) et suit sa licence **[AGPL-3.0](LICENSE.txt)** : le code reste libre et public.
+- APslicer est basé sur [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) et suit sa licence **[AGPL-3.0](LICENSE.txt)** : le code reste libre et public. Le texte officiel de la licence est en anglais (c'est lui qui fait foi) ; en résumé, chacun peut utiliser, étudier, modifier et partager APslicer, à condition de garder le code libre et de citer ses auteurs.
 - Les réglages d'imprimantes et de filaments viennent des profils libres des fabricants et des slicers libres. Les images d'imprimantes et leurs sources sont listées dans [apslicer/photos/CREDITS.md](apslicer/photos/CREDITS.md).

@@ -1,3 +1,32 @@
+# Contribuer à APslicer / Contributing to APslicer
+
+## Français
+
+Merci de vouloir aider APslicer !
+
+- **Un problème, une imprimante manquante, une idée ?** Ouvre une demande dans l'onglet [Issues](https://github.com/AntPlayer0/APslicer/issues/new/choose). Les formulaires sont en français et en anglais.
+- **Proposer du code ?** Ouvre une *pull request* (une proposition de modification). Une seule idée par proposition, explique pourquoi elle est utile et comment tu l'as testée, avec des captures si ça se voit dans le logiciel.
+- **Une imprimante ou un filament ?** Les réglages sont dans `resources/profiles/`. Indique d'où viennent les valeurs (site du fabricant, profil officiel…).
+- Les outils d'IA sont les bienvenus : tu restes responsable de ce que tu proposes, alors teste-le.
+
+APslicer est basé sur [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer). Une amélioration qui concerne aussi OrcaSlicer peut être proposée directement chez eux : tout le monde en profite.
+
+## English
+
+Thanks for wanting to help APslicer!
+
+- **A problem, a missing printer, an idea?** Open a request in the [Issues](https://github.com/AntPlayer0/APslicer/issues/new/choose) tab. Forms are in French and English.
+- **Code?** Open a pull request. One topic per pull request; explain why it is needed and how you tested it, with screenshots for anything visible in the app.
+- **A printer or filament?** Profiles live in `resources/profiles/`. Say where the values come from (manufacturer website, official profile…).
+- AI tools are welcome: you are still responsible for what you submit, so test it.
+
+APslicer is based on [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer). An improvement that also applies to OrcaSlicer can be proposed to them directly, so everyone benefits.
+
+---
+
+<details>
+<summary>Règles de contribution d'OrcaSlicer (en anglais) / OrcaSlicer's contribution guide</summary>
+
 # Contributing to OrcaSlicer
 
 Thanks for wanting to help! OrcaSlicer is built by volunteers.
@@ -127,3 +156,5 @@ Please don't report security problems in a public issue. See [SECURITY.md](SECUR
 ## Thank you
 
 Thanks again for helping. We're glad you're here.
+
+</details>

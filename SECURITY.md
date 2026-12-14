@@ -1,47 +1,25 @@
-# Security Policy
+# Sécurité / Security
 
-At OrcaSlicer, we are committed to maintaining the security of our ecosystem. Our policy is to ensure that we do not introduce vulnerabilities and that any security issues are addressed promptly and responsibly. We appreciate your help in improving the security of OrcaSlicer and thank you for your responsible disclosure.
-Reporting Security Bugs
+## Français
 
-## To report a security bug, please follow these guidelines:
+Tu as trouvé un problème de sécurité dans APslicer (une faille qui pourrait mettre en danger l'ordinateur, les fichiers ou l'imprimante de quelqu'un) ?
 
-  * Email Security Bugs:
-        Send an email to the lead maintainer at softfeverever@gmail.com.
-        Include the word "SECURITY" in the subject line of your email.
+- **Ne le publie pas en public.** Utilise le bouton **« Report a vulnerability »** de l'onglet [Security](https://github.com/AntPlayer0/APslicer/security) du dépôt : ton message reste privé.
+- Décris le problème, la version d'APslicer concernée et, si possible, comment le reproduire.
+- Tu recevras une réponse dès que possible. La correction arrive dans une mise à jour, puis le problème est expliqué publiquement.
 
-  * Response Times:
-        The lead maintainer will acknowledge receipt of your email within one week (7 days).
-        A detailed response will follow within 48 hours, outlining the next steps for handling your report.
-        After the initial reply, the security team will keep you informed about the progress toward a fix and any announcements.
+Seule la **dernière version** d'APslicer reçoit des corrections de sécurité : garde APslicer à jour (il te le propose tout seul).
 
-  * Information and Collaboration:
-        We may request additional information or guidance as we work on addressing the issue.
+Un problème qui vient d'OrcaSlicer, la base d'APslicer, peut aussi être signalé à [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer/security).
 
-  * Handling the Report:
-        OrcaSlicer will confirm the problem and determine the affected versions.
-        We will audit the code to find any similar issues and prepare fixes for all releases still under maintenance.
-        Fixes will be released as quickly as possible.
+## English
 
-  * Third-Party Modules:
-        Report security issues in third-party modules to the respective maintainer of those modules.
+Found a security issue in APslicer (a flaw that could put someone's computer, files or printer at risk)?
 
-## Security Disclosure Guidelines
+- **Please don't report it publicly.** Use the **"Report a vulnerability"** button in the repository's [Security](https://github.com/AntPlayer0/APslicer/security) tab: your report stays private.
+- Describe the issue, the affected APslicer version and, if you can, how to reproduce it.
+- You will get an answer as soon as possible. The fix ships in an update, then the issue is disclosed publicly.
 
-When disclosing a vulnerability, please follow these steps to ensure your report is clear and actionable:
+Only the **latest release** of APslicer receives security fixes: keep APslicer up to date (it offers updates automatically).
 
-  * Provide Detailed Information:
-        Scope: Clearly define the scope of the vulnerability.
-        Potential Impact: Let us know who could be affected by this exploit.
-        Reproduction Steps: Document detailed steps to reproduce the vulnerability.
-
-    Reference OWASP Guidelines:
-        Follow the <a href="https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html">OWASP Vulnerability Disclosure Cheat Sheet</a> for best practices in vulnerability disclosure.
-
-## Security Recommendations
-
-To enhance security when using OrcaSlicer, we recommend following these steps:
-
-  * SEE SOMETHING: If you notice anything suspicious or have concerns, please report it.
-  * SAY SOMETHING: If you have any doubts or need assistance, do not hesitate to contact us.
-
-### Thank you for your commitment to the security of OrcaSlicer. Your efforts help us maintain a safe and reliable ecosystem.
+An issue that comes from OrcaSlicer, APslicer's base, can also be reported to [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer/security).
