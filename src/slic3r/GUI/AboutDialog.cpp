@@ -325,6 +325,30 @@ AboutDialog::AboutDialog()
         text_sizer->Add( staticText, 0, wxUP | wxDOWN, FromDIP(3));
     }
 
+    { // APslicer : reseaux du createur
+        auto* titre = new wxStaticText(this, wxID_ANY, _L("Follow APslicer and its creator AntPlayer:"));
+        titre->SetFont(Label::Body_12);
+        titre->SetForegroundColour(wxColour(107, 107, 107));
+        text_sizer->Add(titre, 0, wxTOP, FromDIP(10));
+        auto* liens = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(FromDIP(520), FromDIP(44)), wxHW_SCROLLBAR_NEVER);
+        wxFont font = get_default_font(this);
+        const int fs = font.GetPointSize() - 1;
+        int tailles[] = {fs, fs, fs, fs, fs, fs, fs};
+        liens->SetFonts(font.GetFaceName(), font.GetFaceName(), tailles);
+        liens->SetBorders(2);
+        const wxColour fond = GetBackgroundColour();
+        const std::string fond_txt = encode_color(ColorRGB(fond.Red(), fond.Green(), fond.Blue()));
+        liens->SetPage(from_u8("<html><body bgcolor=\"" + fond_txt + "\"><p>"
+            "<a href=\"https://discord.gg/GpDeFfbHCJ\">Discord</a> &nbsp;·&nbsp; "
+            "<a href=\"https://www.youtube.com/@AntPlayer\">YouTube</a> &nbsp;·&nbsp; "
+            "<a href=\"https://www.twitch.tv/antplayer0\">Twitch</a> &nbsp;·&nbsp; "
+            "<a href=\"https://www.tiktok.com/@antplayer46\">TikTok</a> &nbsp;·&nbsp; "
+            "<a href=\"https://www.instagram.com/_antplayer1_/\">Instagram</a> &nbsp;·&nbsp; "
+            "<a href=\"https://github.com/AntPlayer0/APslicer\">GitHub</a>"
+            "</p></body></html>"));
+        liens->Bind(wxEVT_HTML_LINK_CLICKED, &AboutDialog::onLinkClicked, this);
+        text_sizer->Add(liens, 0, wxTOP, FromDIP(2));
+    }
     text_sizer_horiz->Add(text_sizer, 1, wxALL,0);
     ver_sizer->Add(text_sizer_horiz, 0, wxALL,0);
     ver_sizer->Add( 0, 0, 0, wxTOP, FromDIP(43));

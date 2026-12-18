@@ -7,6 +7,7 @@
 import re
 
 FR = {
+    "Follow APslicer and its creator AntPlayer:": "Suivre APslicer et son créateur AntPlayer :",
     "Model downloaded": "Modèle téléchargé",
     "\"%1%\" is ready. What do you want to do?": "« %1% » est prêt. Que veux-tu faire ?",
     "Open in APslicer": "Ouvrir dans APslicer",
@@ -189,11 +190,41 @@ def appliquer_suppression(patch):
     ])
 
 
+RESEAUX = """    { // APslicer : reseaux du createur
+        auto* titre = new wxStaticText(this, wxID_ANY, _L("Follow APslicer and its creator AntPlayer:"));
+        titre->SetFont(Label::Body_12);
+        titre->SetForegroundColour(wxColour(107, 107, 107));
+        text_sizer->Add(titre, 0, wxTOP, FromDIP(10));
+        auto* liens = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(FromDIP(520), FromDIP(44)), wxHW_SCROLLBAR_NEVER);
+        wxFont font = get_default_font(this);
+        const int fs = font.GetPointSize() - 1;
+        int tailles[] = {fs, fs, fs, fs, fs, fs, fs};
+        liens->SetFonts(font.GetFaceName(), font.GetFaceName(), tailles);
+        liens->SetBorders(2);
+        const wxColour fond = GetBackgroundColour();
+        const std::string fond_txt = encode_color(ColorRGB(fond.Red(), fond.Green(), fond.Blue()));
+        liens->SetPage(from_u8("<html><body bgcolor=\\"" + fond_txt + "\\"><p>"
+            "<a href=\\"https://discord.gg/GpDeFfbHCJ\\">Discord</a> &nbsp;·&nbsp; "
+            "<a href=\\"https://www.youtube.com/@AntPlayer\\">YouTube</a> &nbsp;·&nbsp; "
+            "<a href=\\"https://www.twitch.tv/antplayer0\\">Twitch</a> &nbsp;·&nbsp; "
+            "<a href=\\"https://www.tiktok.com/@antplayer46\\">TikTok</a> &nbsp;·&nbsp; "
+            "<a href=\\"https://www.instagram.com/_antplayer1_/\\">Instagram</a> &nbsp;·&nbsp; "
+            "<a href=\\"https://github.com/AntPlayer0/APslicer\\">GitHub</a>"
+            "</p></body></html>"));
+        liens->Bind(wxEVT_HTML_LINK_CLICKED, &AboutDialog::onLinkClicked, this);
+        text_sizer->Add(liens, 0, wxTOP, FromDIP(2));
+    }
+"""
+
+
 def appliquer_apropos(patch):
     # « À propos » : APslicer dit d'où il vient (le nom est passé en paramètre pour échapper au remplacement d'« Orca »)
     patch('src/slic3r/GUI/AboutDialog.cpp', [
         (re.compile(r'\A(?![\s\S]*APslicer : origine)([\s\S]*?)(    text_list\.push_back\(_L\("Open-source slicing stands)'),
          lambda m: m.group(1) + '    // APslicer : origine\n    text_list.push_back(format_wxstr(_L("APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."), "OrcaSlicer"));\n' + m.group(2)),
+        # les réseaux d'AntPlayer (créateur d'APslicer), cliquables, sous le texte
+        (re.compile(r'\A(?![\s\S]*APslicer : reseaux)([\s\S]*?)(    text_sizer_horiz->Add\(text_sizer, 1, wxALL,0\);\n)'),
+         lambda m: m.group(1) + RESEAUX + m.group(2)),
     ])
 
 

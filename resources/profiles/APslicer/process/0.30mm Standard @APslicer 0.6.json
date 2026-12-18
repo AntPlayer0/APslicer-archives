@@ -78,5 +78,7 @@
     "internal_solid_infill_line_width": "0.67",
     "top_surface_line_width": "0.67",
     "initial_layer_line_width": "0.67",
-    "support_line_width": "0.67"
+    "support_line_width": "0.67",
+    "support_top_z_distance": "0.3",
+    "support_bottom_z_distance": "0.3"
 }

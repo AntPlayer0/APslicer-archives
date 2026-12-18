@@ -1,9 +1,11 @@
 {
-	"type": "process",
-	"name": "0.48mm Draft @BenFab 450 0.8 nozzle",
-	"inherits": "0.40mm Standard @BenFab 450 0.8 nozzle",
-	"from": "system",
-	"setting_id": "PzS5G8JSwAIouuwS",
-	"instantiation": "true",
-	"layer_height": "0.48"
+    "type": "process",
+    "name": "0.48mm Draft @BenFab 450 0.8 nozzle",
+    "inherits": "0.40mm Standard @BenFab 450 0.8 nozzle",
+    "from": "system",
+    "setting_id": "PzS5G8JSwAIouuwS",
+    "instantiation": "true",
+    "layer_height": "0.48",
+    "support_top_z_distance": "0.48",
+    "support_bottom_z_distance": "0.48"
 }

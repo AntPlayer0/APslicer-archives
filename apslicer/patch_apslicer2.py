@@ -17,6 +17,33 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'Other': 'Autre',
+    'Hotend (print head)': 'Tête (hotend)',
+    'The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings.': "La pièce qui fait fondre le filament. Une tête haut débit peut imprimer plus vite ; sa limite se règle dans les réglages du filament.",
+    'Standard (V6, MK8…)': 'Standard (V6, MK8…)',
+    'High flow (Volcano, CHT, Rapido…)': 'Haut débit (Volcano, CHT, Rapido…)',
+    'Klipper start and end macros': 'Macros de début et de fin Klipper',
+    'Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start.': "Seulement pour Klipper. Beaucoup de profils commencent par PRINT_START et finissent par PRINT_END. Si ton printer.cfg n'a pas ces macros, l'impression ne peut pas démarrer : choisis le démarrage universel.",
+    'Do not change': 'Ne rien changer',
+    'My printer.cfg has PRINT_START and PRINT_END': 'Mon printer.cfg a PRINT_START et PRINT_END',
+    "I don't know / no macros: universal start": 'Je ne sais pas / pas de macros : démarrage universel',
+    'My macro has another name': 'Ma macro a un autre nom',
+    'Frame and motion': 'Châssis et mouvements',
+    "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically.": "Par exemple des rails linéaires, ou un châssis renforcé (Anet A8 vers AM8, profilés alu). Noté dans les notes de l'imprimante ; les vitesses ne sont pas augmentées automatiquement.",
+    'Linear rails': 'Rails linéaires',
+    'Reinforced frame': 'Châssis renforcé',
+    'Linear rails and reinforced frame': 'Rails linéaires et châssis renforcé',
+    'Added (BLTouch, CR Touch…)': 'Ajouté (BLTouch, CR Touch…)',
+    'Layer heights follow the nozzle: from 20 % to 75 % of its diameter.': 'Les hauteurs de couche suivent la buse : de 20 % à 75 % de son diamètre.',
+    'Anything else?': 'Autre chose ?',
+    "Optional: other modifications or exact part references. They are saved in the printer's notes.": "Facultatif : autres modifications ou références exactes des pièces. Elles sont gardées dans les notes de l'imprimante.",
+    'Details or exact reference (optional, for "Other"):': 'Précision ou référence exacte (facultatif, pour « Autre ») :',
+    "Hotend noted in the printer's notes.": "Tête notée dans les notes de l'imprimante.",
+    "Firmware not recognised: kept as it is, noted in the printer's notes.": "Firmware non reconnu : laissé tel quel, noté dans les notes de l'imprimante.",
+    'Universal Klipper start and end G-code (no macro needed).': 'G-code de début et de fin universel pour Klipper (aucune macro nécessaire).',
+    'Start macro renamed to %1%, end macro to %2%.': 'Macro de début renommée en %1%, macro de fin en %2%.',
+    "Frame and motion noted in the printer's notes (speeds unchanged).": "Châssis et mouvements notés dans les notes de l'imprimante (vitesses inchangées).",
+    'Your notes are saved with the printer.': "Tes notes sont gardées avec l'imprimante.",
     'Is your printer modified?': 'Ton imprimante est-elle modifiée ?',
     'For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings.': "Par exemple un autre extrudeur, le firmware Klipper, un palpeur de nivellement ou une autre buse. APslicer adapte alors les réglages.",
     'No, it is original': "Non, elle est d'origine",
@@ -494,12 +521,50 @@ def appliquer(patch):
                 try {
                     const nlohmann::json c = nlohmann::json::parse(choix);
                     if (c.value("modifiee", 0) == 1)
-                        ApslicerModsDialog::appliquer_choix(mainframe, c.value("extruder", 0), c.value("firmware", 0), c.value("probe", 0), c.value("nozzle", 0));
+                        {
+                        ApslicerMods m;
+                        m.extruder = c.value("extruder", 0); m.hotend = c.value("hotend", 0); m.firmware = c.value("firmware", 0);
+                        m.macros = c.value("macros", 0); m.motion = c.value("motion", 0); m.probe = c.value("probe", 0); m.nozzle = c.value("nozzle", 0);
+                        m.extruder_txt = c.value("extruder_txt", std::string()); m.hotend_txt = c.value("hotend_txt", std::string());
+                        m.firmware_txt = c.value("firmware_txt", std::string()); m.macros_txt = c.value("macros_txt", std::string());
+                        m.motion_txt = c.value("motion_txt", std::string()); m.probe_txt = c.value("probe_txt", std::string());
+                        m.notes = c.value("notes", std::string());
+                        ApslicerModsDialog::appliquer_choix(mainframe, m);
+                    }
                 } catch (...) {}
             });
         }
 """),
     ])
+
+    # « Imprimante modifiée » plus complète (tête, macros Klipper, mécanique, « Autre » + précision, notes) : nouvelles chaînes
+    patch('src/slic3r/GUI/WebGuideDialog.cpp', [
+        (re.compile(r'(        \{"aps_step", _u8L\("Step %s of %s"\)\},\n)(?!        \{"aps_hotend")'),
+         r'\1        {"aps_other", _u8L("Other")},\n'
+         r'        {"aps_details", _u8L("Details or exact reference (optional, for \"Other\"):")},\n'
+         r'        {"aps_hotend", _u8L("Hotend (print head)")},\n'
+         r'        {"aps_hotend_help", _u8L("The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings.")},\n'
+         r'        {"aps_hotend_std", _u8L("Standard (V6, MK8…)")},\n'
+         r'        {"aps_hotend_hf", _u8L("High flow (Volcano, CHT, Rapido…)")},\n'
+         r'        {"aps_macros", _u8L("Klipper start and end macros")},\n'
+         r'        {"aps_macros_help", _u8L("Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start.")},\n'
+         r'        {"aps_macros_keep", _u8L("Do not change")},\n'
+         r'        {"aps_macros_have", _u8L("My printer.cfg has PRINT_START and PRINT_END")},\n'
+         r'        {"aps_macros_universal", _u8L("I don\'t know / no macros: universal start")},\n'
+         r'        {"aps_macros_other", _u8L("My macro has another name")},\n'
+         r'        {"aps_motion", _u8L("Frame and motion")},\n'
+         r'        {"aps_motion_help", _u8L("For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer\'s notes; speeds are not raised automatically.")},\n'
+         r'        {"aps_rails", _u8L("Linear rails")},\n'
+         r'        {"aps_frame", _u8L("Reinforced frame")},\n'
+         r'        {"aps_rails_frame", _u8L("Linear rails and reinforced frame")},\n'
+         r'        {"aps_probe_added", _u8L("Added (BLTouch, CR Touch…)")},\n'
+         r'        {"aps_nozzle_help2", _u8L("Layer heights follow the nozzle: from 20 % to 75 % of its diameter.")},\n'
+         r'        {"aps_notes_title", _u8L("Anything else?")},\n'
+         r'        {"aps_notes_help", _u8L("Optional: other modifications or exact part references. They are saved in the printer\'s notes.")},\n'),
+    ])
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        ('ApslicerModsDialog::appliquer_choix(mainframe, c.value("extruder", 0), c.value("firmware", 0), c.value("probe", 0), c.value("nozzle", 0));', '{\n                        ApslicerMods m;\n                        m.extruder = c.value("extruder", 0); m.hotend = c.value("hotend", 0); m.firmware = c.value("firmware", 0);\n                        m.macros = c.value("macros", 0); m.motion = c.value("motion", 0); m.probe = c.value("probe", 0); m.nozzle = c.value("nozzle", 0);\n                        m.extruder_txt = c.value("extruder_txt", std::string()); m.hotend_txt = c.value("hotend_txt", std::string());\n                        m.firmware_txt = c.value("firmware_txt", std::string()); m.macros_txt = c.value("macros_txt", std::string());\n                        m.motion_txt = c.value("motion_txt", std::string()); m.probe_txt = c.value("probe_txt", std::string());\n                        m.notes = c.value("notes", std::string());\n                        ApslicerModsDialog::appliquer_choix(mainframe, m);\n                    }'),
+    ], required=False)
 
     # Plantage (journaux d'Antho du 12/12, Tab::OnActivate -> ConfigOptionsGroup::refresh sur une fenêtre détruite) :
     # en ouvrant « Réglages d'impression », la page réactivait l'onglet courant du panneau, qui pouvait être celui d'un

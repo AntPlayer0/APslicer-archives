@@ -48,9 +48,9 @@
         "100",
         "100"
     ],
-    "support_bottom_z_distance": "0.18",
+    "support_bottom_z_distance": "0.2",
     "support_line_width": "0.62",
-    "support_top_z_distance": "0.18",
+    "support_top_z_distance": "0.2",
     "top_surface_line_width": "0.62",
     "top_surface_speed": [
         "150",

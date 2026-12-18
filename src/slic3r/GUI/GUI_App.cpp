@@ -10351,7 +10351,16 @@ bool GUI_App::run_wizard(RunReason reason, StartPage start_page)
                 try {
                     const nlohmann::json c = nlohmann::json::parse(choix);
                     if (c.value("modifiee", 0) == 1)
-                        ApslicerModsDialog::appliquer_choix(mainframe, c.value("extruder", 0), c.value("firmware", 0), c.value("probe", 0), c.value("nozzle", 0));
+                        {
+                        ApslicerMods m;
+                        m.extruder = c.value("extruder", 0); m.hotend = c.value("hotend", 0); m.firmware = c.value("firmware", 0);
+                        m.macros = c.value("macros", 0); m.motion = c.value("motion", 0); m.probe = c.value("probe", 0); m.nozzle = c.value("nozzle", 0);
+                        m.extruder_txt = c.value("extruder_txt", std::string()); m.hotend_txt = c.value("hotend_txt", std::string());
+                        m.firmware_txt = c.value("firmware_txt", std::string()); m.macros_txt = c.value("macros_txt", std::string());
+                        m.motion_txt = c.value("motion_txt", std::string()); m.probe_txt = c.value("probe_txt", std::string());
+                        m.notes = c.value("notes", std::string());
+                        ApslicerModsDialog::appliquer_choix(mainframe, m);
+                    }
                 } catch (...) {}
             });
         }

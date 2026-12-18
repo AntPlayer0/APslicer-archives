@@ -6,3 +6,6 @@
 .ApsChoix:hover { border-color: var(--main-color); }
 .ApsChoix.Choisi { border-color: var(--main-color); background: var(--main-color-hover, #fff4ee); }
 .ApsChoix input { accent-color: var(--main-color); width: 16px; height: 16px; margin: 0; }
+.ApsDetail { margin-top: 4mm; }
+.ApsTexte { width: 100%; max-width: 520px; box-sizing: border-box; padding: 8px 10px; border: 1px solid #DBDBDB; border-radius: 6px; font: inherit; }
+.ApsTexte:focus { outline: none; border-color: var(--main-color); }

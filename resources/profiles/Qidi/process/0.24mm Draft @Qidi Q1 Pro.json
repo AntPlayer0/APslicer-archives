@@ -1,11 +1,13 @@
 {
-	"type": "process",
-	"name": "0.24mm Draft @Qidi Q1 Pro",
-	"inherits": "0.24mm Draft @Qidi X3",
-	"from": "system",
-	"setting_id": "MLP8z9FkcBZAhPwx",
-	"instantiation": "true",
-	"compatible_printers": [
-		"Qidi Q1 Pro 0.4 nozzle"
-	]
+    "type": "process",
+    "name": "0.24mm Draft @Qidi Q1 Pro",
+    "inherits": "0.24mm Draft @Qidi X3",
+    "from": "system",
+    "setting_id": "MLP8z9FkcBZAhPwx",
+    "instantiation": "true",
+    "compatible_printers": [
+        "Qidi Q1 Pro 0.4 nozzle"
+    ],
+    "support_top_z_distance": "0.24",
+    "support_bottom_z_distance": "0.24"
 }

@@ -1,12 +1,14 @@
 {
-	"type": "process",
-	"name": "0.48mm Optimal 1.0 nozzle @Meltingplot CHX 350",
-	"inherits": "fdm_process_meltingplot_chx_large_nozzle",
-	"from": "system",
-	"setting_id": "dZw2B5t8nN5lhyXI",
-	"instantiation": "true",
-	"layer_height": "0.48",
-	"compatible_printers": [
-		"Meltingplot CHX 350 1.0 nozzle"
-	]
+    "type": "process",
+    "name": "0.48mm Optimal 1.0 nozzle @Meltingplot CHX 350",
+    "inherits": "fdm_process_meltingplot_chx_large_nozzle",
+    "from": "system",
+    "setting_id": "dZw2B5t8nN5lhyXI",
+    "instantiation": "true",
+    "layer_height": "0.48",
+    "compatible_printers": [
+        "Meltingplot CHX 350 1.0 nozzle"
+    ],
+    "support_top_z_distance": "0.48",
+    "support_bottom_z_distance": "0.48"
 }

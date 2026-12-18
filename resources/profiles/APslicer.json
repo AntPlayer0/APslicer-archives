@@ -1,6 +1,6 @@
 {
 	"name": "APslicer",
-	"version": "01.2612.14.1921",
+	"version": "01.2612.14.1922",
 	"force_update": "0",
 	"description": "APslicer : imprimantes absentes d'OrcaSlicer (anciennes, grand format, nouveautés)",
 	"machine_model_list": [

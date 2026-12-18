@@ -24,7 +24,9 @@
     "top_shell_thickness": "1.2",
     "top_surface_line_width": "0.5",
     "support_type": "tree(auto)",
-    "support_style": "tree_slim",
+    "support_style": "organic",
     "support_on_build_plate_only": "1",
-    "tree_support_wall_count": "1"
+    "tree_support_wall_count": "2",
+    "support_top_z_distance": "0.25",
+    "support_bottom_z_distance": "0.25"
 }

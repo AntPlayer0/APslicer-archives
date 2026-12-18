@@ -89,5 +89,7 @@
     ],
     "compatible_printers": [
         "Bambu Lab H2C 0.8 nozzle"
-    ]
+    ],
+    "support_top_z_distance": "0.32",
+    "support_bottom_z_distance": "0.32"
 }

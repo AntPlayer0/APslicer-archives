@@ -83,5 +83,7 @@
         "5000",
         "5000",
         "5000"
-    ]
+    ],
+    "support_top_z_distance": "0.24",
+    "support_bottom_z_distance": "0.24"
 }

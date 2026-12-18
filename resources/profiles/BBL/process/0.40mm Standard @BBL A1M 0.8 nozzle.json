@@ -14,5 +14,7 @@
     ],
     "compatible_printers": [
         "Bambu Lab A1 mini 0.8 nozzle"
-    ]
+    ],
+    "support_top_z_distance": "0.4",
+    "support_bottom_z_distance": "0.4"
 }

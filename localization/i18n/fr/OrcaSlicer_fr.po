@@ -38705,6 +38705,114 @@ msgstr "Enregistrer le modèle"
 msgid "Could not save the file: %1%"
 msgstr "Impossible d'enregistrer le fichier : %1%"
 
+# AI Translated
+msgid "Hotend (print head)"
+msgstr "Tête (hotend)"
+
+# AI Translated
+msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
+msgstr "La pièce qui fait fondre le filament. Une tête haut débit peut imprimer plus vite ; sa limite se règle dans les réglages du filament."
+
+# AI Translated
+msgid "Standard (V6, MK8…)"
+msgstr "Standard (V6, MK8…)"
+
+# AI Translated
+msgid "High flow (Volcano, CHT, Rapido…)"
+msgstr "Haut débit (Volcano, CHT, Rapido…)"
+
+# AI Translated
+msgid "Klipper start and end macros"
+msgstr "Macros de début et de fin Klipper"
+
+# AI Translated
+msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
+msgstr "Seulement pour Klipper. Beaucoup de profils commencent par PRINT_START et finissent par PRINT_END. Si ton printer.cfg n'a pas ces macros, l'impression ne peut pas démarrer : choisis le démarrage universel."
+
+# AI Translated
+msgid "Do not change"
+msgstr "Ne rien changer"
+
+# AI Translated
+msgid "My printer.cfg has PRINT_START and PRINT_END"
+msgstr "Mon printer.cfg a PRINT_START et PRINT_END"
+
+# AI Translated
+msgid "I don't know / no macros: universal start"
+msgstr "Je ne sais pas / pas de macros : démarrage universel"
+
+# AI Translated
+msgid "My macro has another name"
+msgstr "Ma macro a un autre nom"
+
+# AI Translated
+msgid "Frame and motion"
+msgstr "Châssis et mouvements"
+
+# AI Translated
+msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
+msgstr "Par exemple des rails linéaires, ou un châssis renforcé (Anet A8 vers AM8, profilés alu). Noté dans les notes de l'imprimante ; les vitesses ne sont pas augmentées automatiquement."
+
+# AI Translated
+msgid "Linear rails"
+msgstr "Rails linéaires"
+
+# AI Translated
+msgid "Reinforced frame"
+msgstr "Châssis renforcé"
+
+# AI Translated
+msgid "Linear rails and reinforced frame"
+msgstr "Rails linéaires et châssis renforcé"
+
+# AI Translated
+msgid "Added (BLTouch, CR Touch…)"
+msgstr "Ajouté (BLTouch, CR Touch…)"
+
+# AI Translated
+msgid "Layer heights follow the nozzle: from 20 % to 75 % of its diameter."
+msgstr "Les hauteurs de couche suivent la buse : de 20 % à 75 % de son diamètre."
+
+# AI Translated
+msgid "Anything else?"
+msgstr "Autre chose ?"
+
+# AI Translated
+msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
+msgstr "Facultatif : autres modifications ou références exactes des pièces. Elles sont gardées dans les notes de l'imprimante."
+
+# AI Translated
+msgid "Details or exact reference (optional, for \"Other\"):"
+msgstr "Précision ou référence exacte (facultatif, pour « Autre ») :"
+
+# AI Translated
+msgid "Hotend noted in the printer's notes."
+msgstr "Tête notée dans les notes de l'imprimante."
+
+# AI Translated
+msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
+msgstr "Firmware non reconnu : laissé tel quel, noté dans les notes de l'imprimante."
+
+# AI Translated
+msgid "Universal Klipper start and end G-code (no macro needed)."
+msgstr "G-code de début et de fin universel pour Klipper (aucune macro nécessaire)."
+
+# AI Translated
+msgid "Start macro renamed to %1%, end macro to %2%."
+msgstr "Macro de début renommée en %1%, macro de fin en %2%."
+
+# AI Translated
+msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
+msgstr "Châssis et mouvements notés dans les notes de l'imprimante (vitesses inchangées)."
+
+# AI Translated
+msgid "Your notes are saved with the printer."
+msgstr "Tes notes sont gardées avec l'imprimante."
+
+# AI Translated
+msgid "Follow APslicer and its creator AntPlayer:"
+msgstr "Suivre APslicer et son créateur AntPlayer :"
+
 #~ msgid "Show options when importing STEP file"
 #~ msgstr "Afficher les options lors de l'importation d'un fichier STEP"
 

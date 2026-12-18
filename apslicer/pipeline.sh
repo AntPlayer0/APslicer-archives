@@ -41,6 +41,7 @@ python3 "$HERE/garde_fous.py" "$DEST"
 [ -d "$ANT_SRC/cura_meshes" ] && python3 "$HERE/plateaux_cura.py" "$DEST" "$ANT_SRC/cura/resources/definitions" "$ANT_SRC/cura_meshes/resources/meshes" "$HERE/printers_raw.json"
 python3 "$HERE/plateaux_generiques.py" "$DEST"
 python3 "$HERE/couture_proche.py" "$DEST"   # couture la plus proche pour toutes les marques
+python3 "$HERE/supports_faciles.py" "$DEST"  # supports arbres faciles à enlever (réglages validés par Antho) pour toutes les marques
 python3 "$HERE/illustrations.py" "$DEST"
 python3 "$HERE/verifier_imprimantes.py" "$DEST" "$HERE/printers_raw.json" "$HERE/rapport_verification.json"
 echo "APslicer : profils copiés dans $DEST"
