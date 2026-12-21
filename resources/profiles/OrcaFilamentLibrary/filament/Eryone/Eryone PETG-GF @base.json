@@ -3,13 +3,13 @@
     "name": "Eryone PETG-GF @base",
     "inherits": "fdm_filament_pet",
     "from": "system",
-    "filament_id": "OFbzOkXX",
+    "filament_id": "OF0VM65c",
     "instantiation": "false",
     "filament_vendor": [
         "Eryone"
     ],
     "filament_type": [
-        "PETG"
+        "PETG-GF"
     ],
     "nozzle_temperature": [
         "250"

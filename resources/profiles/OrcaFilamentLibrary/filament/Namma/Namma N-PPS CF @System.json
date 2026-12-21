@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PPS CF @System",
+    "inherits": "Namma N-PPS CF @base",
+    "from": "system",
+    "setting_id": "ViwFpGPxkHWWG90w",
+    "instantiation": "true",
+    "compatible_printers": []
+}

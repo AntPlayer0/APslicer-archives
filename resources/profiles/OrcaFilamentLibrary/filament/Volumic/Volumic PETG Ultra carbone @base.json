@@ -3,13 +3,13 @@
     "name": "Volumic PETG Ultra carbone @base",
     "inherits": "fdm_filament_pet",
     "from": "system",
-    "filament_id": "OFu08yGN",
+    "filament_id": "OF99NG75",
     "instantiation": "false",
     "filament_vendor": [
         "Volumic"
     ],
     "filament_type": [
-        "PETG"
+        "PETG-CF"
     ],
     "nozzle_temperature": [
         "230"

@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-TPU @System",
+    "inherits": "Namma N-TPU @base",
+    "from": "system",
+    "setting_id": "sYZgKbpUSArLHiDv",
+    "instantiation": "true",
+    "compatible_printers": []
+}

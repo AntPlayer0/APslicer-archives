@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-ASA @System",
+    "inherits": "Namma N-ASA @base",
+    "from": "system",
+    "setting_id": "8oXkBYOJm0wRhnEy",
+    "instantiation": "true",
+    "compatible_printers": []
+}

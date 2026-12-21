@@ -1,6 +1,7 @@
 {
  "printer": [
   "adaptive_bed_mesh_margin",
+  "ams_nozzle_idx",
   "auxiliary_fan",
   "bbl_use_printhost",
   "bed_custom_model",
@@ -68,10 +69,12 @@
   "gcode_skip_config_block",
   "grab_length",
   "group_algo_with_time",
+  "handle_hotend_as_extruder",
   "head_wrap_detect_zone",
   "high_current_on_filament_swap",
   "host_type",
   "hotend_cooling_rate",
+  "hotend_cooling_rate_on_rack",
   "hotend_heating_rate",
   "imex_carriage_margin",
   "imex_firmware_managed_zones",
@@ -92,6 +95,7 @@
   "input_shaping_freq_y",
   "input_shaping_type",
   "is_imex",
+  "lane_feeds",
   "layer_change_gcode",
   "long_retractions_when_cut",
   "machine_bed_mass_Y",
@@ -321,6 +325,11 @@
    "inward",
    "outward"
   ],
+  "bridge_pattern": [
+   "contourconcentric",
+   "rectilinear",
+   "spiralinset"
+  ],
   "wall_sequence": [
    "inner wall/outer wall",
    "inner-outer-inner wall",
@@ -505,7 +514,8 @@
    "Extra High Flow",
    "High Flow",
    "Standard",
-   "TPU High Flow"
+   "TPU High Flow",
+   "TPU285"
   ],
   "seam_position": [
    "aligned",

@@ -1,15 +1,15 @@
 {
     "type": "filament",
     "name": "Polymaker Fiberon PPS-GF20 @base",
-    "inherits": "fdm_filament_abs",
+    "inherits": "fdm_filament_pps",
     "from": "system",
-    "filament_id": "OFzerCe3",
+    "filament_id": "OFtZfkrR",
     "instantiation": "false",
     "filament_vendor": [
         "Polymaker"
     ],
     "filament_type": [
-        "ABS"
+        "PPS"
     ],
     "nozzle_temperature": [
         "300"

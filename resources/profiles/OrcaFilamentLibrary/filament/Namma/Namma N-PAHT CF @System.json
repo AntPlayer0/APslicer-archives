@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PAHT CF @System",
+    "inherits": "Namma N-PAHT CF @base",
+    "from": "system",
+    "setting_id": "MXNPT9b3ZM0fGK5v",
+    "instantiation": "true",
+    "compatible_printers": []
+}

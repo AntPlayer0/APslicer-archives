@@ -27,7 +27,7 @@
         "1.27"
     ],
     "default_filament_colour": [
-        "#013C02"
+        "#55593E"
     ],
     "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
     "hot_plate_temp": [

@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma Granule @System",
+    "inherits": "Namma Granule @base",
+    "from": "system",
+    "setting_id": "dKKA57LcYeCCPSqI",
+    "instantiation": "true",
+    "compatible_printers": []
+}

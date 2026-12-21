@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "Namma N-TPU @base",
+    "inherits": "fdm_filament_tpu",
+    "from": "system",
+    "filament_id": "OFMw1kUo",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Namma"
+    ],
+    "filament_type": [
+        "TPU"
+    ],
+    "nozzle_temperature": [
+        "245"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "245"
+    ],
+    "nozzle_temperature_range_low": [
+        "240"
+    ],
+    "nozzle_temperature_range_high": [
+        "250"
+    ],
+    "hot_plate_temp": [
+        "55"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "55"
+    ],
+    "textured_plate_temp": [
+        "55"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "55"
+    ],
+    "eng_plate_temp": [
+        "55"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "55"
+    ],
+    "filament_density": [
+        "1.15"
+    ],
+    "filament_flow_ratio": [
+        "1.08"
+    ],
+    "filament_max_volumetric_speed": [
+        "5"
+    ],
+    "fan_min_speed": [
+        "35"
+    ],
+    "fan_max_speed": [
+        "100"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#8E24AA"
+    ],
+    "description": "APslicer - réglages repris de OrcaSlicer (fabricants)."
+}

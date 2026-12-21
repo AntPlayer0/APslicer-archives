@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PPA CF @System",
+    "inherits": "Namma N-PPA CF @base",
+    "from": "system",
+    "setting_id": "CM79LjkDH05bDC5T",
+    "instantiation": "true",
+    "compatible_printers": []
+}

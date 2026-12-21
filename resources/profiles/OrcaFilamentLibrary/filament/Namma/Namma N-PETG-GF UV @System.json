@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PETG-GF UV @System",
+    "inherits": "Namma N-PETG-GF UV @base",
+    "from": "system",
+    "setting_id": "M70xncMhsmT3kGFh",
+    "instantiation": "true",
+    "compatible_printers": []
+}

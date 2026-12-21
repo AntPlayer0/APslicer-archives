@@ -3,13 +3,13 @@
     "name": "Peopoly Lancer ABS-GF @base",
     "inherits": "fdm_filament_abs",
     "from": "system",
-    "filament_id": "OFj64R5U",
+    "filament_id": "OFFt5UMk",
     "instantiation": "false",
     "filament_vendor": [
         "Peopoly"
     ],
     "filament_type": [
-        "ABS"
+        "ABS-GF"
     ],
     "nozzle_temperature": [
         "270"

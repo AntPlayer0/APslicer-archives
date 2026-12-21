@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "NOVTAU Silk TPU @System",
+    "inherits": "NOVTAU Silk TPU @base",
+    "from": "system",
+    "setting_id": "xa9HbJdFaEL1hMgJ",
+    "instantiation": "true",
+    "compatible_printers": []
+}

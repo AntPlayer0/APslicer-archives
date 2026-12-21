@@ -3,13 +3,13 @@
     "name": "LH Stinger LHS PC CF @base",
     "inherits": "fdm_filament_pc",
     "from": "system",
-    "filament_id": "OFZtxpQ5",
+    "filament_id": "OFOh7fXj",
     "instantiation": "false",
     "filament_vendor": [
         "LH Stinger"
     ],
     "filament_type": [
-        "PC"
+        "PC-CF"
     ],
     "nozzle_temperature": [
         "300"

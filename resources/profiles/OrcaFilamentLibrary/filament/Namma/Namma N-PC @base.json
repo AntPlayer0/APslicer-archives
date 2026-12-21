@@ -1,0 +1,63 @@
+{
+    "type": "filament",
+    "name": "Namma N-PC @base",
+    "inherits": "fdm_filament_pc",
+    "from": "system",
+    "filament_id": "OFoydAUq",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Namma"
+    ],
+    "filament_type": [
+        "PC"
+    ],
+    "nozzle_temperature": [
+        "330"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "330"
+    ],
+    "nozzle_temperature_range_low": [
+        "310"
+    ],
+    "nozzle_temperature_range_high": [
+        "350"
+    ],
+    "hot_plate_temp": [
+        "120"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "120"
+    ],
+    "textured_plate_temp": [
+        "120"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "120"
+    ],
+    "eng_plate_temp": [
+        "120"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "120"
+    ],
+    "filament_density": [
+        "1.04"
+    ],
+    "filament_cost": [
+        "40"
+    ],
+    "filament_flow_ratio": [
+        "0.95"
+    ],
+    "filament_max_volumetric_speed": [
+        "10"
+    ],
+    "close_fan_the_first_x_layers": [
+        "0"
+    ],
+    "default_filament_colour": [
+        "#90A4AE"
+    ],
+    "description": "APslicer - réglages repris de OrcaSlicer (fabricants)."
+}
