@@ -3,13 +3,13 @@
     "name": "Cubicon PA-CF @base",
     "inherits": "fdm_filament_pa",
     "from": "system",
-    "filament_id": "OFiEz2XI",
+    "filament_id": "OFsbmcBO",
     "instantiation": "false",
     "filament_vendor": [
         "Cubicon"
     ],
     "filament_type": [
-        "PA"
+        "PA-CF"
     ],
     "nozzle_temperature": [
         "270"

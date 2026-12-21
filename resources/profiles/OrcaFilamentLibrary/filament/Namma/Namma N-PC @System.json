@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PC @System",
+    "inherits": "Namma N-PC @base",
+    "from": "system",
+    "setting_id": "Qc0nkdQNysWmTOTj",
+    "instantiation": "true",
+    "compatible_printers": []
+}

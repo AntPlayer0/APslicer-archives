@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-BVOH @System",
+    "inherits": "Namma N-BVOH @base",
+    "from": "system",
+    "setting_id": "ZnIFA4sK7Hn8F0pu",
+    "instantiation": "true",
+    "compatible_printers": []
+}

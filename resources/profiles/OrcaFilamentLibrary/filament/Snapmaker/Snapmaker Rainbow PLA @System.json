@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Snapmaker Rainbow PLA @System",
+    "inherits": "Snapmaker Rainbow PLA @base",
+    "from": "system",
+    "setting_id": "7SYNI2KNVjvbHAOn",
+    "instantiation": "true",
+    "compatible_printers": []
+}

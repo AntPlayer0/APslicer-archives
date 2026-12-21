@@ -3,13 +3,13 @@
     "name": "Eryone ABS-GF @base",
     "inherits": "fdm_filament_abs",
     "from": "system",
-    "filament_id": "OFenMm2Y",
+    "filament_id": "OFFF8e43",
     "instantiation": "false",
     "filament_vendor": [
         "Eryone"
     ],
     "filament_type": [
-        "ABS"
+        "ABS-GF"
     ],
     "nozzle_temperature": [
         "265"

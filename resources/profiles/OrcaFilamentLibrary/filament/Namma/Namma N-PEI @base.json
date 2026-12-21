@@ -1,0 +1,60 @@
+{
+    "type": "filament",
+    "name": "Namma N-PEI @base",
+    "inherits": "fdm_filament_common",
+    "from": "system",
+    "filament_id": "OFqCxyEH",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Namma"
+    ],
+    "filament_type": [
+        "PEI-1010"
+    ],
+    "nozzle_temperature": [
+        "360"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "360"
+    ],
+    "nozzle_temperature_range_low": [
+        "340"
+    ],
+    "nozzle_temperature_range_high": [
+        "370"
+    ],
+    "hot_plate_temp": [
+        "160"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "160"
+    ],
+    "textured_plate_temp": [
+        "160"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "160"
+    ],
+    "eng_plate_temp": [
+        "160"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "160"
+    ],
+    "filament_density": [
+        "1.28"
+    ],
+    "filament_flow_ratio": [
+        "0.96"
+    ],
+    "filament_max_volumetric_speed": [
+        "5.4"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#FFB300"
+    ],
+    "description": "APslicer - réglages repris de OrcaSlicer (fabricants)."
+}

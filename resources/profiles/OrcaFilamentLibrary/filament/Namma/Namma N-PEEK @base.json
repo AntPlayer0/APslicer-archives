@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "Namma N-PEEK @base",
+    "inherits": "fdm_filament_common",
+    "from": "system",
+    "filament_id": "OF1Ow10F",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Namma"
+    ],
+    "filament_type": [
+        "PEEK"
+    ],
+    "nozzle_temperature": [
+        "400"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "400"
+    ],
+    "nozzle_temperature_range_low": [
+        "380"
+    ],
+    "nozzle_temperature_range_high": [
+        "420"
+    ],
+    "hot_plate_temp": [
+        "150"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "150"
+    ],
+    "textured_plate_temp": [
+        "150"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "150"
+    ],
+    "eng_plate_temp": [
+        "150"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "150"
+    ],
+    "filament_density": [
+        "1.28"
+    ],
+    "filament_flow_ratio": [
+        "0.99"
+    ],
+    "filament_max_volumetric_speed": [
+        "10"
+    ],
+    "fan_min_speed": [
+        "10"
+    ],
+    "fan_max_speed": [
+        "20"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#A1887F"
+    ],
+    "description": "APslicer - réglages repris de OrcaSlicer (fabricants)."
+}

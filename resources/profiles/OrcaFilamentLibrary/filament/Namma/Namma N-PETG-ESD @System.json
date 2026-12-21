@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PETG-ESD @System",
+    "inherits": "Namma N-PETG-ESD @base",
+    "from": "system",
+    "setting_id": "VjNgyCrJm6dnrs2A",
+    "instantiation": "true",
+    "compatible_printers": []
+}

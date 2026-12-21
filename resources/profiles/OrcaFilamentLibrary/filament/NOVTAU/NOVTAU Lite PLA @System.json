@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "NOVTAU Lite PLA @System",
+    "inherits": "NOVTAU Lite PLA @base",
+    "from": "system",
+    "setting_id": "aOdp71wym95NvnnK",
+    "instantiation": "true",
+    "compatible_printers": []
+}

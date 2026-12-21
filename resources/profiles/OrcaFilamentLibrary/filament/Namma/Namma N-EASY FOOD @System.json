@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-EASY FOOD @System",
+    "inherits": "Namma N-EASY FOOD @base",
+    "from": "system",
+    "setting_id": "VSaxoPSXjPgYMxHB",
+    "instantiation": "true",
+    "compatible_printers": []
+}

@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "NOVTAU High-Speed PLA @System",
+    "inherits": "NOVTAU High-Speed PLA @base",
+    "from": "system",
+    "setting_id": "HEk5YOaFcXDJkNsl",
+    "instantiation": "true",
+    "compatible_printers": []
+}

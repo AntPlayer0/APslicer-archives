@@ -1,6 +1,6 @@
 {
 	"name": "OrcaFilamentLibrary",
-	"version": "02.04.50.32",
+	"version": "02.04.50.36",
 	"force_update": "0",
 	"description": "Orca Filament Library",
 	"filament_list": [
@@ -23,6 +23,14 @@
 		{
 			"name": "Goofoo PEEK @base",
 			"sub_path": "filament/Goofoo/Goofoo PEEK @base.json"
+		},
+		{
+			"name": "Namma N-PEEK @base",
+			"sub_path": "filament/Namma/Namma N-PEEK @base.json"
+		},
+		{
+			"name": "Namma N-PEI @base",
+			"sub_path": "filament/Namma/Namma N-PEI @base.json"
 		},
 		{
 			"name": "Prusament PVB @base",
@@ -135,6 +143,14 @@
 		{
 			"name": "Goofoo PEEK @System",
 			"sub_path": "filament/Goofoo/Goofoo PEEK @System.json"
+		},
+		{
+			"name": "Namma N-PEEK @System",
+			"sub_path": "filament/Namma/Namma N-PEEK @System.json"
+		},
+		{
+			"name": "Namma N-PEI @System",
+			"sub_path": "filament/Namma/Namma N-PEI @System.json"
 		},
 		{
 			"name": "Prusament PVB @System",
@@ -525,8 +541,28 @@
 			"sub_path": "filament/NOVTAU/NOVTAU ABS @base.json"
 		},
 		{
+			"name": "NOVTAU ABS-CF @base",
+			"sub_path": "filament/NOVTAU/NOVTAU ABS-CF @base.json"
+		},
+		{
 			"name": "NOVTAU ABS-GF @base",
 			"sub_path": "filament/NOVTAU/NOVTAU ABS-GF @base.json"
+		},
+		{
+			"name": "NOVTAU ESD ABS @base",
+			"sub_path": "filament/NOVTAU/NOVTAU ESD ABS @base.json"
+		},
+		{
+			"name": "NOVTAU FR ABS @base",
+			"sub_path": "filament/NOVTAU/NOVTAU FR ABS @base.json"
+		},
+		{
+			"name": "Namma N-ABS @base",
+			"sub_path": "filament/Namma/Namma N-ABS @base.json"
+		},
+		{
+			"name": "Namma N-ABS-INDUS @base",
+			"sub_path": "filament/Namma/Namma N-ABS-INDUS @base.json"
 		},
 		{
 			"name": "Numakers ABS @base",
@@ -555,10 +591,6 @@
 		{
 			"name": "Polymaker AzteQ Industrial - PC - PolyMax (Polymaker) @base",
 			"sub_path": "filament/Polymaker/Polymaker AzteQ Industrial - PC - PolyMax (Polymaker) @base.json"
-		},
-		{
-			"name": "Polymaker Fiberon PPS-GF20 @base",
-			"sub_path": "filament/Polymaker/Polymaker Fiberon PPS-GF20 @base.json"
 		},
 		{
 			"name": "Polymaker PolyLite ABS @base",
@@ -1013,6 +1045,14 @@
 			"sub_path": "filament/NOVTAU/NOVTAU ASA-CF @base.json"
 		},
 		{
+			"name": "NOVTAU ASA-GF @base",
+			"sub_path": "filament/NOVTAU/NOVTAU ASA-GF @base.json"
+		},
+		{
+			"name": "Namma N-ASA @base",
+			"sub_path": "filament/Namma/Namma N-ASA @base.json"
+		},
+		{
 			"name": "Numakers ASA @base",
 			"sub_path": "filament/Numakers/Numakers ASA @base.json"
 		},
@@ -1173,6 +1213,10 @@
 			"sub_path": "filament/Generic BVOH @System.json"
 		},
 		{
+			"name": "Namma N-BVOH @base",
+			"sub_path": "filament/Namma/Namma N-BVOH @base.json"
+		},
+		{
 			"name": "Verbatim BVOH @base",
 			"sub_path": "filament/Verbatim/Verbatim BVOH @base.json"
 		},
@@ -1223,6 +1267,10 @@
 		{
 			"name": "Made for Prusa Prusa HIPS @base",
 			"sub_path": "filament/Made for Prusa/Made for Prusa Prusa HIPS @base.json"
+		},
+		{
+			"name": "NOVTAU HIPS @base",
+			"sub_path": "filament/NOVTAU/NOVTAU HIPS @base.json"
 		},
 		{
 			"name": "Pragostroj hips @base",
@@ -1609,8 +1657,16 @@
 			"sub_path": "filament/InfiMech/InfiMech PA-CF @base.json"
 		},
 		{
+			"name": "NOVTAU PA6 @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PA6 @base.json"
+		},
+		{
 			"name": "NOVTAU PA6-CF @base",
 			"sub_path": "filament/NOVTAU/NOVTAU PA6-CF @base.json"
+		},
+		{
+			"name": "Namma N-PAHT CF @base",
+			"sub_path": "filament/Namma/Namma N-PAHT CF @base.json"
 		},
 		{
 			"name": "Polymaker CoPA @base",
@@ -2021,6 +2077,14 @@
 			"sub_path": "filament/NOVTAU/NOVTAU PC @base.json"
 		},
 		{
+			"name": "NOVTAU PC+ABS @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PC+ABS @base.json"
+		},
+		{
+			"name": "Namma N-PC @base",
+			"sub_path": "filament/Namma/Namma N-PC @base.json"
+		},
+		{
 			"name": "Polymaker PC @base",
 			"sub_path": "filament/Polymaker/Polymaker PC @base.json"
 		},
@@ -2181,8 +2245,16 @@
 			"sub_path": "filament/Generic PE-CF @base.json"
 		},
 		{
+			"name": "NOVTAU PEBA @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PEBA @base.json"
+		},
+		{
 			"name": "Prusament 1010 (NFC) PEI @base",
 			"sub_path": "filament/Prusament/Prusament 1010 (NFC) PEI @base.json"
+		},
+		{
+			"name": "Snapmaker PEBA-90A @base",
+			"sub_path": "filament/Snapmaker/Snapmaker PEBA-90A @base.json"
 		},
 		{
 			"name": "3D-Fuel PET CF @base",
@@ -2889,8 +2961,24 @@
 			"sub_path": "filament/NOVTAU/NOVTAU Basic PETG @base.json"
 		},
 		{
+			"name": "NOVTAU Chameleon PETG @base",
+			"sub_path": "filament/NOVTAU/NOVTAU Chameleon PETG @base.json"
+		},
+		{
+			"name": "NOVTAU Glow PETG @base",
+			"sub_path": "filament/NOVTAU/NOVTAU Glow PETG @base.json"
+		},
+		{
+			"name": "NOVTAU HT PETG @base",
+			"sub_path": "filament/NOVTAU/NOVTAU HT PETG @base.json"
+		},
+		{
 			"name": "NOVTAU Marble PETG @base",
 			"sub_path": "filament/NOVTAU/NOVTAU Marble PETG @base.json"
+		},
+		{
+			"name": "NOVTAU Matte PETG @base",
+			"sub_path": "filament/NOVTAU/NOVTAU Matte PETG @base.json"
 		},
 		{
 			"name": "NOVTAU Metallic PETG @base",
@@ -2905,6 +2993,26 @@
 			"sub_path": "filament/NOVTAU/NOVTAU PET-CF @base.json"
 		},
 		{
+			"name": "NOVTAU PETG Basic @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PETG Basic @base.json"
+		},
+		{
+			"name": "NOVTAU PETG Marble @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PETG Marble @base.json"
+		},
+		{
+			"name": "NOVTAU PETG Metallic @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PETG Metallic @base.json"
+		},
+		{
+			"name": "NOVTAU PETG Sparkle @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PETG Sparkle @base.json"
+		},
+		{
+			"name": "NOVTAU PETG Translucent @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PETG Translucent @base.json"
+		},
+		{
 			"name": "NOVTAU PETG-CF @base",
 			"sub_path": "filament/NOVTAU/NOVTAU PETG-CF @base.json"
 		},
@@ -2915,6 +3023,30 @@
 		{
 			"name": "NOVTAU Translucent PETG @base",
 			"sub_path": "filament/NOVTAU/NOVTAU Translucent PETG @base.json"
+		},
+		{
+			"name": "Namma Granule @base",
+			"sub_path": "filament/Namma/Namma Granule @base.json"
+		},
+		{
+			"name": "Namma N-PETG @base",
+			"sub_path": "filament/Namma/Namma N-PETG @base.json"
+		},
+		{
+			"name": "Namma N-PETG-CF @base",
+			"sub_path": "filament/Namma/Namma N-PETG-CF @base.json"
+		},
+		{
+			"name": "Namma N-PETG-ESD @base",
+			"sub_path": "filament/Namma/Namma N-PETG-ESD @base.json"
+		},
+		{
+			"name": "Namma N-PETG-GF @base",
+			"sub_path": "filament/Namma/Namma N-PETG-GF @base.json"
+		},
+		{
+			"name": "Namma N-PETG-GF UV @base",
+			"sub_path": "filament/Namma/Namma N-PETG-GF UV @base.json"
 		},
 		{
 			"name": "Nobufil Matte PETG @base",
@@ -4853,8 +4985,20 @@
 			"sub_path": "filament/NOVTAU/NOVTAU Basic PLA @base.json"
 		},
 		{
+			"name": "NOVTAU Chameleon PLA @base",
+			"sub_path": "filament/NOVTAU/NOVTAU Chameleon PLA @base.json"
+		},
+		{
 			"name": "NOVTAU Glow PLA @base",
 			"sub_path": "filament/NOVTAU/NOVTAU Glow PLA @base.json"
+		},
+		{
+			"name": "NOVTAU High-Speed PLA @base",
+			"sub_path": "filament/NOVTAU/NOVTAU High-Speed PLA @base.json"
+		},
+		{
+			"name": "NOVTAU Lite PLA @base",
+			"sub_path": "filament/NOVTAU/NOVTAU Lite PLA @base.json"
 		},
 		{
 			"name": "NOVTAU Marble PLA @base",
@@ -4873,6 +5017,50 @@
 			"sub_path": "filament/NOVTAU/NOVTAU Metallic PLA @base.json"
 		},
 		{
+			"name": "NOVTAU PLA Basic @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Basic @base.json"
+		},
+		{
+			"name": "NOVTAU PLA Glow @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Glow @base.json"
+		},
+		{
+			"name": "NOVTAU PLA Marble @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Marble @base.json"
+		},
+		{
+			"name": "NOVTAU PLA Matte @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Matte @base.json"
+		},
+		{
+			"name": "NOVTAU PLA Pearl @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Pearl @base.json"
+		},
+		{
+			"name": "NOVTAU PLA Photochromic @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Photochromic @base.json"
+		},
+		{
+			"name": "NOVTAU PLA Silk+ @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Silk+ @base.json"
+		},
+		{
+			"name": "NOVTAU PLA Thermochromic @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Thermochromic @base.json"
+		},
+		{
+			"name": "NOVTAU PLA Tough+ @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Tough+ @base.json"
+		},
+		{
+			"name": "NOVTAU PLA Translucent @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Translucent @base.json"
+		},
+		{
+			"name": "NOVTAU PLA Wood @base",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Wood @base.json"
+		},
+		{
 			"name": "NOVTAU PLA-CF @base",
 			"sub_path": "filament/NOVTAU/NOVTAU PLA-CF @base.json"
 		},
@@ -4883,6 +5071,10 @@
 		{
 			"name": "NOVTAU Photochromic PLA @base",
 			"sub_path": "filament/NOVTAU/NOVTAU Photochromic PLA @base.json"
+		},
+		{
+			"name": "NOVTAU Sign Letter Blackout PLA @base",
+			"sub_path": "filament/NOVTAU/NOVTAU Sign Letter Blackout PLA @base.json"
 		},
 		{
 			"name": "NOVTAU Silk Multi-Color PLA @base",
@@ -4911,6 +5103,22 @@
 		{
 			"name": "NOVTAU Wood PLA @base",
 			"sub_path": "filament/NOVTAU/NOVTAU Wood PLA @base.json"
+		},
+		{
+			"name": "Namma N-EASY FOOD @base",
+			"sub_path": "filament/Namma/Namma N-EASY FOOD @base.json"
+		},
+		{
+			"name": "Namma N-EASY V0 @base",
+			"sub_path": "filament/Namma/Namma N-EASY V0 @base.json"
+		},
+		{
+			"name": "Namma N-PLA @base",
+			"sub_path": "filament/Namma/Namma N-PLA @base.json"
+		},
+		{
+			"name": "Namma N-PLX @base",
+			"sub_path": "filament/Namma/Namma N-PLX @base.json"
 		},
 		{
 			"name": "Nobufil Matte PLAX @base",
@@ -5673,6 +5881,10 @@
 			"sub_path": "filament/Snapmaker/Snapmaker PolyTerra PLA @base.json"
 		},
 		{
+			"name": "Snapmaker Rainbow PLA @base",
+			"sub_path": "filament/Snapmaker/Snapmaker Rainbow PLA @base.json"
+		},
+		{
 			"name": "Snapmaker Silk Dual-Color PLA @base",
 			"sub_path": "filament/Snapmaker/Snapmaker Silk Dual-Color PLA @base.json"
 		},
@@ -5683,6 +5895,10 @@
 		{
 			"name": "Snapmaker SnapSpeed PLA @base",
 			"sub_path": "filament/Snapmaker/Snapmaker SnapSpeed PLA @base.json"
+		},
+		{
+			"name": "Snapmaker Support PLA @base",
+			"sub_path": "filament/Snapmaker/Snapmaker Support PLA @base.json"
 		},
 		{
 			"name": "Snapmaker Wood (RFID) PLA @base",
@@ -6225,6 +6441,10 @@
 			"sub_path": "filament/Generic PPA-GF @System.json"
 		},
 		{
+			"name": "Namma N-PPA CF @base",
+			"sub_path": "filament/Namma/Namma N-PPA CF @base.json"
+		},
+		{
 			"name": "Bambu PPS-CF @base",
 			"sub_path": "filament/Bambu/Bambu PPS-CF @base.json"
 		},
@@ -6241,6 +6461,10 @@
 			"sub_path": "filament/FusRock/FusRock Flashforge PPS-CF @base.json"
 		},
 		{
+			"name": "Namma N-PPS CF @base",
+			"sub_path": "filament/Namma/Namma N-PPS CF @base.json"
+		},
+		{
 			"name": "Polymaker Fiberon PPS-CF @base",
 			"sub_path": "filament/Polymaker/Polymaker Fiberon PPS-CF @base.json"
 		},
@@ -6251,6 +6475,10 @@
 		{
 			"name": "Polymaker Fiberon PPS-GF @base",
 			"sub_path": "filament/Polymaker/Polymaker Fiberon PPS-GF @base.json"
+		},
+		{
+			"name": "Polymaker Fiberon PPS-GF20 @base",
+			"sub_path": "filament/Polymaker/Polymaker Fiberon PPS-GF20 @base.json"
 		},
 		{
 			"name": "QIDI PPS-CF @base",
@@ -6299,6 +6527,22 @@
 		{
 			"name": "Leapfrog PVA @base",
 			"sub_path": "filament/Leapfrog/Leapfrog PVA @base.json"
+		},
+		{
+			"name": "Namma N-PVA @base",
+			"sub_path": "filament/Namma/Namma N-PVA @base.json"
+		},
+		{
+			"name": "Namma N-Soluble 111 @base",
+			"sub_path": "filament/Namma/Namma N-Soluble 111 @base.json"
+		},
+		{
+			"name": "Namma N-Soluble 150 @base",
+			"sub_path": "filament/Namma/Namma N-Soluble 150 @base.json"
+		},
+		{
+			"name": "Namma N-Soluble 90 @base",
+			"sub_path": "filament/Namma/Namma N-Soluble 90 @base.json"
 		},
 		{
 			"name": "Polymaker PolyDissolve S1 @base",
@@ -6765,12 +7009,60 @@
 			"sub_path": "filament/MatterHackers/MatterHackers MH Build Series TPU @base.json"
 		},
 		{
+			"name": "NOVTAU Antibacterial TPU @base",
+			"sub_path": "filament/NOVTAU/NOVTAU Antibacterial TPU @base.json"
+		},
+		{
 			"name": "NOVTAU Flexible TPU @base",
 			"sub_path": "filament/NOVTAU/NOVTAU Flexible TPU @base.json"
 		},
 		{
+			"name": "NOVTAU Glow TPU @base",
+			"sub_path": "filament/NOVTAU/NOVTAU Glow TPU @base.json"
+		},
+		{
 			"name": "NOVTAU High-Flow TPU-95A @base",
 			"sub_path": "filament/NOVTAU/NOVTAU High-Flow TPU-95A @base.json"
+		},
+		{
+			"name": "NOVTAU Multi-Color TPU @base",
+			"sub_path": "filament/NOVTAU/NOVTAU Multi-Color TPU @base.json"
+		},
+		{
+			"name": "NOVTAU Silk TPU @base",
+			"sub_path": "filament/NOVTAU/NOVTAU Silk TPU @base.json"
+		},
+		{
+			"name": "NOVTAU TPU-72D @base",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-72D @base.json"
+		},
+		{
+			"name": "NOVTAU TPU-75A @base",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-75A @base.json"
+		},
+		{
+			"name": "NOVTAU TPU-75D @base",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-75D @base.json"
+		},
+		{
+			"name": "NOVTAU TPU-80A @base",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-80A @base.json"
+		},
+		{
+			"name": "NOVTAU TPU-85A @base",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-85A @base.json"
+		},
+		{
+			"name": "NOVTAU TPU-90A @base",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-90A @base.json"
+		},
+		{
+			"name": "NOVTAU TPU-98A @base",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-98A @base.json"
+		},
+		{
+			"name": "Namma N-TPU @base",
+			"sub_path": "filament/Namma/Namma N-TPU @base.json"
 		},
 		{
 			"name": "NinjaTek Cheetah TPU @base",
@@ -6951,6 +7243,14 @@
 		{
 			"name": "WonderMaker TPU 95A @base",
 			"sub_path": "filament/WonderMaker/WonderMaker TPU 95A @base.json"
+		},
+		{
+			"name": "Würth TPU 65D @base",
+			"sub_path": "filament/Würth/Würth TPU 65D @base.json"
+		},
+		{
+			"name": "Würth TPU 85A @base",
+			"sub_path": "filament/Würth/Würth TPU 85A @base.json"
 		},
 		{
 			"name": "Würth TPU 95A @base",
@@ -7445,8 +7745,28 @@
 			"sub_path": "filament/NOVTAU/NOVTAU ABS @System.json"
 		},
 		{
+			"name": "NOVTAU ABS-CF @System",
+			"sub_path": "filament/NOVTAU/NOVTAU ABS-CF @System.json"
+		},
+		{
 			"name": "NOVTAU ABS-GF @System",
 			"sub_path": "filament/NOVTAU/NOVTAU ABS-GF @System.json"
+		},
+		{
+			"name": "NOVTAU ESD ABS @System",
+			"sub_path": "filament/NOVTAU/NOVTAU ESD ABS @System.json"
+		},
+		{
+			"name": "NOVTAU FR ABS @System",
+			"sub_path": "filament/NOVTAU/NOVTAU FR ABS @System.json"
+		},
+		{
+			"name": "Namma N-ABS @System",
+			"sub_path": "filament/Namma/Namma N-ABS @System.json"
+		},
+		{
+			"name": "Namma N-ABS-INDUS @System",
+			"sub_path": "filament/Namma/Namma N-ABS-INDUS @System.json"
 		},
 		{
 			"name": "Numakers ABS @System",
@@ -7475,10 +7795,6 @@
 		{
 			"name": "Polymaker AzteQ Industrial - PC - PolyMax (Polymaker) @System",
 			"sub_path": "filament/Polymaker/Polymaker AzteQ Industrial - PC - PolyMax (Polymaker) @System.json"
-		},
-		{
-			"name": "Polymaker Fiberon PPS-GF20 @System",
-			"sub_path": "filament/Polymaker/Polymaker Fiberon PPS-GF20 @System.json"
 		},
 		{
 			"name": "Polymaker PolyLite ABS @System",
@@ -7957,6 +8273,14 @@
 			"sub_path": "filament/NOVTAU/NOVTAU ASA-CF @System.json"
 		},
 		{
+			"name": "NOVTAU ASA-GF @System",
+			"sub_path": "filament/NOVTAU/NOVTAU ASA-GF @System.json"
+		},
+		{
+			"name": "Namma N-ASA @System",
+			"sub_path": "filament/Namma/Namma N-ASA @System.json"
+		},
+		{
 			"name": "Numakers ASA @System",
 			"sub_path": "filament/Numakers/Numakers ASA @System.json"
 		},
@@ -8129,6 +8453,10 @@
 			"sub_path": "filament/Fiberlogy/Fiberlogy BVOH @System.json"
 		},
 		{
+			"name": "Namma N-BVOH @System",
+			"sub_path": "filament/Namma/Namma N-BVOH @System.json"
+		},
+		{
 			"name": "Verbatim BVOH @System",
 			"sub_path": "filament/Verbatim/Verbatim BVOH @System.json"
 		},
@@ -8171,6 +8499,10 @@
 		{
 			"name": "Made for Prusa Prusa HIPS @System",
 			"sub_path": "filament/Made for Prusa/Made for Prusa Prusa HIPS @System.json"
+		},
+		{
+			"name": "NOVTAU HIPS @System",
+			"sub_path": "filament/NOVTAU/NOVTAU HIPS @System.json"
 		},
 		{
 			"name": "Pragostroj hips @System",
@@ -8605,8 +8937,16 @@
 			"sub_path": "filament/InfiMech/InfiMech PA-CF @System.json"
 		},
 		{
+			"name": "NOVTAU PA6 @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PA6 @System.json"
+		},
+		{
 			"name": "NOVTAU PA6-CF @System",
 			"sub_path": "filament/NOVTAU/NOVTAU PA6-CF @System.json"
+		},
+		{
+			"name": "Namma N-PAHT CF @System",
+			"sub_path": "filament/Namma/Namma N-PAHT CF @System.json"
 		},
 		{
 			"name": "Polymaker CoPA @System",
@@ -9017,6 +9357,14 @@
 			"sub_path": "filament/NOVTAU/NOVTAU PC @System.json"
 		},
 		{
+			"name": "NOVTAU PC+ABS @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PC+ABS @System.json"
+		},
+		{
+			"name": "Namma N-PC @System",
+			"sub_path": "filament/Namma/Namma N-PC @System.json"
+		},
+		{
 			"name": "Polymaker PC @System",
 			"sub_path": "filament/Polymaker/Polymaker PC @System.json"
 		},
@@ -9197,8 +9545,16 @@
 			"sub_path": "filament/Generic PE-CF @System.json"
 		},
 		{
+			"name": "NOVTAU PEBA @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PEBA @System.json"
+		},
+		{
 			"name": "Prusament 1010 (NFC) PEI @System",
 			"sub_path": "filament/Prusament/Prusament 1010 (NFC) PEI @System.json"
+		},
+		{
+			"name": "Snapmaker PEBA-90A @System",
+			"sub_path": "filament/Snapmaker/Snapmaker PEBA-90A @System.json"
 		},
 		{
 			"name": "3D-Fuel PET CF @System",
@@ -10233,8 +10589,24 @@
 			"sub_path": "filament/NOVTAU/NOVTAU Basic PETG @System.json"
 		},
 		{
+			"name": "NOVTAU Chameleon PETG @System",
+			"sub_path": "filament/NOVTAU/NOVTAU Chameleon PETG @System.json"
+		},
+		{
+			"name": "NOVTAU Glow PETG @System",
+			"sub_path": "filament/NOVTAU/NOVTAU Glow PETG @System.json"
+		},
+		{
+			"name": "NOVTAU HT PETG @System",
+			"sub_path": "filament/NOVTAU/NOVTAU HT PETG @System.json"
+		},
+		{
 			"name": "NOVTAU Marble PETG @System",
 			"sub_path": "filament/NOVTAU/NOVTAU Marble PETG @System.json"
+		},
+		{
+			"name": "NOVTAU Matte PETG @System",
+			"sub_path": "filament/NOVTAU/NOVTAU Matte PETG @System.json"
 		},
 		{
 			"name": "NOVTAU Metallic PETG @System",
@@ -10249,6 +10621,26 @@
 			"sub_path": "filament/NOVTAU/NOVTAU PET-CF @System.json"
 		},
 		{
+			"name": "NOVTAU PETG Basic @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PETG Basic @System.json"
+		},
+		{
+			"name": "NOVTAU PETG Marble @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PETG Marble @System.json"
+		},
+		{
+			"name": "NOVTAU PETG Metallic @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PETG Metallic @System.json"
+		},
+		{
+			"name": "NOVTAU PETG Sparkle @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PETG Sparkle @System.json"
+		},
+		{
+			"name": "NOVTAU PETG Translucent @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PETG Translucent @System.json"
+		},
+		{
 			"name": "NOVTAU PETG-CF @System",
 			"sub_path": "filament/NOVTAU/NOVTAU PETG-CF @System.json"
 		},
@@ -10259,6 +10651,30 @@
 		{
 			"name": "NOVTAU Translucent PETG @System",
 			"sub_path": "filament/NOVTAU/NOVTAU Translucent PETG @System.json"
+		},
+		{
+			"name": "Namma Granule @System",
+			"sub_path": "filament/Namma/Namma Granule @System.json"
+		},
+		{
+			"name": "Namma N-PETG @System",
+			"sub_path": "filament/Namma/Namma N-PETG @System.json"
+		},
+		{
+			"name": "Namma N-PETG-CF @System",
+			"sub_path": "filament/Namma/Namma N-PETG-CF @System.json"
+		},
+		{
+			"name": "Namma N-PETG-ESD @System",
+			"sub_path": "filament/Namma/Namma N-PETG-ESD @System.json"
+		},
+		{
+			"name": "Namma N-PETG-GF @System",
+			"sub_path": "filament/Namma/Namma N-PETG-GF @System.json"
+		},
+		{
+			"name": "Namma N-PETG-GF UV @System",
+			"sub_path": "filament/Namma/Namma N-PETG-GF UV @System.json"
 		},
 		{
 			"name": "Nobufil Matte PETG @System",
@@ -12989,8 +13405,20 @@
 			"sub_path": "filament/NOVTAU/NOVTAU Basic PLA @System.json"
 		},
 		{
+			"name": "NOVTAU Chameleon PLA @System",
+			"sub_path": "filament/NOVTAU/NOVTAU Chameleon PLA @System.json"
+		},
+		{
 			"name": "NOVTAU Glow PLA @System",
 			"sub_path": "filament/NOVTAU/NOVTAU Glow PLA @System.json"
+		},
+		{
+			"name": "NOVTAU High-Speed PLA @System",
+			"sub_path": "filament/NOVTAU/NOVTAU High-Speed PLA @System.json"
+		},
+		{
+			"name": "NOVTAU Lite PLA @System",
+			"sub_path": "filament/NOVTAU/NOVTAU Lite PLA @System.json"
 		},
 		{
 			"name": "NOVTAU Marble PLA @System",
@@ -13009,6 +13437,50 @@
 			"sub_path": "filament/NOVTAU/NOVTAU Metallic PLA @System.json"
 		},
 		{
+			"name": "NOVTAU PLA Basic @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Basic @System.json"
+		},
+		{
+			"name": "NOVTAU PLA Glow @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Glow @System.json"
+		},
+		{
+			"name": "NOVTAU PLA Marble @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Marble @System.json"
+		},
+		{
+			"name": "NOVTAU PLA Matte @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Matte @System.json"
+		},
+		{
+			"name": "NOVTAU PLA Pearl @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Pearl @System.json"
+		},
+		{
+			"name": "NOVTAU PLA Photochromic @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Photochromic @System.json"
+		},
+		{
+			"name": "NOVTAU PLA Silk+ @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Silk+ @System.json"
+		},
+		{
+			"name": "NOVTAU PLA Thermochromic @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Thermochromic @System.json"
+		},
+		{
+			"name": "NOVTAU PLA Tough+ @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Tough+ @System.json"
+		},
+		{
+			"name": "NOVTAU PLA Translucent @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Translucent @System.json"
+		},
+		{
+			"name": "NOVTAU PLA Wood @System",
+			"sub_path": "filament/NOVTAU/NOVTAU PLA Wood @System.json"
+		},
+		{
 			"name": "NOVTAU PLA-CF @System",
 			"sub_path": "filament/NOVTAU/NOVTAU PLA-CF @System.json"
 		},
@@ -13019,6 +13491,10 @@
 		{
 			"name": "NOVTAU Photochromic PLA @System",
 			"sub_path": "filament/NOVTAU/NOVTAU Photochromic PLA @System.json"
+		},
+		{
+			"name": "NOVTAU Sign Letter Blackout PLA @System",
+			"sub_path": "filament/NOVTAU/NOVTAU Sign Letter Blackout PLA @System.json"
 		},
 		{
 			"name": "NOVTAU Silk Multi-Color PLA @System",
@@ -13047,6 +13523,22 @@
 		{
 			"name": "NOVTAU Wood PLA @System",
 			"sub_path": "filament/NOVTAU/NOVTAU Wood PLA @System.json"
+		},
+		{
+			"name": "Namma N-EASY FOOD @System",
+			"sub_path": "filament/Namma/Namma N-EASY FOOD @System.json"
+		},
+		{
+			"name": "Namma N-EASY V0 @System",
+			"sub_path": "filament/Namma/Namma N-EASY V0 @System.json"
+		},
+		{
+			"name": "Namma N-PLA @System",
+			"sub_path": "filament/Namma/Namma N-PLA @System.json"
+		},
+		{
+			"name": "Namma N-PLX @System",
+			"sub_path": "filament/Namma/Namma N-PLX @System.json"
 		},
 		{
 			"name": "Nobufil Matte PLAX @System",
@@ -14385,6 +14877,10 @@
 			"sub_path": "filament/Snapmaker/Snapmaker PolyTerra PLA @System.json"
 		},
 		{
+			"name": "Snapmaker Rainbow PLA @System",
+			"sub_path": "filament/Snapmaker/Snapmaker Rainbow PLA @System.json"
+		},
+		{
 			"name": "Snapmaker Silk Dual-Color PLA @System",
 			"sub_path": "filament/Snapmaker/Snapmaker Silk Dual-Color PLA @System.json"
 		},
@@ -14395,6 +14891,10 @@
 		{
 			"name": "Snapmaker SnapSpeed PLA @System",
 			"sub_path": "filament/Snapmaker/Snapmaker SnapSpeed PLA @System.json"
+		},
+		{
+			"name": "Snapmaker Support PLA @System",
+			"sub_path": "filament/Snapmaker/Snapmaker Support PLA @System.json"
 		},
 		{
 			"name": "Snapmaker Wood (RFID) PLA @System",
@@ -14969,6 +15469,10 @@
 			"sub_path": "filament/FusRock/FusRock Flashforge PPA-GF @System.json"
 		},
 		{
+			"name": "Namma N-PPA CF @System",
+			"sub_path": "filament/Namma/Namma N-PPA CF @System.json"
+		},
+		{
 			"name": "Flashforge PPS @System",
 			"sub_path": "filament/Flashforge/Flashforge PPS @System.json"
 		},
@@ -14981,6 +15485,10 @@
 			"sub_path": "filament/FusRock/FusRock Flashforge PPS-CF @System.json"
 		},
 		{
+			"name": "Namma N-PPS CF @System",
+			"sub_path": "filament/Namma/Namma N-PPS CF @System.json"
+		},
+		{
 			"name": "Polymaker Fiberon PPS-CF @System",
 			"sub_path": "filament/Polymaker/Polymaker Fiberon PPS-CF @System.json"
 		},
@@ -14991,6 +15499,10 @@
 		{
 			"name": "Polymaker Fiberon PPS-GF @System",
 			"sub_path": "filament/Polymaker/Polymaker Fiberon PPS-GF @System.json"
+		},
+		{
+			"name": "Polymaker Fiberon PPS-GF20 @System",
+			"sub_path": "filament/Polymaker/Polymaker Fiberon PPS-GF20 @System.json"
 		},
 		{
 			"name": "QIDI PPS-CF @System",
@@ -15039,6 +15551,22 @@
 		{
 			"name": "Leapfrog PVA @System",
 			"sub_path": "filament/Leapfrog/Leapfrog PVA @System.json"
+		},
+		{
+			"name": "Namma N-PVA @System",
+			"sub_path": "filament/Namma/Namma N-PVA @System.json"
+		},
+		{
+			"name": "Namma N-Soluble 111 @System",
+			"sub_path": "filament/Namma/Namma N-Soluble 111 @System.json"
+		},
+		{
+			"name": "Namma N-Soluble 150 @System",
+			"sub_path": "filament/Namma/Namma N-Soluble 150 @System.json"
+		},
+		{
+			"name": "Namma N-Soluble 90 @System",
+			"sub_path": "filament/Namma/Namma N-Soluble 90 @System.json"
 		},
 		{
 			"name": "Polymaker PolyDissolve S1 @System",
@@ -15685,12 +16213,60 @@
 			"sub_path": "filament/MatterHackers/MatterHackers MH Build Series TPU @System.json"
 		},
 		{
+			"name": "NOVTAU Antibacterial TPU @System",
+			"sub_path": "filament/NOVTAU/NOVTAU Antibacterial TPU @System.json"
+		},
+		{
 			"name": "NOVTAU Flexible TPU @System",
 			"sub_path": "filament/NOVTAU/NOVTAU Flexible TPU @System.json"
 		},
 		{
+			"name": "NOVTAU Glow TPU @System",
+			"sub_path": "filament/NOVTAU/NOVTAU Glow TPU @System.json"
+		},
+		{
 			"name": "NOVTAU High-Flow TPU-95A @System",
 			"sub_path": "filament/NOVTAU/NOVTAU High-Flow TPU-95A @System.json"
+		},
+		{
+			"name": "NOVTAU Multi-Color TPU @System",
+			"sub_path": "filament/NOVTAU/NOVTAU Multi-Color TPU @System.json"
+		},
+		{
+			"name": "NOVTAU Silk TPU @System",
+			"sub_path": "filament/NOVTAU/NOVTAU Silk TPU @System.json"
+		},
+		{
+			"name": "NOVTAU TPU-72D @System",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-72D @System.json"
+		},
+		{
+			"name": "NOVTAU TPU-75A @System",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-75A @System.json"
+		},
+		{
+			"name": "NOVTAU TPU-75D @System",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-75D @System.json"
+		},
+		{
+			"name": "NOVTAU TPU-80A @System",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-80A @System.json"
+		},
+		{
+			"name": "NOVTAU TPU-85A @System",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-85A @System.json"
+		},
+		{
+			"name": "NOVTAU TPU-90A @System",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-90A @System.json"
+		},
+		{
+			"name": "NOVTAU TPU-98A @System",
+			"sub_path": "filament/NOVTAU/NOVTAU TPU-98A @System.json"
+		},
+		{
+			"name": "Namma N-TPU @System",
+			"sub_path": "filament/Namma/Namma N-TPU @System.json"
 		},
 		{
 			"name": "NinjaTek Cheetah TPU @System",
@@ -15923,6 +16499,14 @@
 		{
 			"name": "WonderMaker TPU 95A @System",
 			"sub_path": "filament/WonderMaker/WonderMaker TPU 95A @System.json"
+		},
+		{
+			"name": "Würth TPU 65D @System",
+			"sub_path": "filament/Würth/Würth TPU 65D @System.json"
+		},
+		{
+			"name": "Würth TPU 85A @System",
+			"sub_path": "filament/Würth/Würth TPU 85A @System.json"
 		},
 		{
 			"name": "Würth TPU 95A @System",

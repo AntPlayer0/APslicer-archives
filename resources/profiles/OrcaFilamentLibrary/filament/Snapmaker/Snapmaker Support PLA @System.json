@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Snapmaker Support PLA @System",
+    "inherits": "Snapmaker Support PLA @base",
+    "from": "system",
+    "setting_id": "JdTlMUM44XndhWGi",
+    "instantiation": "true",
+    "compatible_printers": []
+}

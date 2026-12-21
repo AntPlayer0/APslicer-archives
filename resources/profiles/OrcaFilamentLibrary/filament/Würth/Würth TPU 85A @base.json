@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "Würth TPU 85A @base",
+    "inherits": "fdm_filament_tpu",
+    "from": "system",
+    "filament_id": "OFNPQr2D",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Würth"
+    ],
+    "filament_type": [
+        "FLEX"
+    ],
+    "nozzle_temperature": [
+        "235"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "235"
+    ],
+    "nozzle_temperature_range_low": [
+        "220"
+    ],
+    "nozzle_temperature_range_high": [
+        "250"
+    ],
+    "hot_plate_temp": [
+        "50"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "50"
+    ],
+    "textured_plate_temp": [
+        "50"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "50"
+    ],
+    "eng_plate_temp": [
+        "50"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "50"
+    ],
+    "filament_density": [
+        "1.14"
+    ],
+    "filament_flow_ratio": [
+        "1.1"
+    ],
+    "filament_max_volumetric_speed": [
+        "2.5"
+    ],
+    "fan_min_speed": [
+        "30"
+    ],
+    "fan_max_speed": [
+        "70"
+    ],
+    "close_fan_the_first_x_layers": [
+        "5"
+    ],
+    "default_filament_colour": [
+        "#008000"
+    ],
+    "description": "APslicer - réglages repris de PrusaSlicer."
+}

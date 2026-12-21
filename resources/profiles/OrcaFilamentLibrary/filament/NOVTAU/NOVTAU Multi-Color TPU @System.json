@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "NOVTAU Multi-Color TPU @System",
+    "inherits": "NOVTAU Multi-Color TPU @base",
+    "from": "system",
+    "setting_id": "pgpGiBi18nx6Fi8w",
+    "instantiation": "true",
+    "compatible_printers": []
+}

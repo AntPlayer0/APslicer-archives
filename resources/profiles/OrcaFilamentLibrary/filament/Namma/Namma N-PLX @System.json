@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PLX @System",
+    "inherits": "Namma N-PLX @base",
+    "from": "system",
+    "setting_id": "KpY6y5DDCPtzu0dV",
+    "instantiation": "true",
+    "compatible_printers": []
+}

@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-EASY V0 @System",
+    "inherits": "Namma N-EASY V0 @base",
+    "from": "system",
+    "setting_id": "XiowIuqYeslkYzgh",
+    "instantiation": "true",
+    "compatible_printers": []
+}

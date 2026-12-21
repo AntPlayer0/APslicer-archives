@@ -3,13 +3,13 @@
     "name": "Polymaker Fiberon ASA-CF08 @base",
     "inherits": "fdm_filament_asa",
     "from": "system",
-    "filament_id": "OFXGPD2q",
+    "filament_id": "OFcx0VWF",
     "instantiation": "false",
     "filament_vendor": [
         "Polymaker"
     ],
     "filament_type": [
-        "ASA"
+        "ASA-CF"
     ],
     "nozzle_temperature": [
         "250"

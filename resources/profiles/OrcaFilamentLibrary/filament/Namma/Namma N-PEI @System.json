@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PEI @System",
+    "inherits": "Namma N-PEI @base",
+    "from": "system",
+    "setting_id": "BCZWgN6Ja3VGYjHv",
+    "instantiation": "true",
+    "compatible_printers": []
+}

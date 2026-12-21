@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PEEK @System",
+    "inherits": "Namma N-PEEK @base",
+    "from": "system",
+    "setting_id": "rR7mHEsyc9LO3Yfa",
+    "instantiation": "true",
+    "compatible_printers": []
+}

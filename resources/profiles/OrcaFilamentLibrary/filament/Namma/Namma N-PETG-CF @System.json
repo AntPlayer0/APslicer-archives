@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PETG-CF @System",
+    "inherits": "Namma N-PETG-CF @base",
+    "from": "system",
+    "setting_id": "Fo3kqSlzTl5GLYht",
+    "instantiation": "true",
+    "compatible_printers": []
+}

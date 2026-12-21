@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-ABS-INDUS @System",
+    "inherits": "Namma N-ABS-INDUS @base",
+    "from": "system",
+    "setting_id": "TEwMFhJz9j9BfepG",
+    "instantiation": "true",
+    "compatible_printers": []
+}

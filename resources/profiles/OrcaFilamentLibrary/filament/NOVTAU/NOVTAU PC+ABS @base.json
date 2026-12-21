@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "NOVTAU PC+ABS @base",
+    "inherits": "fdm_filament_pc",
+    "from": "system",
+    "filament_id": "OFjhib53",
+    "instantiation": "false",
+    "filament_vendor": [
+        "NOVTAU"
+    ],
+    "filament_type": [
+        "PC"
+    ],
+    "nozzle_temperature": [
+        "270"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "270"
+    ],
+    "nozzle_temperature_range_low": [
+        "255"
+    ],
+    "nozzle_temperature_range_high": [
+        "285"
+    ],
+    "filament_density": [
+        "1.19"
+    ],
+    "default_filament_colour": [
+        "#F7ECD7"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ]
+}

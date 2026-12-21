@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-Soluble 90 @System",
+    "inherits": "Namma N-Soluble 90 @base",
+    "from": "system",
+    "setting_id": "sdmcjTNrry89E2tQ",
+    "instantiation": "true",
+    "compatible_printers": []
+}

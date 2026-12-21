@@ -37,10 +37,16 @@
     "extruder_max_nozzle_count": [
         "7"
     ],
+    "handle_hotend_as_extruder": "1",
     "hotend_cooling_rate": [
         "2",
         "2",
         "2"
+    ],
+    "hotend_cooling_rate_on_rack": [
+        "0.8",
+        "0.8",
+        "0.8"
     ],
     "hotend_heating_rate": [
         "7.5",
@@ -309,6 +315,9 @@
     "layer_change_gcode": ";======== P3C layer_change gcode ==========\n;===== 2025/10/16 =====\n\n; update layer progress\nM73 L{layer_num+1}\nM991 S0 P{layer_num} ;notify layer change\n",
     "machine_pause_gcode": "M400 U1",
     "farthest_point_timelapse": "1",
+    "ams_nozzle_idx": [
+        "0"
+    ],
     "deretract_speed_extruder_change": [
         "30",
         "30",

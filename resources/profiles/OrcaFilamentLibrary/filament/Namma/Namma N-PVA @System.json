@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-PVA @System",
+    "inherits": "Namma N-PVA @base",
+    "from": "system",
+    "setting_id": "jHJHUZ3I0GxkwdNq",
+    "instantiation": "true",
+    "compatible_printers": []
+}

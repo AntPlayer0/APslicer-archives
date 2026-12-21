@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Namma N-Soluble 150 @System",
+    "inherits": "Namma N-Soluble 150 @base",
+    "from": "system",
+    "setting_id": "C5xip9EUa0TuUGpU",
+    "instantiation": "true",
+    "compatible_printers": []
+}

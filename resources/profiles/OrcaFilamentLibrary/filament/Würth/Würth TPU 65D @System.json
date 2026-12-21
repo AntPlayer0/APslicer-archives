@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "Würth TPU 65D @System",
+    "inherits": "Würth TPU 65D @base",
+    "from": "system",
+    "setting_id": "AVZOLs9S0ITuuccc",
+    "instantiation": "true",
+    "compatible_printers": []
+}

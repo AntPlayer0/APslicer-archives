@@ -1,0 +1,9 @@
+{
+    "type": "filament",
+    "name": "NOVTAU TPU-75D @System",
+    "inherits": "NOVTAU TPU-75D @base",
+    "from": "system",
+    "setting_id": "tEARknmnOzmc14AL",
+    "instantiation": "true",
+    "compatible_printers": []
+}

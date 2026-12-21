@@ -966,6 +966,24 @@ Monoprice;MP Mini Delta V2;110;110;120;Delta (bras);Mini (≤ 15 cm);Marlin;Ajou
 Mtw;Mtw Create;250;320;225;Cartésienne lit mobile (type i3);Grande (≤ 40 cm);Klipper;Ajoutée par APslicer;;Klipper
 Multicomp Pro;Multicomp Pro MCPI-200;200;200;200;Non précisé;Standard (≤ 26 cm);Marlin;Ajoutée par APslicer;;Cura
 MZ3D;MZ3D 360;170;160;149;Non précisé;Standard (≤ 26 cm);Marlin;Ajoutée par APslicer;;Marlin
+Namma;Namma ANA 300 HT;300;300;300;Non précisé;Grande (≤ 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma ANA 300G;300;300;300;Non précisé;Grande (≤ 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma ANA 300X;300;300;300;Non précisé;Grande (≤ 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma ANA 300X COPY MODE;145;300;300;Non précisé;Grande (≤ 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma ANA 300X MIRROR MODE;100;300;300;Non précisé;Grande (≤ 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma ANA 300X V2;300;300;300;Non précisé;Grande (≤ 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma ANA 300X V2 COPY MODE;145;300;300;Non précisé;Grande (≤ 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma ANA 300X V2 MIRROR MODE;100;300;300;Non précisé;Grande (≤ 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma ANA 600X;600;600;600;Non précisé;Très grande (> 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma ANA 600X COPY MODE;295;600;600;Non précisé;Très grande (> 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma ANA 600X MIRROR MODE;200;600;600;Non précisé;Très grande (> 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma EVA 1000 - 3DF05;1000;500;500;Non précisé;Très grande (> 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma EVA 1000 - 3DF09;1000;500;500;Non précisé;Très grande (> 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma EVA 1000 - 3DP25;1000;500;500;Non précisé;Très grande (> 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma EVA 500 - 3DF05;500;500;500;Non précisé;Très grande (> 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma EVA 500 - 3DF09;500;500;500;Non précisé;Très grande (> 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma EVA 500 - 3DP25;500;500;500;Non précisé;Très grande (> 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
+Namma;Namma Lucy 300Y;300;300;300;Non précisé;Grande (≤ 40 cm);RepRapFirmware;Déjà dans OrcaSlicer;;OrcaSlicer
 Naxe;nps;300;300;300;Non précisé;Grande (≤ 40 cm);Marlin;Ajoutée par APslicer;;Cura
 Nophead;Mendel90;200;200;200;Non précisé;Standard (≤ 26 cm);Marlin;Ajoutée par APslicer;;Cura
 NWA 3D;Nwa3D A31;300;300;400;Non précisé;Grande (≤ 40 cm);Marlin;Ajoutée par APslicer;;Cura
